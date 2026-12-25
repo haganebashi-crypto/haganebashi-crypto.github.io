@@ -37,6 +37,7 @@ header p{color:#cfe4e4;margin-top:4px}
 #work{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:2px solid #0c2f35;background:#fff}#work.big{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#work.big #view{min-height:min(640px,68vh)}@media(min-width:981px){#work.big #sheet svg{min-width:0;width:100%}}
 #sheet{overflow-x:auto;background:#fff}#sheet svg{display:block;width:100%;min-width:720px;height:auto}
 #view{position:relative;background:#dcecea;border-left:2px solid #0c2f35;min-height:420px;overflow:hidden}
+#view.on{background:#5a7883}#view.on>span{color:#fff}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 #view>span{position:absolute;left:14px;top:10px;color:#0c2f35;font-weight:600;pointer-events:none}
 #sel{position:absolute;right:12px;bottom:12px;left:12px;display:flex;gap:8px;justify-content:flex-end;pointer-events:none}#sel button{pointer-events:auto;background:var(--petrol);color:#fff;border:0}#sel button:hover{background:#13636f}
@@ -528,7 +529,7 @@ function makeStage(){
  S.add(new T.HemisphereLight(0xe4f3f7,0x8d8672,.8));const sun=new T.DirectionalLight(0xfff0d6,1.9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);S.add(sun,sun.target);
  const cache=new Map();let cur=null,fly=null,dirty=true,seen=true,want=null;
  const boxOf=id=>new T.Box3().setFromObject(cur.groups[id]);
- const ringG=new T.CylinderGeometry(1,1,1,14),ringM=new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.25,transparent:true}),ghost=new T.MeshStandardMaterial({color:0xa9bcc0,roughness:1,transparent:true,opacity:.16}),edgeM=new T.LineBasicMaterial({color:0x10262b,transparent:true});let only=false;
+ const ringG=new T.CylinderGeometry(1,1,1,14),ringM=new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.25,transparent:true}),ghost=new T.MeshStandardMaterial({color:0xf2f7f7,roughness:1,transparent:true,opacity:.24,depthWrite:false}),floorM=new T.MeshStandardMaterial({color:0x121d21,roughness:1}),edgeM=new T.LineBasicMaterial({color:0x10262b,transparent:true});let only=false;
  // drawn just before the selected part: forgets what is in front of it, so the part is never hidden
  const front=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([0,0,0,0,0,0,0,0,0],3)),new T.MeshBasicMaterial({transparent:true,colorWrite:false,depthWrite:false,depthTest:false}));front.frustumCulled=false;front.renderOrder=9;front.onBeforeRender=()=>R.clearDepth();front.visible=false;S.add(front);
  function load(key,scene,dir,plant){if(!cache.has(key)){const K=Kit();scene(K);const s=K.bake();s.runs.forEach(r=>{r.n=Math.max(1,Math.round(r.len/(plant?6:1.6)));r.m=new T.InstancedMesh(ringG,ringM,r.n);r.m.frustumCulled=false;r.m.userData.ring=1;r.m.renderOrder=12;s.root.add(r.m)});cache.set(key,s)}
@@ -537,8 +538,8 @@ function makeStage(){
   cam.near=r*.01;cam.far=r*30;cam.updateProjectionMatrix();ctl.minDistance=r*.05;ctl.maxDistance=r*8;cam.userData.jump=old!==cur;flow(1);$('vm').textContent='3D model'}
  // finds the closest camera position that keeps the whole box in view
  function fit(b,dir,pad){const c=b.getCenter(V3()),d=V3(...dir).normalize(),rt=V3(0,1,0).cross(d).normalize(),up=d.clone().cross(rt),tv=Math.tan(cam.fov*Math.PI/360)/pad,th=tv*cam.aspect;let D=0;for(let i=0;i<8;i++){const p=V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).sub(c);D=Math.max(D,p.dot(d)+Math.max(Math.abs(p.dot(rt))/th,Math.abs(p.dot(up))/tv))}return[d.multiplyScalar(D).add(c),c]}
- function show(k){if(!cur)return;want=k;if(k&&!cur.groups[k])k=null;front.visible=!!k;for(const id in cur.groups)cur.groups[id].children.forEach(o=>{if(o.isLineSegments){o.visible=id===k;return}const u=o.userData,m=u.m||(u.m=o.material),on=id===k,base=id==='base',f=k&&!on&&!base,a=m.userData.o||1;
-   o.material=f?ghost:m;o.visible=!(f&&only);o.renderOrder=on?10:0;const v=on&&a<1?.6:a,tr=on||v<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=v;m.depthWrite=v===1;o.castShadow=!base&&!f;o.receiveShadow=true});
+ function show(k){if(!cur)return;want=k;if(k&&!cur.groups[k])k=null;front.visible=!!k;$('view').classList.toggle('on',!!k);S.background.set(k?0x5a7883:0xdcecea);for(const id in cur.groups)cur.groups[id].children.forEach(o=>{if(o.isLineSegments){o.visible=id===k;return}const u=o.userData,m=u.m||(u.m=o.material),on=id===k,base=id==='base',f=k&&!on&&!base,a=m.userData.o||1;
+   o.material=f?ghost:k&&base&&!on?floorM:m;o.visible=!(f&&only);o.renderOrder=on?10:0;const v=on&&a<1?.6:a,tr=on||v<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=v;m.depthWrite=v===1;o.castShadow=!base&&!f;o.receiveShadow=true});
   if(k&&!cur.groups[k].userData.ed){const g=cur.groups[k];g.userData.ed=1;[...g.children].forEach(o=>{if(!o.isMesh||o.geometry.attributes.position.count>240000)return;const l=new T.LineSegments(new T.EdgesGeometry(o.geometry,32),edgeM);l.renderOrder=11;g.add(l)})}
   cur.runs.forEach(r=>r.m.visible=!k||r.k===k);R.shadowMap.needsUpdate=true;
   let p,t;if(k){const b=boxOf(k),s=b.getSize(V3()),mn=cur.R*(cur.plant?.05:.09);b.expandByScalar(Math.max(0,mn-Math.max(s.x,s.y,s.z)/2)+mn*.25);[p,t]=fit(b,D.dirs?.[k]||(cur.plant?[-.42,.55,1]:cur.dir),1.16)}else[p,t]=fit(cur.box,cur.dir,1.06);
