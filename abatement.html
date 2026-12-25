@@ -18,7 +18,7 @@ button,select{font:600 16px/1.2 Barlow,Arial,sans-serif;min-height:44px;cursor:p
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 header{background:var(--petrol);color:#fff;padding:6px max(4vw,16px) 0}
-.in{max-width:1400px;margin:auto}
+.in{max-width:1560px;margin:auto}
 
 .top{display:flex;justify-content:space-between;align-items:center;gap:0 24px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid #ffffff2e;padding-bottom:4px}
 .top a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}.top nav{display:flex;gap:0 22px;flex-wrap:wrap}.br{font:700 20px var(--head)}.top a:hover,.top [aria-current]{text-decoration:underline;text-underline-offset:5px}
@@ -33,13 +33,13 @@ header p{color:#cfe4e4;margin-top:4px}
 #types button:hover{border-color:var(--hot)}#types [aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1b0900}#types [aria-pressed=true] b{color:inherit}
 #pick{display:none;width:100%;border:2px solid var(--hot);background:var(--bg);font-size:17px}
 .hd{display:flex;justify-content:space-between;align-items:end;gap:10px 28px;flex-wrap:wrap;margin:18px 0 12px}.hd p{color:var(--soft);margin-top:4px}
-#quiz{background:var(--petrol);color:#fff;border:0}#quiz:hover{background:#13636f}#quiz[aria-pressed=true]{background:var(--hot);color:#1b0900}
-#work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:2px solid #0c2f35;background:#fff}
+#big{background:var(--petrol);color:#fff;border:0}#big:hover{background:#13636f}#big[aria-pressed=true]{background:var(--hot);color:#1b0900}
+#work{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:2px solid #0c2f35;background:#fff}#work.big{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#work.big #view{min-height:min(640px,68vh)}@media(min-width:981px){#work.big #sheet svg{min-width:0;width:100%}}
 #sheet{overflow-x:auto;background:#fff}#sheet svg{display:block;width:100%;min-width:720px;height:auto}
 #view{position:relative;background:#dcecea;border-left:2px solid #0c2f35;min-height:420px;overflow:hidden}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 #view>span{position:absolute;left:14px;top:10px;color:#0c2f35;font-weight:600;pointer-events:none}
-#all{position:absolute;right:12px;bottom:12px;background:var(--petrol);color:#fff;border:0}
+#sel{position:absolute;right:12px;bottom:12px;left:12px;display:flex;gap:8px;justify-content:flex-end;pointer-events:none}#sel button{pointer-events:auto;background:var(--petrol);color:#fff;border:0}#sel button:hover{background:#13636f}
 #info{border:2px solid #0c2f35;border-top:0;background:var(--petrol);color:#fff;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:12px 30px;min-height:140px}
 #info h2{font-size:26px}#info h3{font-size:18px;margin-bottom:4px;color:#ffc9b3}#info .n{display:flex;gap:8px;align-items:start}#info button{background:none;border:1px solid #ffffff70}#info button:hover{border-color:var(--hot)}
 #info .w{grid-column:2/4;font-size:18px}#info ol{margin:0;padding-left:20px}
@@ -53,8 +53,7 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 .i{cursor:pointer;outline:none}
 .i:hover .k,.i:focus-visible .k{fill:#ffe3d6}.i:hover .hit0,.i:focus-visible .hit0{fill:#ff5a1f22}.i:hover .hit,.i:focus-visible .hit{stroke:#ff5a1f33}.i:hover .pi{stroke:#ffe3d6}
 .i.on .k{fill:#ffb693}.i.on .hit0{fill:#ff5a1f3d}.i.on .hit{stroke:#ff5a1f66}.i.on .m,.i.on .s,.i.on .hd,.i.on .mm,.i.on .bus{stroke:#d43f08}.i.on .pi{stroke:#ffb693}.i.on .w{fill:#d43f08}
-.i.ok .k{fill:#9fe0bd}.i.ok .hit0{fill:#1c9a5a44}.i.ok .hit{stroke:#1c9a5a77}.i.ok .pi{stroke:#9fe0bd}
-@media(max-width:980px){#types{display:none}#pick{display:block}#work{grid-template-columns:minmax(0,1fr)}#view{border-left:0;border-bottom:2px solid #0c2f35;min-height:0;height:36vh;order:-1;position:sticky;top:0;z-index:2}#all{padding:8px 12px;font-size:15px}#info{grid-template-columns:minmax(0,1fr);padding:18px 16px}#info .w{grid-column:auto}
+@media(max-width:980px){#types{display:none}#pick{display:block}#work,#work.big{grid-template-columns:minmax(0,1fr)}#view{border-left:0;border-bottom:2px solid #0c2f35;min-height:0;height:36vh;order:-1;position:sticky;top:0;z-index:2}#sel button{padding:8px 12px;font-size:15px}#big{display:none}#info{grid-template-columns:minmax(0,1fr);padding:18px 16px}#info .w{grid-column:auto}
 #plants button{flex:1;padding:8px 10px;font-size:17px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
 .wl{fill:none;stroke:#0c1c20;stroke-width:5}svg .z{fill-opacity:.45;stroke-width:2}.za{fill:#ff8a1f;stroke:#b34700}.zl{fill:none;stroke-width:8;stroke-opacity:.75}svg .z.zl{fill:#5b93db;stroke:#1f4f93}svg path.zl{fill:none}svg path.zl.za{stroke:#e2700a}svg path.zl.zs{stroke:#c8321e}.zm{fill:#8b5cd6;stroke:#54309b}.zo{fill:#5c9348;stroke:#2f5a20}.zs{fill:#d2473a;stroke:#8c1f14}.ze{fill:#f2c200;stroke:#8a6d00}.zw{fill:#4fa3c5;stroke:#1a5f7d}
 svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f08;stroke-width:5;stroke-dasharray:16 8}svg .flap{fill:#fff;stroke:none}svg .air{fill:none;stroke:#1583c4;stroke-width:5}svg .gap{stroke:#fff;stroke-width:9}svg .fen{fill:none;stroke:#0c1c20;stroke-width:2.6;stroke-dasharray:14 4 3 4}
@@ -69,8 +68,8 @@ svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f
 <section id="tool"><div class="in">
 <div id="warn"><p><b>This page teaches you to recognize and read, not to do the work.</b> Only trained workers with a work plan remove hazardous materials or take down buildings.</p></div>
 <div id="types" role="group" aria-label="Lesson"></div><select id="pick" aria-label="Lesson"></select>
-<div class="hd"><div><h2 id="ti"></h2><p class="hint" id="de"></p></div><button id="quiz" aria-pressed="false">Test yourself</button></div>
-<div id="work"><div id="sheet"></div><div id="view"><span id="vm">Loading 3D model…</span><button id="all">Show everything</button></div></div>
+<div class="hd"><div><h2 id="ti"></h2><p class="hint" id="de"></p></div><button id="big" aria-pressed="false">Bigger 3D</button></div>
+<div id="work"><div id="sheet"></div><div id="view"><span id="vm">Loading 3D model…</span><div id="sel" hidden><button id="solo" aria-pressed="false">Hide the rest</button><button id="all">Show everything</button></div></div></div>
 <div id="info" aria-live="polite"></div>
 </div></section>
 <style>
@@ -454,10 +453,6 @@ const tools={
  TS:['Tin snips','Cutting thin sheet metal and ducts without sparks.','Cut edges are like knives, so wear cut-resistant gloves and sleeves. Check for tape that needs testing.','Tin snips cut only thin sheet. They cannot cut rod, bolts or pipe.'],
  SP:['Pump sprayer','Wetting material so fibres and dust stay down.','For asbestos, add a wetting agent to the water. Keep water away from live electricity.','A sprayer controls dust. It does not remove the material by itself.'],
  HV:['HEPA vacuum','Collecting fine dust, including asbestos and lead.','Only a HEPA-rated vacuum. Check the filter and seal. A normal shop vacuum blows fibres back into the air.','A HEPA vacuum collects dust. It does not replace wetting, and it cannot lift large pieces.']};
-const asks={
- school:[['The survey says the floor tile contains asbestos. The floor is wet and the plan says hand tools only. Lift the tile.','SC'],['Before you lift that tile, keep the fibres down.','SP'],['Clean up fine dust inside the enclosure.','HV'],['Open a thin metal duct. There must be no sparks. The tape has been tested.','TS'],['Take apart an old threaded steel pipe. It is drained and shut off.','PW'],['Cut a thin steel rod that held a ceiling light. No sparks, please.','BC'],['Break a tested, clean block wall that carries no load.','SH CH']],
- house:[['Remove nailed door trim. The paint has been tested.','PB'],['Cut through wood studs full of nails. The wiring is off and checked.','RS'],['Wet the plaster before it is taken down.','SP'],['Clean lead dust from a window sill.','HV'],['Break an old cast iron bathtub into pieces you can carry.','SH'],['Cut up the thin metal heating ducts by hand.','TS'],['Lift wet sheet flooring slowly, under the work plan.','SC']],
- fire:[['Ash and debris are about to be moved. Do this first.','SP'],['Cut a tangled wire fence. It is slack and not electric.','BC'],['Cut the concrete slab into squares, outdoors, with water.','CS'],['Break up a thick concrete footing that has been checked.','CH SH'],['Cut a rusted steel bolt. A hot work permit and fire watch are in place.','GR'],['Turn off a threaded pipe cap. The gas company has confirmed that the line is dead.','PW'],['Clean fine ash from tools at the wash station.','HV']]};
 const tShape={
  PB:'<path class="k" d="M-70 34l100 -58q18 -10 26 4l-9 6q-5 -8 -13 -3l-98 60z"/><path class="k" d="M-78 40l8 -8 8 11 -10 4z"/>',
  SH:kr(-6,-24,12,84)+kr(-38,-46,76,28),RS:kp('M-10 -18h52q16 0 16 16v8h-24l-6 28h-20l4 -28h-22z')+kp('M-10 -12h-62l-8 5 8 4h62z'),
@@ -467,8 +462,8 @@ const tShape={
  TS:kp('M4 0l58 -20 4 8 -58 20zM4 0l58 20 4 -8 -58 -20z')+kp('M4 -4q-40 -34 -74 -20l4 10q30 -8 64 20zM4 4q-40 34 -74 20l4 -10q30 8 64 -20z'),
  SP:kr(-24,-22,48,72)+kp('M-6 -46h12v24h-12zM-16 -52h32v8h-32z')+kp('M24 0q30 0 30 -30l14 -18','m'),HV:kr(-34,-24,56,58)+kr(-30,-40,48,16)+kc(-24,40,8)+kc(12,40,8)+kp('M22 -8q40 0 36 46h-10','m')};
 function toolBoard(B,bk){const ks=Object.keys(tools);let g=tx(30,40,'Choose the tool for the job','start',21);ks.forEach((k,i)=>{const x=25+(i%4)*239,y=60+Math.floor(i/4)*180;g+=it(k,kr(x,y,231,170)+`<g transform="translate(${x+115} ${y+78})">${tShape[k]}</g>`+tx(x+115,y+158,tools[k][0],'middle',18))});
- const items={};ks.forEach((k,i)=>items[k]={g:'Tool '+(i+1),n:tools[k][0],r:tools[k][1],t:tools[k][2]});const wheelXY=i=>[(i%4)*2.6-3.9,-Math.floor(i/4)*2.4+2.4];
- return{svg:sheet(g,'Simplified pictures. Follow the manual and your training for the real tool.'),items,h:['Use it for','Check first'],ask:asks[bk],key:'tools',dir:[.25,.18,1],scene(K){const {use,box,cyl,ball,beam,ring,place,off,pipe}=K;use('base');box('petrolb',11,7.4,.1,0,0,-.45);const at=(k,f,rz=0)=>{const [x,y]=wheelXY(ks.indexOf(k));use(k);place(x,y,0,rz);f();off()};
+ const items={};ks.forEach((k,i)=>items[k]={g:'Tool '+(i+1),n:tools[k][0],r:tools[k][1],t:tools[k][2]+' '+tools[k][3]});const wheelXY=i=>[(i%4)*2.6-3.9,-Math.floor(i/4)*2.4+2.4];
+ return{svg:sheet(g,'Simplified pictures. Follow the manual and your training for the real tool.'),items,h:['Use it for','Check first'],key:'tools',dir:[.25,.18,1],scene(K){const {use,box,cyl,ball,beam,ring,place,off,pipe}=K;use('base');box('petrolb',11,7.4,.1,0,0,-.45);const at=(k,f,rz=0)=>{const [x,y]=wheelXY(ks.indexOf(k));use(k);place(x,y,0,rz);f();off()};
   at('PB',()=>{cyl('steel',.06,1.7,0,0,0,'x');ring('steel',.16,.06,.86,.12,0,0);box('steel',.32,.04,.14,1,.27,0);box('steel',.3,.04,.14,-.95,0,0)},.5);
   at('SH',()=>{cyl('wood',.07,1.6,0,-.15,0);cyl('dark',.2,.8,0,.68,0,'x');[-.42,.42].forEach(x=>cyl('steel',.22,.08,x,.68,0,'x'))});
   at('RS',()=>{box('wheel',1,.42,.4,.15,.1,0);box('dark',.4,.36,.38,-.4,.08,0);box('dark',.2,.55,.28,.5,-.3,0);cyl('dark',.07,.3,.25,-.2,0,'x');box('steel',.75,.12,.02,-.9,.08,0);for(let i=0;i<8;i++)box('dark',.03,.05,.02,-1.2+i*.09,0,0)});
@@ -494,31 +489,23 @@ const plants=builds,types=[
  ['Tools','','Tools',toolBoard,'Twelve common tools. The right tool depends on the material, the services and the dust.',['Is the material tested?','Are the services off?','What will fall when I cut this?'],'Everyone who does the work']];
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
-let pk=CFG.first,dn=0,D=null,sel=null,quiz=null,stage=null;
+let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
 $('plants').innerHTML=pks.map(k=>`<button data-p="${k}">${plants[k].n}</button>`).join('');
 $('types').innerHTML=types.map((t,i)=>`<button data-d="${i}"><b>${i+1}</b>${t[2]}</button>`).join('');
 $('pick').innerHTML=types.map((t,i)=>`<option value="${i}">${i+1}. ${t[0]}</option>`).join('');
 if($('order'))$('order').innerHTML=CFG.order.map(([i,t])=>`<li><button data-d="${i}"><b>${i+1}. ${types[i][0]}</b><span>${t}</span></button></li>`).join('');
 const nodes=k=>document.querySelectorAll(`#sheet .i[data-k="${k}"]`);
-const mark=()=>document.querySelectorAll('#sheet .i').forEach(e=>{e.classList.toggle('on',!quiz&&e.dataset.k===sel);e.classList.remove('ok')});
+const mark=()=>document.querySelectorAll('#sheet .i').forEach(e=>{e.classList.toggle('on',e.dataset.k===sel)});
 const tt=()=>CFG.alt?.(pk,dn)||types[dn];
-function info(){const o=D.items[sel],t=tt();$('all').hidden=!!quiz||!sel;
- $('info').innerHTML=quiz?(quiz.end?`<h2>${quiz.good} of ${quiz.q.length} right first time</h2><p class="w">${quiz.good===quiz.q.length?(D.ask?'Perfect. You chose the right tool every time.':'Perfect. You can read this drawing.'):'Look again at: '+[...new Set(quiz.miss.map(k=>D.items[D.ask?D.ask[k][1].split(' ')[0]:k].n))].join(', ')+'.'}</p><div class="n"><button data-a="again">Try again</button></div>`
-  :`<h2>Question ${quiz.i+1} of ${quiz.q.length}</h2><p class="w">${quiz.m||(D.ask?D.ask[quiz.q[quiz.i]][0]:'Look at the 3D model. Click the same part on the drawing.')}</p><div class="n"><button data-a="stop">Stop</button></div>`)
- :o?`<div><h2>${o.n}</h2><p>${o.g}</p></div><div><h3>${D.h?.[0]||'On the drawing'}</h3><p>${o.r}</p></div><div><h3>${D.h?.[1]||'In real life'}</h3><p>${o.t}</p></div><div class="n"><button data-a="-1">Previous</button><button data-a="1">Next</button></div>`
+function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
+ $('info').innerHTML=o?`<div><h2>${o.n}</h2><p>${o.g}</p></div><div><h3>${D.h?.[0]||'On the drawing'}</h3><p>${o.r}</p></div><div><h3>${D.h?.[1]||'In real life'}</h3><p>${o.t}</p></div><div class="n"><button data-a="-1">Previous</button><button data-a="1">Next</button></div>`
  :`<div><h2>How to read it</h2></div><div><ol>${t[5].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h3>Who uses it</h3><p>${t[6]}.</p></div><div class="n"><button data-a="1">Start</button></div>`}
-function pick(k){const ids=Object.keys(D.items);
- if(!quiz){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}return}
- if(quiz.end||quiz.wait||!k)return;const want=quiz.q[quiz.i],ok=D.ask?D.ask[want][1].split(' '):[want],a=D.items[ok.includes(k)?k:ok[0]];
- if(ok.includes(k)||!D.ask&&a.n===D.items[k].n){if(D.ask)stage?.show(k);if(!quiz.bad)quiz.good++;else quiz.miss.push(want);nodes(k).forEach(e=>e.classList.add('ok'));quiz.m=`Right: ${a.n}.`;quiz.wait=1;info();const me=quiz;setTimeout(()=>{if(quiz!==me)return;me.i++;me.bad=me.wait=0;me.m='';if(me.i>=me.q.length)me.end=1;mark();info();stage?.show(me.end||D.ask?null:me.q[me.i])},1400)}
- else{quiz.bad=1;quiz.m=D.ask?`${tools[k][3]} <b>The job: ${D.ask[want][0]}</b>`:`That one is: ${D.items[k].n}. Try another part.`;info()}}
-function setQuiz(on){quiz=null;if(on){const seen=new Set(),p=Object.keys(D.items).filter(k=>{const n=D.items[k].n;if(k==='LINE'||seen.has(n))return false;seen.add(n);return true});for(let i=p.length-1;i;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}quiz={q:D.ask?D.ask.map((_,i)=>i).sort(()=>Math.random()-.5):p.slice(0,6),i:0,good:0,miss:[]}}
- sel=null;$('quiz').setAttribute('aria-pressed',!!on);$('quiz').textContent=on?'Stop the test':'Test yourself';mark();info();stage?.show(quiz&&!D.ask?quiz.q[0]:null)}
+function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
 function open(p,d,keep){pk=p;dn=d;const P=plants[pk],t=tt();D=t[3](P,pk);
  $('sheet').innerHTML=D.svg;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
  document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});[...$('pick').options].forEach((o,i)=>o.textContent=`${i+1}. ${(CFG.alt?.(pk,i)||types[i])[0]}`);$('pick').value=dn;
  $('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
- quiz=null;$('quiz').setAttribute('aria-pressed',false);$('quiz').textContent='Test yourself';
+
  sel=keep&&D.items[sel]?sel:null;mark();info();stage?.load(D.key||(D.plant?'plant'+pk:'d'+dn+pk),D.scene,D.top?[-.12,1.5,1]:D.dir||(D.plant?[-.85,.72,1]:[-.28,.42,1]),D.plant);stage?.show(sel);
  const h='#'+pk+'-'+(dn+1);if(location.hash!==h)history.replaceState(null,'',h)}
 const fromHash=()=>{const m=location.hash.match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.first,0]};
@@ -527,8 +514,10 @@ $('sheet').addEventListener('keydown',e=>{const g=e.target.closest('.i');if(g&&(
 $('plants').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.p,dn)};
 $('types').onclick=e=>{const b=e.target.closest('button');if(b)open(pk,+b.dataset.d,1)};
 if($('order'))$('order').onclick=e=>{const b=e.target.closest('button');if(b){open(pk,+b.dataset.d);$('tool').scrollIntoView({behavior:'smooth'})}};
-$('pick').onchange=e=>open(pk,+e.target.value,1);$('quiz').onclick=()=>setQuiz(!quiz);$('all').onclick=()=>pick(null);
-$('info').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;if(a==='again')setQuiz(true);else if(a==='stop')setQuiz(false);else{const ids=Object.keys(D.items);pick(ids[(ids.indexOf(sel)+ +a+ids.length)%ids.length])}};
+$('pick').onchange=e=>open(pk,+e.target.value,1);$('all').onclick=()=>pick(null);
+$('solo').onclick=e=>{const v=stage?.solo();e.target.setAttribute('aria-pressed',!!v);e.target.textContent=v?'Show the rest':'Hide the rest'};
+$('big').onclick=e=>{const v=$('work').classList.toggle('big');e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Bigger drawing':'Bigger 3D'};
+$('info').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;const ids=Object.keys(D.items);pick(ids[(ids.indexOf(sel)+ +a+ids.length)%ids.length])};
 addEventListener('hashchange',()=>{const [p,d]=fromHash();if(p!==pk||d!==dn)open(p,d)});
 
 function makeStage(){
@@ -539,16 +528,20 @@ function makeStage(){
  S.add(new T.HemisphereLight(0xe4f3f7,0x8d8672,.8));const sun=new T.DirectionalLight(0xfff0d6,1.9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);S.add(sun,sun.target);
  const cache=new Map();let cur=null,fly=null,dirty=true,seen=true,want=null;
  const boxOf=id=>new T.Box3().setFromObject(cur.groups[id]);
- const ringG=new T.CylinderGeometry(1,1,1,14),ringM=new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.25});
- function load(key,scene,dir,plant){if(!cache.has(key)){const K=Kit();scene(K);const s=K.bake();s.runs.forEach(r=>{r.n=Math.max(1,Math.round(r.len/(plant?6:1.6)));r.m=new T.InstancedMesh(ringG,ringM,r.n);r.m.frustumCulled=false;r.m.userData.ring=1;s.root.add(r.m)});cache.set(key,s)}
+ const ringG=new T.CylinderGeometry(1,1,1,14),ringM=new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.25,transparent:true}),ghost=new T.MeshStandardMaterial({color:0xa9bcc0,roughness:1,transparent:true,opacity:.16}),edgeM=new T.LineBasicMaterial({color:0x10262b,transparent:true});let only=false;
+ // drawn just before the selected part: forgets what is in front of it, so the part is never hidden
+ const front=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([0,0,0,0,0,0,0,0,0],3)),new T.MeshBasicMaterial({transparent:true,colorWrite:false,depthWrite:false,depthTest:false}));front.frustumCulled=false;front.renderOrder=9;front.onBeforeRender=()=>R.clearDepth();front.visible=false;S.add(front);
+ function load(key,scene,dir,plant){if(!cache.has(key)){const K=Kit();scene(K);const s=K.bake();s.runs.forEach(r=>{r.n=Math.max(1,Math.round(r.len/(plant?6:1.6)));r.m=new T.InstancedMesh(ringG,ringM,r.n);r.m.frustumCulled=false;r.m.userData.ring=1;r.m.renderOrder=12;s.root.add(r.m)});cache.set(key,s)}
   const old=cur;cur=cache.get(key);if(old!==cur){if(old)S.remove(old.root);S.add(cur.root)}cur.dir=dir;cur.plant=plant;ctl.maxPolarAngle=D.low?2.4:1.62;
   const b=new T.Box3();for(const id in cur.groups)if(id!=='base')b.union(boxOf(id));cur.box=b;const r=b.getSize(V3()).length()/2,c=b.getCenter(V3());cur.R=r;sun.position.copy(c).add(V3(-.55,.95,.75).normalize().multiplyScalar(r*2.4));sun.target.position.copy(c);sun.target.updateMatrixWorld();Object.assign(sun.shadow.camera,{left:-r*1.1,right:r*1.1,top:r*1.1,bottom:-r*1.1,near:r*.2,far:r*5});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0005;sun.shadow.normalBias=r*.0016;
   cam.near=r*.01;cam.far=r*30;cam.updateProjectionMatrix();ctl.minDistance=r*.05;ctl.maxDistance=r*8;cam.userData.jump=old!==cur;flow(1);$('vm').textContent='3D model'}
  // finds the closest camera position that keeps the whole box in view
  function fit(b,dir,pad){const c=b.getCenter(V3()),d=V3(...dir).normalize(),rt=V3(0,1,0).cross(d).normalize(),up=d.clone().cross(rt),tv=Math.tan(cam.fov*Math.PI/360)/pad,th=tv*cam.aspect;let D=0;for(let i=0;i<8;i++){const p=V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).sub(c);D=Math.max(D,p.dot(d)+Math.max(Math.abs(p.dot(rt))/th,Math.abs(p.dot(up))/tv))}return[d.multiplyScalar(D).add(c),c]}
- function show(k){if(!cur)return;want=k;if(k&&!cur.groups[k])k=null;const few=cur.plant||CFG.alt?.2:.13;for(const id in cur.groups)cur.groups[id].children.forEach(o=>{const m=o.material,f=k&&id!==k&&id!=='base',v=(f?few:1)*(m.userData.o||1);if(m.transparent!==v<1){m.transparent=v<1;m.needsUpdate=true}m.opacity=v;m.depthWrite=v===1;o.castShadow=id!=='base'&&!f;o.receiveShadow=true});
+ function show(k){if(!cur)return;want=k;if(k&&!cur.groups[k])k=null;front.visible=!!k;for(const id in cur.groups)cur.groups[id].children.forEach(o=>{if(o.isLineSegments){o.visible=id===k;return}const u=o.userData,m=u.m||(u.m=o.material),on=id===k,base=id==='base',f=k&&!on&&!base,a=m.userData.o||1;
+   o.material=f?ghost:m;o.visible=!(f&&only);o.renderOrder=on?10:0;const v=on&&a<1?.6:a,tr=on||v<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=v;m.depthWrite=v===1;o.castShadow=!base&&!f;o.receiveShadow=true});
+  if(k&&!cur.groups[k].userData.ed){const g=cur.groups[k];g.userData.ed=1;[...g.children].forEach(o=>{if(!o.isMesh||o.geometry.attributes.position.count>240000)return;const l=new T.LineSegments(new T.EdgesGeometry(o.geometry,32),edgeM);l.renderOrder=11;g.add(l)})}
   cur.runs.forEach(r=>r.m.visible=!k||r.k===k);R.shadowMap.needsUpdate=true;
-  let p,t;if(k){const b=boxOf(k),s=b.getSize(V3()),mn=cur.R*(cur.plant?.05:.09);b.expandByScalar(Math.max(0,mn-Math.max(s.x,s.y,s.z)/2)+mn*.25);[p,t]=fit(b,D.dirs?.[k]||(cur.plant?[-.42,.55,1]:cur.dir),1.45)}else[p,t]=fit(cur.box,cur.dir,1.06);
+  let p,t;if(k){const b=boxOf(k),s=b.getSize(V3()),mn=cur.R*(cur.plant?.05:.09);b.expandByScalar(Math.max(0,mn-Math.max(s.x,s.y,s.z)/2)+mn*.25);[p,t]=fit(b,D.dirs?.[k]||(cur.plant?[-.42,.55,1]:cur.dir),1.16)}else[p,t]=fit(cur.box,cur.dir,1.06);
   if(calm||cam.userData.jump&&!k||!cam.userData.on){cam.position.copy(p);ctl.target.copy(t);fly=null}else fly={a:cam.position.clone(),b:p,c:ctl.target.clone(),d:t,t:0};cam.userData.on=1;cam.userData.jump=false;dirty=true}
  const O=new T.Object3D(),UP=V3(0,1,0),W=V3(0,0,0);let clock=0;
  function flow(t){cur.runs.forEach(r=>{for(let i=0;i<r.n;i++){const s=((i+.5)/r.n*r.len+t*(cur.plant?3:.7))%r.len;let j=1;while(j<r.cum.length-1&&r.cum[j]<s)j++;const a=r.path[j-1],b=r.path[j];O.position.lerpVectors(a,b,(s-r.cum[j-1])/((r.cum[j]-r.cum[j-1])||1));O.quaternion.setFromUnitVectors(UP,W.subVectors(b,a).normalize());O.scale.set(r.r*1.25,cur.plant?.4:.05,r.r*1.25);O.updateMatrix();r.m.setMatrixAt(i,O.matrix)}r.m.instanceMatrix.needsUpdate=true})}
@@ -556,9 +549,9 @@ function makeStage(){
  const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(view);
  const el=R.domElement,ray=new T.Raycaster();let dnp;ctl.addEventListener('change',()=>dirty=true);
  el.addEventListener('pointerdown',e=>{dnp=[e.clientX,e.clientY];ctl.enableZoom=true;fly=null},true);el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')ctl.enableZoom=false});
- el.addEventListener('pointerup',e=>{if(quiz||!dnp||Math.hypot(e.clientX-dnp[0],e.clientY-dnp[1])>6)return;const r=el.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);for(const h of ray.intersectObjects(cur.root.children,true)){if(h.object.userData.ring)continue;const id=h.object.parent.userData.id;if(D.items[id])return pick(id);if(id==='base')return}});
+ el.addEventListener('pointerup',e=>{if(!dnp||Math.hypot(e.clientX-dnp[0],e.clientY-dnp[1])>6)return;const r=el.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);for(const h of ray.intersectObjects(cur.root.children,true)){if(h.object.userData.ring||h.object.isLineSegments||!h.object.visible)continue;const id=h.object.parent.userData.id;if(D.items[id])return pick(id);if(id==='base')return}});
  let last=0;(function frame(now=0){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!seen||document.hidden||!cur)return;if(fly){fly.t=Math.min(1,fly.t+dt/.9);const k=1-((1-fly.t)**3);cam.position.lerpVectors(fly.a,fly.b,k);ctl.target.lerpVectors(fly.c,fly.d,k);if(fly.t===1)fly=null;dirty=true}ctl.update();if(cur.runs.length&&!calm){clock+=dt;flow(clock);dirty=true}if(!dirty)return;dirty=false;R.render(S,cam)})();
- return{load,show,has:k=>!!cur.groups[k]}}
+ return{load,show,solo(){only=!only;show(want);return only},has:k=>!!cur.groups[k]}}
 open(...fromHash());
 try{if(!window.THREE)throw Error('three.js did not load');stage=makeStage();window.__stage=stage;open(pk,dn)}catch(e){console.error(e);$('vm').textContent='The 3D model needs WebGL, which this browser has turned off. The drawings and explanations still work.'}
 
