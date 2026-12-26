@@ -63,7 +63,7 @@ svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f
 </style>
 </head>
 <body>
-<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="abatement.html" aria-current=page>Abatement and demolition</a></nav></div><div class="in"><h1>Abatement and demolition in 3D</h1><p>Choose a building or worker safety, then a lesson. Click any part to see the real thing.</p>
+<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="abatement.html" aria-current=page>Abatement and demolition</a></nav></div><div class="in"><h1>Abatement and demolition in 3D</h1><p>Choose a building or topic, then a lesson. Click any part to see the real thing.</p>
 <div id="plants" role="group" aria-label="Building or topic"></div></div></header>
 <main>
 <section id="tool"><div class="in">
@@ -100,7 +100,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"school",title:"Abatement and demolition in 3D",alt:(p,d)=>p==="safe"?LS[d]:d===2?L3[p]:null};
+const CFG={first:"school",title:"Abatement and demolition in 3D",n:{room:2},alt:(p,d)=>p==="room"?LR[d]:p==="safe"?LS[d]:d===2?L3[p]:null};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -727,6 +727,95 @@ const LS=[
  ['Lead paint work','','Lead paint',leadWork,'A room set up to remove old paint without spreading dust.',['Find the dirty side and the clean side.','Ask how the dust is stopped at each step.','Follow what leaves the room: air, waste, clothes and hands.'],'Workers near old painted surfaces'],
  ['Hazard labels','WHMIS','Hazard labels',labels,'The label on a chemical container, and what each symbol means.',['Read the product name first.','Then look at the symbols and the signal word.','If there is no label, do not use it.'],'Everyone who uses or finds chemicals'],
  ['Waste packing and sorting','','Waste',waste,'How waste is packed, and why different waste stays apart.',['The top row is asbestos. Follow the numbers.','The bottom row is other waste.','If you are not sure, keep it separate and ask.'],'Workers, drivers and supervisors']];
+// ---------- mechanical room: an invented multi-zone air unit, and one way to take it apart ----------
+Object.assign(col,{panel:[0x8fa9a0,.6,.2],copper:[0xc07845,.35,.5],cloth:[0xc9a566,1,0]});
+// each piece is built at its real place in the unit. x is along the air flow, 0 to 6.4 m
+const unit={
+ CA(K){const {box}=K;[0,1,2].forEach(i=>{box('panel',1.4,.05,2.8,.72+i*1.43,2.52,0);box('frame',.05,.09,2.8,1.43+i*1.43-(i===2?.05:0),2.55,0);box('panel',1.4,2.2,.05,.72+i*1.43,1.4,-1.4);box('frame',.05,2.2,.09,1.43+i*1.43-(i===2?.05:0),1.4,-1.43)});box('panel',4.3,.05,2.8,2.15,.28,0);[.05,4.25].forEach(x=>box('frame',.06,2.25,.06,x,1.4,1.38));box('frame',4.3,.06,.06,2.15,2.5,1.38);box('frame',4.3,.06,.06,2.15,.3,1.38)},
+ IN(K){const {box}=K;[[.72,1.3],[2.12,1.3]].forEach(([x,w])=>{box('yellow',w,2.05,.06,x,1.4,-1.33);box('yellow',w,.06,2.4,x,2.45,-.1)})},
+ FI(K){const {box}=K;[0,1,2,3].forEach(i=>[0,1].forEach(j=>{const z=-1+i*.66,y=.85+j*1.05;box('cream',.14,.94,.58,.24,y,z);[-1,1].forEach(s=>{box('dark',.17,.05,.64,.24,y+s*.49,z);box('dark',.17,1,.05,.24,y,z+s*.3)});for(let q=0;q<5;q++)box('ash',.16,.9,.02,.24,y,z-.22+q*.11)}))},
+ FN(K){const {box,cyl}=K;[-.62,.62].forEach(z=>{cyl('body',.72,.72,1.5,1.1,z,'z','',true);[-.36,.36].forEach(d=>K.add(new T.RingGeometry(.4,.72,40),'body',1.5,1.1,z+d));box('body',.75,.55,.72,2,1.52,z);for(let i=0;i<20;i++){const a=i*.314;box('steel',.03,.13,.62,1.5+Math.cos(a)*.42,1.1+Math.sin(a)*.42,z,a+.6)}cyl('dark',.13,.7,1.5,1.1,z,'z')});cyl('steel',.05,2.6,1.5,1.1,0,'z');[-1.2,0,1.2].forEach(z=>{box('frame',.18,.85,.1,1.5,.68,z);box('dark',.24,.2,.14,1.5,1.1,z)})},
+ MO(K){const {box,cyl}=K;cyl('motor',.21,.55,.75,.62,.92,'z');for(let i=0;i<10;i++){const a=i*.628;box('motor',.05,.05,.46,.75+Math.cos(a)*.215,.62+Math.sin(a)*.215,.92,a)}box('dark',.5,.1,.5,.75,.36,.92);cyl('dark',.13,.08,.75,.62,1.27,'z');cyl('dark',.26,.08,1.5,1.1,1.27,'z');const d=[.75,.48],L=Math.hypot(...d),n=[-d[1]/L,d[0]/L];[-1,1].forEach(s=>K.beam('black',[.75+n[0]*.13*s,.62+n[1]*.13*s,1.27],[1.5+n[0]*.26*s,1.1+n[1]*.26*s,1.27],.045))},
+ HC(K){coil3(K,1.97,.95,'hot')},CC(K){coil3(K,.86,1.05,'water')},
+ DP(K){const {box,cyl}=K;box('steel',.8,.04,2.5,3.15,.34,0);[-.4,.4].forEach(a=>box('steel',.03,.14,2.5,3.15+a,.39,0));[-1.25,1.25].forEach(a=>box('steel',.8,.14,.03,3.15,.39,a));cyl('copper',.04,.5,3.15,.36,1.5,'z')},
+ DA(K){const {box,cyl}=K;[-1.36,-.68,0,.68,1.36].forEach(z=>box('dark',.12,2.2,.06,4.36,1.4,z));[.32,1.4,2.48].forEach(y=>box('dark',.12,.07,2.75,4.36,y,0));for(let i=0;i<4;i++)[0,1,2].forEach(q=>{const z=-1.02+i*.68+(q-1)*.2;cyl('steel',.018,2.25,4.36,1.42,z);[[1.94,(i%2)?1.2:.1],[.86,(i%2)?.1:1.2]].forEach(([y,a])=>{box('char',.02,.96,.19,4.36,y,z).rotation.y=a})})},
+ DM(K){const {box,cyl}=K;for(let i=0;i<4;i++){const z=-1.02+i*.68;box('steel',.2,.12,.36,4.42,2.68,z);box('orange',.2,.1,.36,4.42,2.79,z);cyl('steel',.03,.32,4.36,2.68,z-.2);K.limb3('black',[4.5,2.7,z+.1],[4.62,2.45,z+.14],.013);K.limb3('black',[4.62,2.45,z+.14],[4.6,2.05,z+.1],.013)}},
+ FB(K){const {box}=K;[0,1,2].forEach(q=>{const x=4.5+q*.11,b=q===1?.05:0;[.3,2.5].forEach((y,i)=>box('cloth',.11,.04,2.76+b*2,x,y+(i?b:-b),0));[-1.38,1.38].forEach(z=>box('cloth',.11,2.24+b*2,.04,x,1.4,z+Math.sign(z)*b))})},
+ DU(K){const {box}=K;for(let i=0;i<4;i++){const z=-1.02+i*.68,L=1.6-(i%2)*.35,x=4.85+L/2;[.5,2.3].forEach(y=>box('foil',L,.03,.62,x,y,z));[-.31,.31].forEach(d=>box('foil',L,1.8,.03,x,1.4,z+d));[4.86,4.85+L].forEach(a=>[.5,2.3].forEach(y=>box('steel',.05,.09,.68,a,y,z)))}},
+ BA(K){const {box,cyl,ring}=K;box('conc',4.9,.16,3.1,2.2,-.24,0);[-1.2,1.2].forEach(z=>box('frame',4.4,.14,.16,2.15,.18,z));[.3,1.6,2.9,4.1].forEach(x=>[-1.2,1.2].forEach(z=>{[-.1,-.03,.04,.1].forEach(y=>ring('spr',.09,.02,x,y,z));cyl('dark',.12,.03,x,-.14,z)}))}};
+function coil3(K,y,h,m){const {box,cyl,ring}=K,c=[3.15,y];box('steel',.42,h,2.5,c[0],y,0);for(let i=0;i<34;i++)box('foil',.44,h-.08,.02,c[0],y,-1.16+i*.0705);[-1.27,1.27].forEach(z=>box('frame',.48,h+.06,.04,c[0],y,z));const n=5;for(let i=0;i<n;i++){const t=K.add(new T.TorusGeometry(.075,.022,8,16,Math.PI),'copper',c[0]+((i%2)-.5)*.2,y-h/2+.14+i*(h-.24)/(n-1),1.29,Math.PI/2,0,Math.PI/2)}[-1,1].forEach(s=>{cyl(m,.075,.55,c[0]-.02,y+s*(h/2-.16),1.58,'z');cyl('steel',.12,.05,c[0]-.02,y+s*(h/2-.16),1.84,'z')})}
+const putUnit=(K,k,dx=0,dy=0,dz=0,ry=0)=>{K.place(dx,dy,dz,0,ry);K.limb3=(m,a,b,r)=>limb(K,m,a,b,r);unit[k](K);K.off()};
+const zig=(x,y,w,h,n)=>{let d=`M${x} ${y}`;for(let i=1;i<=n;i++)d+=`L${x+(i%2?w:0)} ${(y+h*i/n).toFixed(1)}`;return kp(d,'s')};
+const coilS=(x,y,w,h)=>kr(x,y,w,h)+zig(x+7,y+8,w-14,h-16,9);
+const fanS=(x,y,r)=>kp(`M${x} ${y-r}H${x+r*1.75}V${y-r*.25}H${x+r*.97}A${r} ${r} 0 1 1 ${x} ${y-r}z`)+kc(x,y,r*.55)+kc(x,y,r*.12,'f')+[0,1,2,3,4,5].map(i=>{const a=i*1.047;return ln([[x+Math.cos(a)*r*.18,y+Math.sin(a)*r*.18],[x+Math.cos(a+.35)*r*.53,y+Math.sin(a+.35)*r*.53]],'s')}).join('');
+// 1 what is inside
+function inside(){const I={
+ CA:['Casing','The outer line around everything.','Thin steel panels, bolted or screwed. The roof gets weak when panels come out, so do not stand on it unless someone has checked it.'],
+ IN:['Insulation lining','Small dots along the inside wall.','Keeps heat in and noise down. Old lining and its glue need a test before you pull it off.'],
+ FI:['Filters','A box with folds, where the air enters.','They hold years of dust. Bag them first, so the dust does not fall on you.'],
+ FN:['Fan','A round shape with an opening on one side.','Pushes the air. Heavy, and it can still turn when the power is off. Block it so that it cannot move.'],
+ MO:['Motor and belt','A small circle joined to the fan by two lines.','The belt can trap fingers. Lock the power off before you take the guard away.'],
+ HC:['Hot coil','A box with a zigzag, at the top.','Steam or hot water runs inside. It can stay hot and hold pressure after the valve is closed.'],
+ CC:['Cold coil','A box with a zigzag, at the bottom.','Cold water runs inside. Even after draining, some water stays in the tubes, so it is heavier than it looks.'],
+ DP:['Drain pan','A shallow tray under the cold coil.','Catches water. Expect dirty water, rust and mould here.'],
+ DA:['Zone dampers','A column of short tilted lines.','Metal blades that mix hot and cold air for each part of the building. They can close on your hand.'],
+ DM:['Damper motors','Small boxes on top of the dampers.','Each one turns the blades for one zone. Low voltage, but still switch it off first.'],
+ FB:['Fabric connector','A wavy line between the unit and the duct.','Soft cloth that stops vibration. In old buildings it may contain asbestos. Do not cut or pull it before the test result.'],
+ DU:['Ducts','Two long lines going out to the rooms.','One duct for each zone. Each piece needs its own support before you cut it loose.'],
+ BA:['Base and springs','Small zigzags under a long beam.','The springs carry the weight. They push up when the load comes off, so the frame can jump or tilt.']};
+ const S=98,X=x=>46+x*S,Y=y=>420-y*S;let g=tx(40,40,'Air unit, cut open from the side','start',20)+ln([[30,Y(-.32)],[712,Y(-.32)]],'m');
+ g+=it('CA',`<rect class="k" x="${X(0)}" y="${Y(2.52)}" width="${4.3*S}" height="${2.24*S}"/>`+ln([[X(0),Y(2.52)],[X(4.3),Y(2.52)]],'mm')+ln([[X(0),Y(.28)],[X(4.3),Y(.28)]],'mm'));
+ g+=it('IN',`<rect class="hit0" x="${X(.5)}" y="${Y(2.49)}" width="${2.1*S}" height="17"/>`+Array.from({length:46},(_,i)=>`<circle class="f" cx="${(X(.52)+((i*.7548)%1)*2.05*S).toFixed(1)}" cy="${(Y(2.46)+((i*.5698)%1)*11).toFixed(1)}" r="1.7"/>`).join('')+ln([[X(.5),Y(2.3)],[X(2.6),Y(2.3)]],'t'));
+ g+=it('FI',kr(X(.14),Y(2.4),.22*S,2*S)+zig(X(.14)+3,Y(2.36),.22*S-6,1.92*S,24));
+ g+=it('BA',kr(X(0),Y(.2),4.3*S,10)+[.3,1.6,2.9,4.1].map(x=>zig(X(x)-9,Y(.1),18,30,5)).join('')+`<rect class="hit0" x="${X(0)}" y="${Y(.2)}" width="${4.3*S}" height="44"/>`);
+ g+=it('MO',ln([[X(.75)-11,Y(.7)-6],[X(1.5)-22,Y(1.15)-14]],'s')+ln([[X(.75)+8,Y(.6)+8],[X(1.5)+14,Y(1.05)+22]],'s')+kc(X(.75),Y(.65),17)+kc(X(.75),Y(.65),4,'f'))+it('FN',fanS(X(1.5),Y(1.12),62));
+ g+=it('HC',coilS(X(2.95),Y(2.4),.42*S,.95*S)+kr(X(3.37),Y(2.3),24,11)+kr(X(3.37),Y(1.68),24,11))+it('CC',coilS(X(2.95),Y(1.38),.42*S,.9*S)+kr(X(3.37),Y(1.28),24,11)+kr(X(3.37),Y(.72),24,11));
+ g+=it('DP',kp(`M${X(2.8)} ${Y(.46)}v10h${.75*S}v-10`,'mm')+`<rect class="hit0" x="${X(2.8)}" y="${Y(.5)}" width="${.75*S}" height="20"/>`);
+ g+=it('DA',`<rect class="hit0" x="${X(4.13)}" y="${Y(2.44)}" width="28" height="${2.1*S}"/>`+[0,1,2,3].map(i=>ln([[X(4.17),Y(2.32-i*.24)],[X(4.36),Y(2.16-i*.24)]],'m')).join('')+[0,1,2,3].map(i=>ln([[X(4.27),Y(1.3-i*.24)],[X(4.27),Y(1.1-i*.24)]],'m')).join(''))+it('DM',kr(X(4.02),Y(2.82),44,24)+ln([[X(4.24),Y(2.57)],[X(4.24),Y(2.4)]],'m'));
+ g+=it('FB',[2.42,.4].map(y=>kp(`M${X(4.42)} ${Y(y)}q8 -15 16 0t16 0`,'m')).join('')+`<rect class="hit0" x="${X(4.42)}" y="${Y(2.52)}" width="33" height="${2.24*S}"/>`);
+ g+=it('DU',kr(X(4.82),Y(2.36),1.85*S,1.9*S)+ln([[X(5.9),Y(2.36)],[X(5.9),Y(.46)]],'t')+`<path class="air" ${ar} d="M${X(5.05)} ${Y(1.4)}H${X(6.4)}"/>`)+`<path class="air" ${ar} d="M${X(.42)} ${Y(1.75)}h32"/>`+`<path class="air" ${ar} d="M${X(3.68)} ${Y(1.5)}h34"/>`;
+ g+=tagAt(I,{CA:[X(1),Y(3.05),X(1),Y(2.54)],IN:[X(2.2),Y(3.05),X(2.2),Y(2.4)],FI:[X(.25),Y(3.05),X(.25),Y(2.3)],FN:[X(1.75),Y(-.72),X(1.65),Y(.6)],MO:[X(.75),Y(-.72),X(.75),Y(.55)],HC:[X(3.16),Y(3.05),X(3.16),Y(2.3)],CC:[X(2.6),Y(-.72),X(3),Y(.7)],DP:[X(3.35),Y(-.72),X(3.35),Y(.38)],DA:[X(4.25),Y(-.72),X(4.27),Y(.5)],DM:[X(4.24),Y(3.2)],FB:[X(4.95),Y(3.05),X(4.58),Y(2.48)],DU:[X(6),Y(3.05),X(5.9),Y(2.3)],BA:[X(.08),Y(-.72),X(.2),Y(.12)]});
+ return{svg:sheet(g+sideList('What is inside',I,70,40),'Invented unit. A real one can be larger, and its parts may be in a different order.'),items:asItems(I,'Item '),dir:[.28,.5,1],dirs:{DA:[.9,.35,.8],FB:[.9,.35,.8],DM:[.7,.6,1],DU:[.9,.4,.9]},scene(K){K.use('floor');K.box('conc',9.5,.1,5.4,3.1,-.38,0);Object.keys(unit).forEach(k=>{K.use(k);putUnit(K,k)})}}}
+// 2 order
+function takeOut(){const I={
+ S1:['Read the test results','A clipboard with a list.','Fabric, lining, gaskets, sealant and pipe insulation. If something has no result, treat it as asbestos and stop.'],
+ S2:['Shut off and lock','Two valves with locks, on the main pipe and on the bypass.','A bypass lets steam pass around a closed main valve. A qualified person locks and tests steam, water, power and controls.'],
+ S3:['Drain and check','A pipe with a drop and a bucket.','Open the low point carefully. Hot water and pressure can stay inside. Check that it is empty, do not guess.'],
+ S4:['Prepare the area','A platform with rails, and a barrier.','A safe place to stand, a clear way out and nobody below. Protect any sprinkler pipe near the work.'],
+ S5:['Fabric and ducts','The right side moves away first.','If the fabric contains asbestos, it is removed under the asbestos work plan before other work. Then the ducts come down, piece by piece, with support.'],
+ S6:['Dampers and motors','A column of blades with small boxes.','Take the motors off first. Tie or block the blades, so they cannot close on a hand.'],
+ S7:['Casing, from the top','Plates that lift up and away.','Roof panels first, then the walls. Leave the frame until the heavy parts inside are supported.'],
+ S8:['Coils','Two boxes that hang from a hoist.','Often the heaviest and most awkward parts. Attach the lifting gear before the last bolt comes out. Never stand below or between the coil and a wall.'],
+ S9:['Fan and motor','The round part on the left.','Take off the belt, then the motor, then the fan. The weight is not in the middle, so it can roll.'],
+ S10:['Base and clean-up','The long beam at the bottom.','Release the springs slowly. Sort the metal, cover sharp edges and check the floor for holes.']};
+ let g=tx(40,40,'Before any tool touches the unit','start',20)+tx(40,238,'Then take it apart from the outside in','start',20)+ln([[30,196],[706,196]],'t');
+ g+=it('S1',kr(58,84,78,100)+kr(80,76,34,14)+[0,1,2,3].map(i=>kr(68,102+i*19,10,10,'s')+ln([[86,108+i*19],[124-(i%2)*12,108+i*19]],'s')).join(''));
+ const lock=(x,y)=>kr(x-8,y,16,13)+kp(`M${x-5} ${y}v-6a5 5 0 0 1 10 0v6`,'s'),vv=(x,y)=>kp(`M${x-14} ${y-10}v20L${x+14} ${y-10}v20z`)+ln([[x,y],[x,y-18]],'s')+lock(x,y-32);
+ g+=it('S2',`<rect class="hit0" x="184" y="70" width="170" height="116"/>`+ln([[184,172],[354,172]],'m')+ln([[208,172],[208,116],[330,116],[330,172]],'m')+vv(242,172)+vv(298,116));
+ g+=it('S3',ln([[392,110],[470,110],[470,128]],'m')+kp('M456 128h28l-14 12z')+kp('M470 142q-9 12 0 16q9 -4 0 -16z')+kp('M446 158h48l-6 28h-36z')+`<rect class="hit0" x="392" y="96" width="106" height="92"/>`);
+ g+=it('S4',ln([[546,128],[660,128]],'mm')+[552,654].map(x=>ln([[x,186],[x,92]],'m')).join('')+[94,111].map(y=>ln([[552,y],[654,y]],'s')).join('')+ln([[552,186],[654,132]],'s')+ln([[654,186],[552,132]],'s')+`<rect class="hit0" x="544" y="88" width="118" height="100"/>`);
+ g+=it('S10',kr(150,540,330,12)+[170,265,365,460].map(x=>zig(x-9,553,18,22,4)).join(''))+ln([[30,578],[706,578]],'m');
+ g+=it('S9',fanS(150,440,46)+kc(76,498,15)+kc(76,498,4,'f')+ln([[70,484],[122,404]],'s')+ln([[88,508],[166,484]],'s'));
+ g+=it('S7',[[96,300,74],[178,286,74]].map(([x,y,w])=>kr(x,y,w,9)).join('')+kr(262,332,9,90)+`<path class="m" ${ar} d="M170 340v-34"/>`);
+ g+=it('S8',ln([[300,270],[432,270]],'mm')+[306,426].map(x=>ln([[x,272],[x,536]],'s')).join('')+[338,394].map(x=>ln([[x,270],[x,330]],'s')+kc(x,326,5)).join('')+coilS(318,332,40,112)+coilS(374,332,40,126));
+ g+=it('S6',kr(462,330,30,150)+[0,1,2,3,4,5].map(i=>ln([[467,346+i*23],[487,358+i*23]],'m')).join('')+kr(456,304,42,20)+`<path class="s" ${ar} d="M498 408h24"/>`);
+ g+=it('S5',kp('M536 336q7 -13 14 0t14 0','m')+kp('M536 474q7 -13 14 0t14 0','m')+kr(576,336,110,138)+ln([[630,336],[630,474]],'t')+`<rect class="hit0" x="534" y="324" width="34" height="156"/>`+`<path class="m" ${ar} d="M604 408h66"/>`);
+ g+=tagAt(I,{S1:[40,96],S2:[348,92],S3:[424,86],S4:[686,100],S5:[630,312],S6:[476,284],S7:[62,304],S8:[366,292],S9:[60,440],S10:[508,546]});
+ return{svg:sheet(g+sideList('One possible order',I,70,46),'One example. The written plan for your job decides the order.'),items:asItems(I,'Step '),h:['On the drawing','Why it matters'],dir:[.12,.62,1],dirs:{S5:[.85,.45,.9],S6:[.95,.4,.7],S1:[.1,1,.9]},scene(K){const {use,box,cyl,ball,ring,beam}=K,L=(m,a,b,r)=>limb(K,m,a,b,r);
+  use('floor');box('conc',15.5,.1,11,3,-.38,.8);use('S10');putUnit(K,'BA');box('frame',4.3,.05,2.7,2.15,.27,0);
+  use('S9');putUnit(K,'FN',-3.2,-.55,.2);putUnit(K,'MO',-3.5,-.55,1.5);
+  use('S7');[0,1,2].forEach(i=>{box('panel',1.36,.05,2.7,.7+i*1.5,3.55+i*.28,-.4).rotation.x=.12;box('panel',1.36,2.1,.05,.7+i*1.5,1.45,-2.5-i*.1).rotation.x=-.1});[0,4.3].forEach(x=>[-1.35,1.35].forEach(z=>box('frame',.07,2.2,.07,x,1.4,z)));
+  use('S8');[1.25,4.05].forEach(x=>[1.9,4.3].forEach(z=>{beam('ylw',[x,-.3,z],[x,3,3.1],.1);box('dark',.24,.1,.24,x,-.28,z)}));box('ylw',3.2,.18,.18,2.65,3.05,3.1);[1.95,3.35].forEach(x=>{box('redb',.24,.3,.2,x,2.8,3.1);for(let i=0;i<9;i++)ring('dark',.035,.011,x,2.6-i*.06,3.1,i%2?0:Math.PI/2,i%2?Math.PI/2:0)});K.place(1.95,-.35,6.25,0,Math.PI/2);K.off();
+  [[1.95,.95,'hot',1.5],[3.35,1.05,'water',1.46]].forEach(([x,h,m,y])=>{K.place(x-3.15,y-1.97,3.1);coil3(K,1.97,h,m);K.off();beam('dark',[x,2.1,3.1],[x,y+h/2,2.1],.03);beam('dark',[x,2.1,3.1],[x,y+h/2,4.1],.03)});
+  use('S6');putUnit(K,'DA',1.4);putUnit(K,'DM',1.4,.55);use('S5');putUnit(K,'FB',2.2);putUnit(K,'DU',2.75);
+  const z0=4.6;use('S1');box('wood',1.1,.08,.8,-3.6,.55,z0);[-.45,.45].forEach(a=>[-.3,.3].forEach(b=>box('dark',.06,.85,.06,-3.6+a,.1,z0+b)));box('wood',.5,.03,.62,-3.75,.61,z0);box('white',.42,.02,.52,-3.75,.635,z0+.02);[0,1,2,3].forEach(i=>{box('dark',.22,.012,.03,-3.7,.65,z0-.16+i*.11);box('mold',.05,.014,.05,-3.89,.65,z0-.16+i*.11)});box('clearb',.26,.12,.2,-3.28,.66,z0);box('cloth',.14,.05,.1,-3.28,.64,z0);
+  use('S2');K.pipe(.09,[[-2.3,.35,z0],[.2,.35,z0]],'hot');K.pipe(.07,[[-1.95,.35,z0],[-1.95,1.05,z0],[-.15,1.05,z0],[-.15,.35,z0]],'hot');[.35,1.05].forEach(y=>{cyl('body',.17,.34,-1.05,y,z0,'x');cyl('steel',.03,.42,-1.05,y+.25,z0);ring('wheel',.17,.025,-1.05,y+.44,z0);box('redb',.15,.13,.08,-1.05+.17,y+.28,z0+.13);ring('steel',.045,.012,-1.05+.17,y+.38,z0+.13,0);box('white',.14,.2,.015,-1.05-.14,y+.22,z0+.2)});[-2.1,0].forEach(x=>box('frame',.08,.65,.08,x,0,z0));
+  use('S3');K.pipe(.06,[[.75,1,z0],[1.5,1,z0],[1.5,.6,z0]],'water');cyl('brass',.08,.12,1.5,.62,z0);box('wheel',.24,.03,.05,1.5,.7,z0+.1);for(let i=0;i<4;i++)ball('clean',.035,1.5,.48-i*.12,z0,1,1.4,1);cyl('body',.24,.42,1.5,-.12,z0,'y',.29,true);cyl('clean',.26,.02,1.5,-.02,z0);cyl('body',.24,.02,1.5,-.32,z0);box('frame',.07,1.35,.07,.85,.35,z0);
+  use('S4');const px=6.1,pz=4.1;[-.9,.9].forEach(a=>[-.45,.45].forEach(b=>{box('ylw',.06,2.6,.06,px+a,.95,pz+b);cyl('black',.09,.06,px+a,-.26,pz+b,'z')}));box('wood',1.85,.06,.95,px,1.15,pz);[1.65,2.2].forEach(y=>{[-.45,.45].forEach(b=>box('ylw',1.8,.045,.045,px,y,pz+b));box('ylw',.045,.045,.9,px+.9,y,pz)});[-.45,.45].forEach(b=>beam('ylw',[px-.9,-.2,pz+b],[px+.9,1.1,pz+b],.035));[3.6,4.9].forEach(x=>{cyl('orange',.16,.55,x,-.05,5.5,'y',.03);box('orange',.36,.04,.36,x,-.3,5.5);cyl('white',.1,.09,x,0,5.5,'y',.08)});box('redb',1.3,.07,.02,4.25,.2,5.5)}}}
+builds.room={n:'Mechanical room'};
+const LR=[
+ ['Inside a big air unit','','Inside the unit',inside,'A machine that heats and cools air for several rooms, cut open so you can see every part.',['Follow the blue arrows. Air goes from left to right.','A box with a zigzag is a coil, with steam or water inside.','For each part, ask: is it tested, shut off and supported?'],'Demolition crews, mechanics and supervisors'],
+ ['Taking out a big machine','','Take-apart order',takeOut,'Ten steps, from the test results to a clean floor. In 3D the unit is pulled apart, so you can see each group.',['The top row happens before any cutting.','Then work from the outside in, and from the top down.','Support each heavy part before you release it.'],'Demolition crews, riggers and supervisors']];
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
@@ -736,14 +825,14 @@ $('pick').innerHTML=types.map((t,i)=>`<option value="${i}">${i+1}. ${t[0]}</opti
 if($('order'))$('order').innerHTML=CFG.order.map(([i,t])=>`<li><button data-d="${i}"><b>${i+1}. ${types[i][0]}</b><span>${t}</span></button></li>`).join('');
 const nodes=k=>document.querySelectorAll(`#sheet .i[data-k="${k}"]`);
 const mark=()=>document.querySelectorAll('#sheet .i').forEach(e=>{e.classList.toggle('on',e.dataset.k===sel)});
-const tt=()=>CFG.alt?.(pk,dn)||types[dn];
+const cnt=p=>CFG.n?.[p]||types.length,tt=()=>CFG.alt?.(pk,dn)||types[dn];
 function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
  $('info').innerHTML=o?`<div><h2>${o.n}</h2><p>${o.g}</p></div><div><h3>${D.h?.[0]||'On the drawing'}</h3><p>${o.r}</p></div><div><h3>${D.h?.[1]||'In real life'}</h3><p>${o.t}</p></div><div class="n"><button data-a="-1">Previous</button><button data-a="1">Next</button></div>`
  :`<div><h2>How to read it</h2></div><div><ol>${t[5].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h3>Who uses it</h3><p>${t[6]}.</p></div><div class="n"><button data-a="1">Start</button></div>`}
 function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
-function open(p,d,keep){pk=p;dn=d;const P=plants[pk],t=tt();D=t[3](P,pk);
+function open(p,d,keep){pk=p;dn=d=d<cnt(p)?d:0;const P=plants[pk],t=tt();D=t[3](P,pk);
  $('sheet').innerHTML=D.svg;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
- document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});[...$('pick').options].forEach((o,i)=>o.textContent=`${i+1}. ${(CFG.alt?.(pk,i)||types[i])[0]}`);$('pick').value=dn;
+ document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('pick').innerHTML=types.slice(0,cnt(pk)).map((t,i)=>`<option value="${i}">${i+1}. ${(CFG.alt?.(pk,i)||t)[0]}</option>`).join('');$('pick').value=dn;
  $('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
 
  sel=keep&&D.items[sel]?sel:null;mark();info();stage?.load(D.key||(D.plant?'plant'+pk:'d'+dn+pk),D.scene,D.top?[-.12,1.5,1]:D.dir||(D.plant?[-.85,.72,1]:[-.28,.42,1]),D.plant);stage?.show(sel);
