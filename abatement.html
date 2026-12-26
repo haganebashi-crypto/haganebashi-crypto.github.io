@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Abatement and demolition in 3D</title>
-<meta name="description" content="Learn to read hazard plans, survey tables, containment layouts and demolition plans. Click any part to see it in 3D, for a school, a house and a fire-damaged building, and choose the right tool for the job.">
+<meta name="description" content="Learn to read hazard plans, survey tables, containment layouts and demolition plans. Click any part to see it in 3D, for a school, a house, a fire-damaged building and an old boiler house, and choose the right tool for the job.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
@@ -90,6 +90,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <li><div><a href="https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/health-risks-asbestos.html">Health Canada: asbestos and your health</a><span>Where asbestos is found in older buildings</span></div></li>
 <li><div><a href="https://www.osha.gov/sites/default/files/publications/OSHA_FS-3629.pdf">OSHA: silica dust from chipping tools</a><span>Water and vacuum shrouds</span></div></li>
 <li><div><a href="https://constructionsafetyns.ca/fall-protection-safety-for-construction-work-in-nova-scotia/">Construction Safety Nova Scotia: fall protection</a><span>When it is needed, anchors, harness, rescue</span></div></li>
+<li><div><a href="https://www.hse.gov.uk/agriculture/experience/falls-fragile.htm">HSE (UK): falls through fragile roofs</a><span>Cement roof sheets, platforms, nets. Checked 26 December</span></div></li>
 <li><div><a href="https://www.ccohs.ca/oshanswers/chemicals/whmis_ghs/pictograms.html">CCOHS: WHMIS pictograms</a><span>What each symbol means</span></div></li>
 <li><div><a href="https://www.worksafebc.com/en/health-safety/hazards-exposures/lead">WorkSafeBC: lead</a><span>Washing, clothes, order of controls</span></div></li>
 <li><div><a href="https://novascotia.ca/just/regulations/regs/envasbestos.htm">Nova Scotia: asbestos waste rules</a><span>Double bags and drums</span></div></li></ul></div>
@@ -100,7 +101,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"school",title:"Abatement and demolition in 3D",n:{room:2,school:5,house:5,fire:5,tools:1},groups:[["Places",["school","house","fire","room"]],["Work skills",["safe","tools"]]],old:{"#school-6":"#tools-1","#house-6":"#tools-1","#fire-6":"#tools-1"},alt:(p,d)=>p==="tools"?types[5]:p==="room"?LR[d]:p==="safe"?LS[d]:d===2?L3[p]:null};
+const CFG={first:"school",title:"Abatement and demolition in 3D",n:{boiler:5,room:2,school:5,house:5,fire:5,tools:1},groups:[["Places",["school","house","fire","boiler","room"]],["Work skills",["safe","tools"]]],old:{"#school-6":"#tools-1","#house-6":"#tools-1","#fire-6":"#tools-1"},alt:(p,d)=>p==="tools"?types[5]:p==="boiler"?LBH[d]:p==="room"?LR[d]:p==="safe"?LS[d]:d===2?L3[p]:null};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -816,6 +817,175 @@ builds.room={n:'Mechanical room'};builds.tools={n:'Tools'};
 const LR=[
  ['Inside a big air unit','','Inside the unit',inside,'A machine that heats and cools air for several rooms, cut open so you can see every part.',['Follow the blue arrows. Air goes from left to right.','A box with a zigzag is a coil, with steam or water inside.','For each part, ask: is it tested, shut off and supported?'],'Demolition crews, mechanics and supervisors'],
  ['Taking out a big machine','','Take-apart order',takeOut,'Ten steps, from the test results to a clean floor. In 3D the unit is pulled apart, so you can see each group.',['The top row happens before any cutting.','Then work from the outside in, and from the top down.','Support each heavy part before you release it.'],'Demolition crews, riggers and supervisors']];
+Object.assign(col,{good:[0x2f9a57,.6,0],bad:[0xd42b1c,.6,0],path:[0xb9d3c4,1,0],wat:[0x1583c4,.3,0],ylwh:[0xf2c200,.7,0],ylw2:[0xf2c200,.7,0]});
+const PW=(pts,w,c='')=>{const d='M'+pts.map(q=>q.map(v=>+v.toFixed(1)).join(' ')).join('L');return`<path class="pw" style="stroke-width:${w+5}" d="${d}"/><path class="pi" style="stroke-width:${w}${c}" d="${d}"/>`};
+// ---------- boiler house, step by step: an invented brick building, 14 x 9 m, with an old boiler and an asbestos cement roof ----------
+const yr=x=>6+2.4*(1-Math.abs(x-7)/7),rA=Math.atan(2.4/7),rL=Math.hypot(7,2.4);
+const secB=(ox,oy,s)=>({X:x=>ox+x*s,Y:y=>oy-y*s,s});
+// walls, floor and roof frame in section
+const shellS=({X,Y,s},o={})=>ln([[X(-3),Y(0)],[X(17),Y(0)]].map(([x,y])=>[Math.max(16,Math.min(x,712)),y]),'m')+[0,13.65].map(x=>kr(X(x),Y(6),.35*s,6*s)).join('')+(o.frame===0?'':ln([[X(0),Y(6)],[X(14),Y(6)]],'s')+ln([[X(0),Y(6)],[X(7),Y(8.4)],[X(14),Y(6)]],'s')+[3.5,7,10.5].map(x=>ln([[X(x),Y(6)],[X(x),Y(yr(x))]],'s')).join('')+ln([[X(3.5),Y(yr(3.5))],[X(7),Y(6)],[X(10.5),Y(yr(10.5))]],'s'));
+const purS=({X,Y,s},xs)=>xs.map(x=>{const a=(x<7?-1:1)*rA*57.3;return`<rect class="k" x="-5" y="-12" width="10" height="12" transform="translate(${X(x).toFixed(1)} ${Y(yr(x)).toFixed(1)}) rotate(${a.toFixed(1)})"/>`}).join(''),PX=[.6,2.7,4.8,6.6,7.4,9.2,11.3,13.4];
+const boilS=(x,y,s)=>kc(x,y,1.4*s)+kc(x,y,.55*s)+kc(x,y,.3*s)+[0,1,2,3,4,5,6,7].map(i=>kc(x+Math.cos(i*.785)*1.05*s,y+Math.sin(i*.785)*1.05*s,.07*s,'f')).join('')+kr(x-.25*s,y-1.75*s,.5*s,.4*s);
+const lineAt=(a,b,off,{X,Y},c)=>{const A=[X(a),Y(yr(a))],B=[X(b),Y(yr(b))],l=Math.hypot(B[0]-A[0],B[1]-A[1]),n=[(B[1]-A[1])/l*off,-(B[0]-A[0])/l*off];return ln([[A[0]+n[0],A[1]+n[1]],[B[0]+n[0],B[1]+n[1]]],c)};
+// 3D building. o.wins: boards over openings, o.pur: which purlins, o.id: part names
+const bx=x=>x-7;
+const slab=(K,m,side,z0,z1,t0,t1,lift,th=.05,rib)=>{const a=-side*rA,n=[Math.sin(rA)*side,Math.cos(rA)],t=(t0+t1)/2,cx=side*7*(1-t)+n[0]*lift,cy=6+2.4*t+n[1]*lift,L=(t1-t0)*rL;K.box(m,L,th,z1-z0,cx,cy,(z0+z1)/2,a);if(rib)for(let z=z0+.14;z<z1;z+=.28)K.box(m,L,.07,.1,cx+n[0]*.05,cy+n[1]*.05,z,a)};
+function bhouse(K,o={}){const {use,box,cyl,beam,add}=K,I=o.id||{};use('base');box('conc',o.wide||20,.2,13,o.cx||0,-.1,0);
+ use('walls');box('brick',14,6,.3,0,3,-4.5);{const s=new T.Shape([[-7,6],[7,6],[0,8.4]].map(q=>new T.Vector2(...q)));add(new T.ExtrudeGeometry(s,{depth:.3,bevelEnabled:false}),'brick',0,0,-4.65)}box('brick',.3,6,9,-6.85,3,0);box('brick',.3,1,9,6.85,.5,0);box('brick',10.6,.7,.3,1.55,.35,4.4);[-4.2,0,4.2].forEach(x=>box('lit',1.6,2,.36,x,3.6,-4.5));box('lit',.36,2,1.6,-6.85,3.6,-2.2);
+ use(I.frame||'frame');[-3.6,0,3.6].forEach(z=>{beam('frame',[-7,6,z],[7,6,z],.14);[-1,1].forEach(s=>{beam('frame',[s*7,6,z],[0,8.4,z],.16);beam('frame',[s*3.5,6,z],[s*3.5,7.2,z],.1);beam('frame',[0,6,z],[s*3.5,7.2,z],.1)});beam('frame',[0,6,z],[0,8.4,z],.1);[-6.6,6.6].forEach(x=>box('frame',.22,6,.22,x,3,z))});
+ PX.forEach(x=>{const X=bx(x),s=X<0?-1:1,hole=o.hole&&x>2&&x<6.7;use(I.pur||'pur');const y=yr(x)+.1;if(hole)[[-4.4,-2.6],[2.6,4.4]].forEach(([a,b])=>K.box('wood',.14,.18,b-a,X,y,(a+b)/2,-s*rA));else K.box('wood',.14,.18,8.9,X,y,0,-s*rA)})}
+const boil3=(K,x,y,z)=>{const {box,cyl}=K;cyl('body',1.4,3.8,x,y,z,'z');[-1.95,1.95].forEach(d=>cyl('dark',1.48,.12,x,y,z+d,'z'));cyl('steel',.55,.14,x,y,z+2.05,'z');cyl('dark',.3,.2,x,y,z+2.12,'z');for(let i=0;i<10;i++)cyl('bolt',.07,.2,x+Math.cos(i*.628)*1.1,y+Math.sin(i*.628)*1.1,z+2.02,'z');cyl('steel',.28,.5,x,y+1.55,z-.9);cyl('steel',.18,.45,x,y+1.52,z+.8);[-1.1,1.1].forEach(d=>box('dark',2.3,.35,.3,x,y-1.35,z+d))};
+const suit={coat:'white',pants:'white',hat:'white',boot:'white',glove:'blueP'};
+// 1 set up
+function bSet(){const I={
+ ZN:['Barrier and signs','A dashed line around the whole site.','Only trained people with the right gear go inside. The signs say why.'],
+ SE:['Sealed openings','Thick black lines on the windows and doors.','Plastic sheets and tape close every hole, so fibres stay inside.'],
+ NA:['Negative air unit','A box with a fan, and an arrow that goes out.','A fan pulls air out through a HEPA filter. Air leaks in, not out.'],
+ SM:['Smoke test','A small cloud near a sealed window.','Someone makes safe smoke and watches it. If smoke comes out, there is a hole to close.'],
+ AM:['Air monitors','Small circles with the letters AM.','They collect fibres from the air. A laboratory counts them, so people know that the seal works.'],
+ DR:['Dirty room','The first room beside the work area.','Take off the suit here and leave it. Keep the respirator on.'],
+ SH:['Shower','The room in the middle.','Wash with the respirator still on, then take it off.'],
+ CR:['Clean room','The last room, beside the outside door.','Clean clothes and lockers. Dirty things never come here.'],
+ WF:['Water filter','A small box joined to the shower.','Shower water can hold fibres, so it goes through a filter first.'],
+ WW:['Waste way out','A second door on the other side.','Sealed bags leave here, not through the clean room.']};
+ const s=29,X=x=>232+x*s,Y=z=>150+z*s;let g=tx(24,40,'Step 1: close the building before you open the roof','start',20)+tx(24,64,'Plan, seen from above','start',16);
+ g+=it('ZN',`<path class="d" d="M26 92H704V${Y(11)}H26z" style="stroke-width:3"/><path class="hit" d="M26 92H704V${Y(11)}H26z"/>`);
+ g+=kr(X(0),Y(0),14*s,9*s)+kr(X(.35),Y(.35),13.3*s,8.3*s,'s')+`<circle class="d" cx="${X(5)}" cy="${Y(4.5)}" r="${1.5*s}"/>`+tx(X(5),Y(4.5)+6,'Boiler','middle',16);
+ g+=it('SE',[[2,0],[6.2,0],[10.4,0]].map(([x,z])=>`<path d="M${X(x)} ${Y(z)+5}h${1.7*s}" stroke="#0c1c20" stroke-width="11"/>`).join('')+`<path d="M${X(0)+5} ${Y(1.4)}v${1.6*s}" stroke="#0c1c20" stroke-width="11"/>`);
+ g+=it('NA',kr(X(11.2),Y(1),2*s,1.3*s)+kc(X(12.2),Y(1.65),13)+ln([[X(12.2)-9,Y(1.65)],[X(12.2)+9,Y(1.65)]],'s')+ln([[X(12.2),Y(1.65)-9],[X(12.2),Y(1.65)+9]],'s')+`<path class="m" ${ar} d="M${X(13.2)} ${Y(1.65)}H${X(15.4)}"/>`);
+ g+=it('SM',kp(`M${X(7)} ${Y(1.5)}q-12 -2 -9 -13q2 -10 13 -7q6 -12 17 -5q12 -2 11 10q9 5 2 13q-6 6 -13 2z`,'s')+`<rect class="hit0" x="${X(6.6)}" y="${Y(.45)}" width="50" height="36"/>`);
+ const am=(x,z)=>kc(X(x),Y(z),15)+tx(X(x),Y(z)+5,'AM','middle',13);g+=it('AM',am(9.4,6.6)+am(15.3,3.6)+am(-1.2,8.6));
+ const rm=(k,i,t)=>it(k,kr(X(-1.95-i*1.95),Y(3.6),1.95*s,2.4*s)+tx(X(-1.95-i*1.95)+.975*s,Y(4.95),t,'middle',14));g+=rm('DR',0,'Dirty')+rm('SH',1,'Shower')+rm('CR',2,'Clean')+[0,1,2,3].map(i=>`<path d="M${X(-i*1.95)} ${Y(4.35)}v${.9*s}" stroke="#fff" stroke-width="5"/>`).join('');
+ g+=it('WF',ln([[X(-2.9),Y(6)],[X(-2.9),Y(6.9)]],'m')+kr(X(-3.4),Y(6.9),s,.8*s));
+ g+=it('WW',`<path d="M${X(14)-5} ${Y(5.6)}v${1.5*s}" stroke="#fff" stroke-width="13"/>`+kr(X(14),Y(5.5),1.5*s,1.7*s)+`<path class="m" ${ar} d="M${X(14.3)} ${Y(6.35)}H${X(16)}"/>`);
+ g+=tagAt(I,{ZN:[60,92],SE:[X(3.2),Y(-1.1),X(3.2),Y(0)],NA:[X(12.2),Y(3.3),X(12.2),Y(2.3)],SM:[X(8.6),Y(2.4),X(8),Y(1.4)],AM:[X(8),Y(7.6),X(9),Y(6.9)],DR:[X(-1),Y(2.6)],SH:[X(-2.9),Y(2.6)],CR:[X(-4.9),Y(2.6)],WF:[X(-4.6),Y(7.3),X(-3.4),Y(7.3)],WW:[X(14.8),Y(8.2),X(14.8),Y(7.2)]});
+ return{svg:sheet(g+sideList('Set up first',I,74,44),'Invented building. The whole site is ready before anyone touches the roof or the boiler.'),items:asItems(I,'Item '),h:['On the plan','Why it matters'],dir:[-.45,.75,1],scene(K){const {use,box,cyl,ball,pipe,ring}=K;bhouse(K,{wide:24,cx:-1});use('boilr');box('brick',3.4,.7,4.4,-2,.35,0);boil3(K,-2,2.4,0);use('roofg');slab(K,'clearb',-1,-4.4,4.4,0,1,.3,.04);slab(K,'clearb',1,-4.4,4.4,0,1,.3,.04);
+  use('ZN');ex3.fence(K,-12.8,-6.3,10.8,-6.3);ex3.fence(K,10.8,-6.3,10.8,6.3);ex3.fence(K,-12.8,-6.3,-12.8,6.3);box('ylw',.9,.7,.05,10.8,1.2,2);
+  use('SE');[-4.2,0,4.2].forEach(x=>{box('black',1.9,2.3,.06,x,3.6,-4.3);[-1,1].forEach(d=>box('redb',.08,2.3,.08,x+d*.95,3.6,-4.29))});box('black',.06,2.3,1.9,-6.66,3.6,-2.2);
+  use('NA');box('ylw',1.6,1.3,1.1,5.2,.65,-2.9);cyl('dark',.42,.1,4.38,.7,-2.9,'x');pipe(.24,[[6,.7,-2.9],[8.4,.7,-2.9]],'steel');cyl('dark',.28,.08,8.4,.7,-2.9,'x');use('SM');for(let i=0;i<14;i++)ball('clearb',.25+.12*(i%3),.4+((i*.7548)%1)*1.6,3+((i*.5698)%1)*1.4,-3.7+((i*.371)%1)*.5);
+  use('AM');[[2.4,2],[8.3,-.9],[-8.2,4.9]].forEach(([x,z])=>{for(let i=0;i<3;i++)K.beam('dark',[x,1.3,z],[x+Math.cos(i*2.1)*.4,0,z+Math.sin(i*2.1)*.4],.05);box('good',.4,.3,.3,x,1.4,z);cyl('white',.09,.14,x,1.68,z)});
+  const rm=(k,i,m)=>{const x=-8-i*1.95,z=.3;use(k);box(m,1.9,.08,2.4,x,.04,z);box('white',1.9,2.2,.06,x,1.1,z-1.2);box('white',1.9,.6,.06,x,.3,z+1.2);[-.95,.95].forEach(d=>{box('white',.06,2.2,.7,x+d,1.1,z-.85);box('white',.06,2.2,.7,x+d,1.1,z+.85)})};
+  rm('DR',0,'redb');box('ylw',.5,.7,.5,-8.4,.4,1);use('DR');fig(K,-7.7,.05,.2,{...suit,ry:-1.2});rm('SH',1,'clean');cyl('steel',.03,2,-9.95,1,-.7);cyl('steel',.14,.05,-9.95,2,-.4);for(let i=0;i<8;i++)cyl('wat',.012,1.6,-9.95+Math.cos(i)*.12,1.1,-.4+Math.sin(i)*.12);rm('CR',2,'good');[-.6,0,.6].forEach(d=>box('blueP',.5,1.7,.4,-11.9+d,.9,-.6));use('WF');pipe(.06,[[-9.95,.1,1.5],[-9.95,.1,2.6]],'wat');box('body',.8,.7,.6,-9.95,.4,2.9);cyl('steel',.16,.5,-9.95,1,2.9);use('WW');box('clearb',2,2.2,1.9,7.9,1.1,2);for(let i=0;i<4;i++)ball('yellow',.32,7.5+(i%2)*.7,.32,1.7+(i>1?.6:0),1,.85,1);use('WW')}}}
+// 2 hidden tank
+function bTank(){const I={
+ BO:['Old boiler','A large circle on a brick base.','It heated water with oil. Even when it has been cold for years, water and oil can still be inside.'],
+ PI:['Covered pipes','Thick lines between the boiler and the wall.','White covering on old pipes often contains asbestos. It needs a test result before anyone touches it.'],
+ VT:['Clue: vent pipe outside','A thin pipe on the wall with a bent top.','A pipe that goes into the ground and has no clear use. Tanks need air, so a vent often means that there is a tank.'],
+ FP:['Clue: fill cap','A small cap on the wall beside the vent.','A truck once connected its hose here. Follow this pipe to find the tank.'],
+ ST:['Clue: black stain','Dark marks on the floor.','Thick black oil comes up through cracks. Bunker oil is heavy fuel oil, so slow that it must be heated to flow.'],
+ BR:['Brick cover','A row of bricks in the floor that does not match.','Someone closed the pit long ago and drew nothing. Different bricks are a sign to ask questions.'],
+ TK:['Hidden oil tank','A dashed box below the floor.','It was not on any drawing. The oil and its gas can burn, so stop work and call the supervisor.'],
+ OI:['Oil at the bottom','A black layer in the tank.','A pump takes most of it. The last part is thick and must be cleaned out by a special crew.'],
+ PM:['Pump truck','A tank on wheels with a hose.','A licensed company takes the oil away. The job cannot continue until it is empty and clean.']};
+ const F=secB(150,440,34),{X,Y,s}=F;let g=tx(24,40,'Step 2: look for what the drawing does not show','start',20)+tx(24,64,'Section, seen from the side','start',16)+`<rect x="16" y="${Y(0)}" width="696" height="150" fill="#ece6da"/>`+shellS(F)+purS(F,PX)+lineAt(0,7,14,F,'m')+lineAt(7,14,14,F,'m');
+ g+=it('PI',PW([[X(5),Y(3.9)],[X(5),Y(4.9)],[X(13.6),Y(4.9)]],13)+PW([[X(6.2),Y(2.4)],[X(8.2),Y(2.4)],[X(8.2),Y(3.6)],[X(13.6),Y(3.6)]],13))+it('BO',kr(X(3.3),Y(.9),3.4*s,.9*s)+boilS(X(5),Y(2.3),s));
+ g+=it('TK',`<rect x="${X(9)}" y="${Y(-.7)}" width="${3.6*s}" height="${2.2*s}" fill="#fff" stroke="#0c1c20" stroke-width="2.6" stroke-dasharray="9 5"/>`)+it('OI',`<rect x="${X(9)+3}" y="${Y(-2)}" width="${3.6*s-6}" height="${.9*s-3}" fill="#22282a"/>`);
+ g+=it('BR',Array.from({length:11},(_,i)=>kr(X(9)+i*3.6*s/11,Y(0),3.6*s/11,12)).join(''))+it('ST',kp(`M${X(7.5)} ${Y(0)}q8 -7 20 -5q14 -5 24 5z`,'f')+`<rect class="hit0" x="${X(7.4)}" y="${Y(.35)}" width="52" height="16"/>`);
+ g+=it('VT',ln([[X(14.55),Y(0)+4],[X(14.55),Y(4.4)],[X(14.95),Y(4.4)],[X(14.95),Y(4.05)]],'mm')+ln([[X(12.6),Y(-1)],[X(14.55),Y(-1)],[X(14.55),Y(0)]],'d')+`<rect class="hit0" x="${X(14.35)}" y="${Y(4.6)}" width="26" height="${4.6*s}"/>`)+it('FP',kr(X(14.15),Y(1.4),22,15)+kr(X(14.15)+22,Y(1.4)-4,8,23));
+ g+=it('PM',`<rect class="hit0" x="24" y="${Y(2.3)}" width="106" height="82"/>`+kp(`M30 ${Y(1.9)}h66q12 18 0 36h-66q-12 -18 0 -36z`)+kr(108,Y(1.7),18,34)+kc(48,Y(.3),10)+kc(110,Y(.3),10)+kp(`M96 ${Y(1.2)}Q${X(1)} ${Y(3.4)} ${X(7.6)} ${Y(1.1)}Q${X(9.6)} ${Y(.6)} ${X(10)} ${Y(-2.3)}`,'d'));
+ g+=tagAt(I,{BO:[X(3),Y(4.6),X(4.2),Y(3.4)],PI:[X(10.8),Y(4.25)],VT:[X(15.7),Y(5.2),X(14.95),Y(4.4)],FP:[X(15.9),Y(2.4),X(15),Y(1.4)],ST:[X(7.6),Y(1.55),X(8.1),Y(.12)],BR:[X(11.6),Y(1.2),X(11.6),Y(0)],TK:[X(8),Y(-1.4),X(9),Y(-1.4)],OI:[X(8),Y(-2.5),X(9.2),Y(-2.5)],PM:[60,Y(3.1),62,Y(2)]});
+ return{svg:sheet(g+sideList('Look for clues',I,74,46),'Old buildings keep secrets. A tank like this can stop a job for weeks.'),items:asItems(I,'Item '),h:['On the drawing','What it tells you'],dir:[.35,.42,1],dirs:{VT:[.9,.4,.6],FP:[.9,.4,.6]},low:0,scene(K){const {use,box,cyl,ball,pipe,add,beam}=K;bhouse(K,{});use('base');use('roofg');slab(K,'shellG',-1,-4.4,-1,0,1,.25,.05,1);slab(K,'shellG',1,-4.4,-1,0,1,.25,.05,1);
+  use('BO');box('brick',3.4,.8,4.4,-2,.4,-.4);boil3(K,-2,2.4,-.4);use('PI');pipe(.22,[[-2,4,-1.3],[-2,4.9,-1.3],[6.6,4.9,-1.3]],'cream');pipe(.22,[[-.7,2.4,-2.6],[1.2,2.4,-2.6],[1.2,3.6,-2.6],[6.6,3.6,-2.6]],'cream');
+  use('soil');box('land',9.4,3.4,.3,3.9,-1.9,1);use('TK');const c=[4,-1.95,3.2];box('steel',3.6,.06,2.6,4,-3.05,c[2]);box('steel',3.6,2.2,.06,4,-1.95,c[2]-1.3);[-1.8,1.8].forEach(d=>box('steel',.06,2.2,2.6,4+d,-1.95,c[2]));box('steel',3.6,.06,2.6,4,-.85,c[2]);[-1.8,1.8].forEach(d=>box('dark',.1,2.2,.1,4+d,-1.95,c[2]+1.3));use('OI');box('oil',3.45,.9,2.5,4,-2.55,c[2]);
+  use('BR');for(let i=0;i<9;i++)for(let j=0;j<5;j++)box((i+j)%3?'red':'brick',.36,.1,.46,2.4+i*.4,.06,2.2+j*.5);use('ST');[[1.4,2.4,.5],[1.7,3.1,.35],[.9,2.9,.28]].forEach(([x,z,r])=>cyl('oil',r,.03,x,.03,z));
+  use('VT');pipe(.07,[[5.8,-1.4,3.2],[7.3,-1.4,3.2],[7.3,4.4,3.2],[7.75,4.4,3.2],[7.75,4,3.2]],'steel');use('FP');pipe(.1,[[7.4,-.2,2.2],[7.4,1.2,2.2],[7.7,1.2,2.2]],'steel');cyl('wheel',.18,.14,7.78,1.2,2.2,'x');
+  use('PM');cyl('steel',.85,3.4,-9.6,1.6,3.6,'x');box('white',1.3,1.6,1.7,-7.2,1.3,3.6);box('glass',.06,.6,1.4,-6.53,1.7,3.6);box('dark',5,.2,1.4,-9,.62,3.6);[-10.6,-9.6,-7.3].forEach(x=>[-.75,.75].forEach(d=>cyl('dark',.42,.28,x,.42,3.6+d,'z')));pipe(.08,[[-9.4,.9,4.6],[-6,.2,5.4],[2.6,.2,5.4],[3,.9,4.2],[3,-2.6,4]],'rubber');use('base');box('conc',5,.2,4,-9.8,-.1,3.6)}}}
+// 3 old roof
+function bRoof(){const I={
+ AS:['Asbestos cement sheets','The thick wavy line on top.','Hard sheets with asbestos inside. They are low risk when whole, and dangerous when broken, cut or drilled.'],
+ FR:['Sheets break easily','A red cross on the bare sheet.','Old cement sheets look strong but cannot hold a person. Falls through roofs like this kill workers every year.'],
+ CB:['Work platform','A flat board with rails, above the sheets.','It spreads the weight onto the roof frame. Nobody steps off it.'],
+ NT:['Safety net','A curved net just under the roof.','It is put up first. It catches a person, and it is a backup, not a place to stand.'],
+ SC:['Scaffold and rails','A frame at the edge of the roof.','Stops people from falling off the side. It also gives a safe way up.'],
+ WT:['Water spray','Small drops on the sheets.','Water keeps dust down. Use a gentle spray, and remember that a wet sheet is slippery.'],
+ BL:['Hook bolts','The small drawing in a circle.','A hook goes around the purlin and a nut is on top. Cut or undo the bolt, not the sheet.'],
+ LW:['Whole sheets go down','A sheet hanging from two straps.','Lower each sheet slowly. Never drop it, and never use a chute.'],
+ WR:['Wrapped stack','A pile with a plastic cover.','Sheets stay whole. They are wrapped, sealed and labelled as asbestos waste.'],
+ OP:['First opening','The gap above the boiler.','This part is opened first, so the crane can take the boiler out. An open roof lets the negative air escape, so soft asbestos inside, such as pipe covering, must be gone before this.']};
+ const F=secB(100,520,40),{X,Y,s}=F,wave=(a,b)=>{let d='';const n=Math.round(Math.abs(b-a)*5);for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+(Y(yr(x))-14-(i%2)*5).toFixed(1)}return kp(d,'mm')};
+ let g=tx(24,40,'Step 3: take the old roof off, sheet by sheet','start',20)+tx(24,64,'Section, seen from the side','start',16)+shellS(F)+purS(F,PX)+it('AS',wave(0,3)+wave(7.05,14)+`<path class="hit" d="M${X(7.05)} ${Y(yr(7.05))-16}L${X(14)} ${Y(6)-16}"/>`);
+ g+=boilS(X(5),Y(2.2),s)+kr(X(3.5),Y(.8),3*s,.8*s);
+ g+=it('NT',kp(`M${X(.4)} ${Y(5.8)}Q${X(7)} ${Y(3.8)} ${X(13.6)} ${Y(5.8)}`,'d')+`<path class="hit" d="M${X(.4)} ${Y(5.8)}Q${X(7)} ${Y(3.8)} ${X(13.6)} ${Y(5.8)}"/>`);
+ g+=it('OP',`<path d="M${X(3)} ${Y(yr(3))-34}L${X(7)} ${Y(8.4)-34}" stroke="#1f7d43" stroke-width="4" marker-end="url(#ar2)" marker-start="url(#as)"/><rect class="hit0" x="${X(3.1)}" y="${Y(8.5)-40}" width="${3.8*s}" height="70"/>`);
+ g+=it('CB',ln([[X(8.2),Y(yr(8.2))-28],[X(10.6),Y(yr(10.6))-28]],'mm')+[8.2,9.4,10.6].map(x=>ln([[X(x),Y(yr(x))-28],[X(x),Y(yr(x))-74]],'s')).join('')+ln([[X(8.2),Y(yr(8.2))-74],[X(10.6),Y(yr(10.6))-74]],'m')+`<path class="hit" d="M${X(8.2)} ${Y(yr(8.2))-46}L${X(10.6)} ${Y(yr(10.6))-46}"/>`);
+ g+=it('FR',`<path d="M${X(12)-13} ${Y(yr(12))-46}l26 26m0 -26l-26 26" fill="none" stroke="#c1271a" stroke-width="6"/>`);
+ g+=it('SC',[14.35,15.1].map(x=>ln([[X(x),Y(0)],[X(x),Y(7.4)]],'m')).join('')+[1.5,3,4.5,6].map(y=>ln([[X(14.35),Y(y)],[X(15.1),Y(y)]],'s')).join('')+ln([[X(14.3),Y(5.7)],[X(15.2),Y(5.7)]],'mm')+`<rect class="hit0" x="${X(14.3)}" y="${Y(7.4)}" width="36" height="${7.4*s}"/>`);
+ g+=it('WT',[1.1,1.7,2.3].map(x=>kp(`M${X(x)} ${Y(yr(x))-52}q-7 11 0 15q7 -4 0 -15z`,'f')).join('')+`<rect class="hit0" x="${X(.9)}" y="${Y(yr(1.7))-58}" width="68" height="34"/>`);
+ g+=it('LW',ln([[X(9.7),Y(4.6)],[X(10.3),Y(3.4)],[X(12.3),Y(3.4)],[X(12.9),Y(4.6)]],'s')+`<path class="mm" d="M${X(9.8)} ${Y(3.3)}${Array.from({length:12},(_,i)=>`l${s*.25} ${i%2?6:-6}`).join('')}"/><path class="m" ${ar} d="M${X(11.3)} ${Y(3)}V${Y(1.9)}"/>`);
+ g+=it('WR',kr(X(9.7),Y(1),3.2*s,s)+[.25,.5,.75].map(y=>ln([[X(9.8),Y(y)],[X(12.8),Y(y)]],'s')).join(''));
+ g+=it('BL','<g transform="translate(76 226)">'+kc(104,196,60)+kr(76,206,26,34)+kp('M48 196q8 -12 17 0t17 0t17 0t17 0t17 0t17 0t17 0','mm')+kp('M111 170v52a9 9 0 0 1 -9 9M102 170h18','m')+kr(103,176,16,9,'f')+'</g>'+ln([[196,364],[X(2.7),Y(yr(2.7))-4]],'t'));
+ g+=tagAt(I,{AS:[X(13.2),Y(7.9),X(13),Y(yr(13))-18],FR:[X(12.05),Y(9.1),X(12),Y(yr(12))-46],CB:[X(9.4),Y(10.1),X(9.4),Y(yr(9.4))-74],NT:[X(7.4),Y(4.1),X(7.4),Y(4.8)],SC:[X(14.72),Y(8.3),X(14.72),Y(7.2)],WT:[X(.2),Y(8.2),X(1.1),Y(yr(1.1))-46],BL:[132,356,146,374],LW:[X(9),Y(4.3),X(9.9),Y(4.1)],WR:[X(9),Y(.55),X(9.7),Y(.55)],OP:[X(5),Y(9.9),X(5),Y(yr(5))-36]});
+ return{svg:sheet(g+sideList('On this roof',I,74,44),'Only trained asbestos crews do this work, with a fall protection plan.'),items:asItems(I,'Item '),h:['On the drawing','Why it matters'],dir:[-.25,.6,1],scene(K){const {use,box,cyl,ball,beam}=K;bhouse(K,{hole:0});use('boilr');box('brick',3.4,.8,4.4,-2,.4,0);boil3(K,-2,2.4,0);
+  use('AS');slab(K,'shellG',-1,-4.4,4.4,0,.4,.24,.05,1);slab(K,'shellG',-1,-4.4,-2.5,.42,1,.24,.05,1);slab(K,'shellG',1,-4.4,4.4,0,1,.24,.05,1);
+  use('OP');[[[-4,-2.5],[-.2,-2.5]],[[-4,4.4],[-.2,4.4]],[[-4,-2.5],[-4,4.4]],[[-.2,-2.5],[-.2,4.4]]].forEach(([a,b])=>beam('good',[a[0],yr(a[0]+7)+.32,a[1]],[b[0],yr(b[0]+7)+.32,b[1]],.12));
+  use('NT');const ny=x=>5.75-1.15*(1-(x/6.6)**2);for(let i=0;i<24;i++){const a=-6.6+i*.55,b=a+.55;for(let z=-4.2;z<=4.3;z+=.7)beam('ylw2',[a,ny(a),z],[b,ny(b),z],.03);beam('ylw2',[a,ny(a),-4.2],[a,ny(a),4.3],.03)}
+  use('CB');const p=[1.2,3.7],yy=x=>yr(x+7)+.5;beam('wood',[1.2,yy(1.2),0],[3.7,yy(3.7),0],.08);for(let d=-.5;d<=.5;d+=.25)beam('wood',[1.2,yy(1.2),d],[3.7,yy(3.7),d],.12);p.concat([2.45]).forEach(x=>[-.6,.6].forEach(z=>box('ylw',.05,1.1,.05,x,yy(x)+.55,z)));[-.6,.6].forEach(z=>[.6,1.1].forEach(h=>beam('ylw',[1.2,yy(1.2)+h,z],[3.7,yy(3.7)+h,z],.05)));fig(K,2.5,yy(2.5)+.08,0,{...suit,ry:-.6});
+  use('FR');const q=[4.9,yr(11.9)+.45];[[-.4,-.4,.4,.4],[-.4,.4,.4,-.4]].forEach(([a,b,c,d])=>beam('bad',[q[0]+a,yr(11.9+a)+.42,2.6+b],[q[0]+c,yr(11.9+c)+.42,2.6+d],.14));
+  use('SC');[7.3,8.3].forEach(x=>[-4,-1.3,1.3,4].forEach(z=>box('steel',.07,7.4,.07,x,3.7,z)));[1.9,3.8,5.7].forEach(y=>{box('wood',1.05,.06,8.2,7.8,y,0);[.55,1.05].forEach(h=>box('ylw',.05,.05,8.2,8.3,y+h,0))});
+  use('WT');beam('dark',[-5.6,7.7,2.2],[-5.2,8.2,2.2],.08);for(let i=0;i<26;i++)ball('wat',.05,-5.4+((i*.7548)%1)*1.4,6.9+((i*.5698)%1)*.9,1.6+((i*.371)%1)*1.4);
+  use('BL');[4.8,2.7].forEach(x=>{[-3.6,-1.2,1.2,3.6].forEach(z=>{if(x>3&&z>-2.4)return;const X=x-7,y=yr(x);cyl('brass',.045,.5,X,y+.22,z);cyl('brass',.12,.06,X,y+.4,z)})});[9.2,11.3].forEach(x=>[-3.6,-1.2,1.2,3.6].forEach(z=>{cyl('brass',.045,.5,x-7,yr(x)+.22,z);cyl('brass',.12,.06,x-7,yr(x)+.42,z)}));
+  use('LW');box('shellG',2.6,.06,1.1,3.4,3.2,2.6);for(let i=0;i<4;i++)box('shellG',2.6,.08,.1,3.4,3.26,2.2+i*.28);[-.9,.9].forEach(d=>beam('orange',[3.4+d,3.2,2.6],[3.4+d*.4,5.4,2.6],.05));use('WR');for(let i=0;i<5;i++)box('shellG',2.6,.07,1.1,3.4,.25+i*.12,2.6);box('bagy',2.8,.85,1.3,3.4,.5,2.6);box('white',.7,.35,.02,3.4,.55,3.27)}}}
+// 4 lift
+function bLift(){const I={
+ WE:['Know the weight','A note beside the boiler: 12 t.','Add everything that is still inside: water, oil, bricks and rust. A wrong weight can turn a crane over.'],
+ OP:['Hole in the roof','The gap between the two parts of the roof.','Sheets and purlins are gone here. An engineer checks that the rest of the frame stays strong.'],
+ SL:['Hook and slings','Lines from the hook to the boiler.','A qualified rigger chooses them. The hook must be above the centre of the weight, or the boiler swings.'],
+ TG:['Tag lines','Thin ropes from the boiler to the ground.','People guide the load from far away, never with their hands on it.'],
+ CR:['Crane','A long arm on a truck.','It needs a trained operator, and one person who gives the signals.'],
+ RD:['Radius: 14 m','The distance from the crane centre to the hook.','The most important number on a lift plan. When the load is farther away, the crane can lift less.'],
+ OG:['Outriggers and mats','Legs under the crane, on wide plates.','They stop the crane from tipping. The mats spread the force. A pit or old tank below the ground can collapse.'],
+ EX:['Danger zone','A red dashed line around the lift.','Nobody walks or stands under the load, not even for a moment.'],
+ PL:['Landing place','An empty truck near the building.','Decide where the load goes before it leaves the floor.']};
+ const F=secB(66,570,25),{X,Y,s}=F;let g=tx(24,40,'Step 4: lift the boiler out through the roof','start',20)+tx(24,64,'Elevation, with the building cut open','start',16)+ln([[16,Y(0)],[716,Y(0)]],'m')+shellS(F,{frame:0})+[[0,2.6],[7,14]].map(([a,b])=>ln([[X(a),Y(yr(a))],[X(b),Y(yr(b))]],'mm')).join('')+ln([[X(7),Y(6)],[X(14),Y(6)]],'s')+ln([[X(7),Y(6)],[X(7),Y(8.4)]],'s')+kr(X(3.5),Y(.8),3*s,.8*s);
+ g+=it('OP',`<path d="M${X(2.6)} ${Y(yr(2.6))}L${X(7)} ${Y(8.4)}" stroke="#1f7d43" stroke-width="4" stroke-dasharray="8 6"/><path class="hit" d="M${X(2.6)} ${Y(yr(2.6))}L${X(7)} ${Y(8.4)}"/>`);
+ g+=it('EX',`<path class="hit" d="M${X(1.6)} ${Y(18.2)}V${Y(0)}M${X(8.6)} ${Y(18.2)}V${Y(0)}"/><path d="M${X(1.6)} ${Y(18.2)}V${Y(0)}M${X(8.6)} ${Y(18.2)}V${Y(0)}" fill="none" stroke="#c1271a" stroke-width="3" stroke-dasharray="10 7"/>`);
+ g+=it('SL',ln([[X(5),Y(17.4)],[X(5),Y(15.2)]],'m')+kp(`M${X(5)} ${Y(15.2)}v10a7 7 0 1 1 -8 7`,'m')+ln([[X(3.8),Y(12.2)],[X(5),Y(14.7)],[X(6.2),Y(12.2)]],'m')+`<rect class="hit0" x="${X(4)}" y="${Y(17)}" width="50" height="105"/>`)+it('WE',boilS(X(5),Y(11.2),s)+kr(X(-1.6),Y(12),58,28)+tx(X(-1.6)+29,Y(12)+20,'12 t','middle',18)+ln([[X(-1.6)+58,Y(11.4)],[X(3.6),Y(11.3)]],'t'));
+ g+=it('TG',`<path class="s" d="M${X(3.9)} ${Y(10.4)}Q${X(1)} ${Y(8)} ${X(-1.3)} ${Y(1.3)}M${X(6.1)} ${Y(10.4)}Q${X(12)} ${Y(9)} ${X(15.4)} ${Y(1.3)}"/><path class="hit" d="M${X(3.9)} ${Y(10.4)}Q${X(1)} ${Y(8)} ${X(-1.3)} ${Y(1.3)}M${X(6.1)} ${Y(10.4)}Q${X(12)} ${Y(9)} ${X(15.4)} ${Y(1.3)}"/>`+[-1.3,15.4].map(x=>sfig(X(x),Y(0),s,1)).join(''));
+ g+=it('CR',kp(`M${X(19.2)-6} ${Y(3)}L${X(5)-3} ${Y(17.7)}l8 6L${X(19.2)+8} ${Y(3)}z`)+kr(X(17.7),Y(3.3),3.4*s,1.5*s)+kr(X(16.6),Y(1.8),7*s,.9*s)+kr(X(22.2),Y(3.2),1.6*s,1.4*s)+[17.6,19.2,22.6].map(x=>kc(X(x),Y(.5),12)).join(''));
+ g+=it('OG',[16.3,24].map(x=>kr(X(x)-4,Y(1.4),8,1.1*s)+kr(X(x)-20,Y(.28),40,7,'f')+`<rect class="hit0" x="${X(x)-20}" y="${Y(1.5)}" width="40" height="38"/>`).join(''))+it('RD',`<rect class="hit0" x="${X(5)}" y="${Y(18.7)}" width="${14.2*s}" height="26"/>`+dimH(X(5),X(19.2),Y(18.4),'14 m',Y(17.8),Y(4)));
+ g+=it('PL',kr(X(10.1),Y(-.45)+0,3*s,0,'s')+kr(X(20.4),Y(5.1),4.4*s,9)+kc(X(21.3),Y(5.1)+17,8)+kc(X(24),Y(5.1)+17,8)+tx(X(22.6),Y(5.7),'Truck behind','middle',15)+`<rect class="hit0" x="${X(20.4)}" y="${Y(6.2)}" width="${4.4*s}" height="54"/>`);
+ g+=tagAt(I,{WE:[X(-.4),Y(13.6),X(-.4),Y(12)],OP:[X(9.4),Y(9.6),X(6.6),Y(yr(6.6))],SL:[X(7.1),Y(15.2),X(5.2),Y(15.2)],TG:[X(-1),Y(6),X(.4),Y(6.2)],CR:[X(14.2),Y(10.6),X(13),Y(9.9)],RD:[X(15),Y(17.2),X(15),Y(18.3)],OG:[X(15.4),Y(-1),X(16.2),Y(0)],EX:[X(.6),Y(15.6),X(1.6),Y(15.6)],PL:[X(25.2),Y(5.9)]});
+ return{svg:sheet(g+sideList('Read the lift plan',I,74,46),'Invented numbers. A real lift needs a plan made by qualified people.'),items:asItems(I,'Item '),h:['On the plan','Why it matters'],dir:[-.35,.42,1],scene(K){const {use,box,cyl,beam,ring}=K;bhouse(K,{hole:1,wide:34,cx:5});use('base');use('oldb');box('brick',3.4,.8,4.4,-2,.4,0);use('roofr');slab(K,'shellG',1,-4.4,4.4,0,1,.24,.05,1);slab(K,'shellG',-1,-4.4,4.4,0,.28,.24,.05,1);
+  use('OP');[-1,1].forEach(s=>beam('good',[-4.5,yr(2.5)+.3,s*2.6],[-.3,yr(6.7)+.3,s*2.6],.14));[-4.5,-.3].forEach(x=>beam('good',[x,yr(x+7)+.3,-2.6],[x,yr(x+7)+.3,2.6],.14));
+  use('WE');boil3(K,-2,11.2,0);use('SL');beam('dark',[-2,17.4,0],[-2,14.9,0],.07);box('ylw',.5,.7,.35,-2,15.1,0);ring('dark',.2,.06,-2,14.55,0,0,0);[[-1.1,-1.3],[1.1,-1.3],[-1.1,1.3],[1.1,1.3]].forEach(([a,b])=>beam('orange',[-2,14.4,0],[-2+a,12.15,b],.08));
+  use('TG');[[-3.2,10.4,1.9,-8.4,1.05,3.2],[-.8,10.4,1.9,8.6,1.05,4.8]].forEach(q=>{beam('ylw2',q.slice(0,3),q.slice(3),.045);fig(K,q[3]+(q[3]<0?-.2:.2),0,q[5]+.1,{hat:'ylwh',ry:q[3]<0?1.4:-1.4})});
+  use('CR');beam('exc',[12.2,2.9,0],[5,10.45,0],.75);beam('exc',[5,10.45,0],[-2,17.8,0],.5);box('exc',3.4,1.5,2,12.4,2.6,0);box('dark',1,1.4,1.9,14.3,2.5,0);box('exc',7.2,.7,2.1,13.2,1.35,0);box('white',1.6,1.6,2.1,17,1.7,0);box('glass',.06,.7,1.8,17.82,2,0);[10.6,12.2,13.8,16.8].forEach(x=>[-1,1].forEach(z=>cyl('dark',.55,.4,x,.55,z,'z')));
+  use('OG');[9.8,15.6].forEach(x=>[-2.6,2.6].forEach(z=>{box('steel',.25,.22,1.8,x,1.3,z*.65);box('steel',.2,1.1,.2,x,.75,z);box('wood',1.2,.16,1.2,x,.08,z)}));use('RD');box('lead',14.2,.05,.12,5.1,.05,5.6);[-2,12.2].forEach(x=>box('lead',.1,.06,1,x,.05,5.6));
+  use('EX');for(let i=0;i<26;i++){const a=i*.2417;box('redb',.5,.05,.16,-2+Math.cos(a)*3.9,.16,Math.sin(a)*3.9).rotation.y=-a+Math.PI/2}[-4.7,.8].forEach(x=>{cyl('orange',.2,.6,x,.4,3.4,'y',.05)});
+  use('PL');box('steel',7,.25,2.3,14,1.15,-5);box('white',1.7,2,2.2,18.6,1.6,-5);[11.4,12.8,17,18.6].forEach(x=>[-.95,.95].forEach(z=>cyl('dark',.5,.35,x,.5,-5+z,'z')));[12.6,15].forEach(x=>box('wood',.3,.3,2,x,1.42,-5))}}}
+// 5 new roof
+function bNew(){const I={
+ AT:['Pass the final air test','A paper with a check mark.','After the cleaning, a laboratory checks the air. The seals come down only when the result is good.'],
+ PU:['New purlins','Dark squares above the place of the boiler.','The old ones were cut to make the hole. New ones make the roof strong again before anyone loads it.'],
+ ME:['Wire mesh','The dotted line just above the purlins.','Holds the insulation up. It is tied tightly from side to side.'],
+ IN:['Insulation','The zigzag layer.','Keeps the heat in and stops water drops under the cold steel. New products have no asbestos.'],
+ SH:['Steel sheets','The thick line on top.','Light and strong, and each sheet covers the edge of the next one. Until they are fixed, wind can lift them.'],
+ RC:['Ridge cap','The small bent piece at the top.','Covers the gap where the two sides meet. It goes on after the sheets.'],
+ GU:['Gutters','The half circles at both edges.','Carry rain away from the walls.'],
+ RB:['Ready for a new use','The empty floor inside.','No boiler, no oil and no asbestos. Keep the records, because the next crew will ask.']};
+ const F=secB(100,520,40),{X,Y,s}=F,zz=(a,b)=>{let d='';const n=Math.round(Math.abs(b-a)*8);for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+(Y(yr(x))-22-(i%2?18:0)).toFixed(1)}return kp(d,'s')},hz=(a,b,o)=>`<path class="hit" style="stroke-width:12" d="M${X(a)} ${Y(yr(a))-o}L${X(b)} ${Y(yr(b))-o}"/>`;
+ let g=tx(24,40,'Step 5: clean, test, then build the new roof','start',20)+tx(24,64,'Section. The roof layers are drawn thicker than they are.','start',16)+shellS(F)+purS(F,PX.filter(x=>x<2||x>7));
+ g+=it('PU',[2.7,4.8,6.6].map(x=>`<rect x="-7" y="-13" width="14" height="14" fill="#1c2b30" transform="translate(${X(x)} ${Y(yr(x))}) rotate(${-rA*57.3})"/>`).join(''));
+ g+=it('ME',[[0,7],[7,14]].map(([a,b])=>`<path d="M${X(a)} ${Y(yr(a))-17}L${X(b)} ${Y(yr(b))-17}" stroke="#0c1c20" stroke-width="3" stroke-dasharray="3 6"/>`+hz(a,b,15)).join(''));
+ g+=it('IN',zz(0,7)+zz(7,14)+hz(0,7,31)+hz(7,14,31))+it('SH',[[0,6.85],[7.15,14]].map(([a,b])=>`<path d="M${X(a)} ${Y(yr(a))-47}L${X(b)} ${Y(yr(b))-47}" stroke="#1277ad" stroke-width="8"/>`+hz(a,b,50)).join(''));
+ g+=it('RC',`<path class="hit" d="M${X(6.4)} ${Y(8.4)-46}L${X(7)} ${Y(8.4)-60}L${X(7.6)} ${Y(8.4)-46}"/><path d="M${X(6.3)} ${Y(8.4)-50}L${X(7)} ${Y(8.4)-61}L${X(7.7)} ${Y(8.4)-50}" fill="none" stroke="#c1271a" stroke-width="7"/>`)+it('GU',[-.32,14.32].map(x=>kp(`M${X(x)-13} ${Y(6)-24}a13 13 0 0 0 26 0z`)).join(''));
+ g+=it('AT',kr(X(9.6),Y(4.6),78,96)+[0,1,2].map(i=>ln([[X(9.6)+12,Y(4.6)+22+i*16],[X(9.6)+(i%2?54:64),Y(4.6)+22+i*16]],'s')).join('')+`<path d="M${X(9.6)+26} ${Y(4.6)+74}l10 11l19 -23" fill="none" stroke="#1f7d43" stroke-width="6"/>`);
+ g+=it('RB',ln([[X(1),Y(.12)],[X(13),Y(.12)]],'d')+`<rect class="hit0" x="${X(1)}" y="${Y(.6)}" width="${12*s}" height="24"/>`+sfig(X(4.6),Y(0),s,1)+sfig(X(6),Y(0),s,1));
+ g+=tagAt(I,{AT:[X(9),Y(4.9),X(9.6),Y(4.5)],PU:[X(4.4),Y(5.4),X(4.8),Y(yr(4.8))],ME:[X(9.6),Y(6.5),X(9.8),Y(yr(9.8))-15],IN:[X(12.7),Y(9.1),X(11.6),Y(yr(11.6))-30],SH:[X(10.6),Y(9.9),X(10.2),Y(yr(10.2))-48],RC:[X(5.4),Y(10),X(6.6),Y(8.4)-58],GU:[X(-1.3),Y(5.4),X(-.5),Y(6)-14],RB:[X(2.4),Y(1.4),X(2.4),Y(.14)]});
+ return{svg:sheet(g+sideList('From bottom to top',I,74,48),'Two different crews: asbestos removal first, roof building after the air test.'),items:asItems(I,'Item '),h:['On the drawing','Why it matters'],dir:[-.4,.62,1],scene(K){const {use,box,cyl,beam,pipe}=K;bhouse(K,{hole:0});
+  use('PU');[2.7,4.8,6.6].forEach(x=>K.box('orange',.17,.21,5.3,x-7,yr(x)+.1,0,rA));
+  use('ME');[-1,1].forEach(s=>{for(let z=-4.4;z<=4.41;z+=.44)beam('steel',[s*7,6.24,z],[0,8.64,z],.025);for(let t=0;t<=1.001;t+=.06)beam('steel',[s*7*(1-t),6.24+2.4*t,-4.4],[s*7*(1-t),6.24+2.4*t,4.4],.025)});
+  use('IN');[-1,1].forEach(s=>slab(K,'yellow',s,-4.4,1.4,0,1,.36,.18));use('SH');[-1,1].forEach(s=>slab(K,'blueP',s,-4.45,-1,-.03,1,.52,.05,1));use('RC');[-1,1].forEach(s=>slab(K,'redb',s,-4.45,-1,.92,1.0,.66,.05));cyl('redb',.12,3.45,0,9.1,-2.72,'z');
+  use('GU');[-1,1].forEach(s=>{const o=K.add(new T.CylinderGeometry(.18,.18,9,18,1,true,0,Math.PI),'steel',s*7.32,6.12,0,Math.PI/2,0,0);o.rotation.set(Math.PI/2,Math.PI/2,0);pipe(.07,[[s*7.32,6,-4.2],[s*7.32,.1,-4.2]],'steel')});
+  use('AT');box('wood',1.1,.08,.8,2.8,.9,1.8);[-.45,.45].forEach(a=>[-.3,.3].forEach(b=>box('dark',.06,.88,.06,2.8+a,.44,1.8+b)));box('white',.6,.03,.6,2.8,.96,1.8);beam('good',[2.62,1,1.8],[2.76,1,1.98],.05);beam('good',[2.76,1,1.98],[3.02,1,1.6],.05);for(let i=0;i<3;i++)beam('dark',[4.2,1.3,1.8],[4.2+Math.cos(i*2.1)*.4,0,1.8+Math.sin(i*2.1)*.4],.05);box('good',.4,.3,.3,4.2,1.4,1.8);
+  use('RB');box('path',10,.03,6.6,-1,.03,0);fig(K,-2.6,.04,1,{hat:'white',coat:'body',ry:.5});fig(K,-1.2,.04,1.2,{hat:'white',ry:-.6})}}}
+builds.boiler={n:'Boiler house'};
+const LBH=[
+ ['Step 1: set up','','Set up',bSet,'Before any work, the building is closed, the air is controlled and there is one way in.',['Find the wash unit and follow the three rooms.','Look for every sealed opening.','Follow the air arrow.'],'Abatement crews, supervisors and air testers'],
+ ['Step 2: find the hidden tank','','Hidden tank',bTank,'A tank that nobody drew. Small clues show where it is.',['Look below the floor line.','Find pipes that go into the ground.','Dashed lines mean hidden things.'],'Surveyors, abatement and demolition crews'],
+ ['Step 3: remove the old roof','','Old roof',bRoof,'Asbestos cement sheets come off whole. The biggest danger is falling through them.',['See what a person stands on.','See what catches them.','Then follow one sheet down to the stack.'],'Trained asbestos crews and roofers'],
+ ['Step 4: lift the boiler out','','Lift the boiler',bLift,'A crane takes the boiler out through the hole in the roof.',['Find the weight.','Find the radius.','Find where people must not stand.'],'Crane operators, riggers and supervisors'],
+ ['Step 5: build the new roof','','New roof',bNew,'After the final air test, the new roof goes on in layers. In 3D the layers are cut back, so you can see each one.',['Start with the air test.','Read the layers from bottom to top.','Compare the frame with step 4.'],'Roofers, builders and inspectors']];
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
