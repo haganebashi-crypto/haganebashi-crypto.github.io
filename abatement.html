@@ -55,7 +55,7 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 .i:hover .k,.i:focus-visible .k{fill:#ffe3d6}.i:hover .hit0,.i:focus-visible .hit0{fill:#ff5a1f22}.i:hover .hit,.i:focus-visible .hit{stroke:#ff5a1f33}.i:hover .pi{stroke:#ffe3d6}
 .i.on .k{fill:#ffb693}.i.on .hit0{fill:#ff5a1f3d}.i.on .hit{stroke:#ff5a1f66}.i.on .m,.i.on .s,.i.on .hd,.i.on .mm,.i.on .bus{stroke:#d43f08}.i.on .pi{stroke:#ffb693}.i.on .w{fill:#d43f08}
 @media(max-width:980px){#types{display:none}#pick{display:block}#work,#work.big{grid-template-columns:minmax(0,1fr)}#view{border-left:0;border-bottom:2px solid #0c2f35;min-height:0;height:36vh;order:-1;position:sticky;top:0;z-index:2}#sel button{padding:8px 12px;font-size:15px}#big{display:none}#info{grid-template-columns:minmax(0,1fr);padding:18px 16px}#info .w{grid-column:auto}
-#plants button{flex:1;padding:8px 10px;font-size:17px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
+#plants{flex-wrap:wrap}#plants button{flex:1 1 40%;padding:8px 10px;font-size:17px;border-radius:6px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
 .wl{fill:none;stroke:#0c1c20;stroke-width:5}svg .z{fill-opacity:.45;stroke-width:2}.za{fill:#ff8a1f;stroke:#b34700}.zl{fill:none;stroke-width:8;stroke-opacity:.75}svg .z.zl{fill:#5b93db;stroke:#1f4f93}svg path.zl{fill:none}svg path.zl.za{stroke:#e2700a}svg path.zl.zs{stroke:#c8321e}.zm{fill:#8b5cd6;stroke:#54309b}.zo{fill:#5c9348;stroke:#2f5a20}.zs{fill:#d2473a;stroke:#8c1f14}.ze{fill:#f2c200;stroke:#8a6d00}.zw{fill:#4fa3c5;stroke:#1a5f7d}
 svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f08;stroke-width:5;stroke-dasharray:16 8}svg .flap{fill:#fff;stroke:none}svg .air{fill:none;stroke:#1583c4;stroke-width:5}svg .gap{stroke:#fff;stroke-width:9}svg .fen{fill:none;stroke:#0c1c20;stroke-width:2.6;stroke-dasharray:14 4 3 4}
 .i.on .z{fill-opacity:.95;stroke-width:4}.i.on path.zl{stroke-opacity:1;stroke-width:12}.i:hover .z{fill-opacity:.75}
@@ -63,8 +63,8 @@ svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f
 </style>
 </head>
 <body>
-<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="abatement.html" aria-current=page>Abatement and demolition</a></nav></div><div class="in"><h1>Abatement and demolition in 3D</h1><p>Choose a building and a lesson. Click any part to see the real thing.</p>
-<div id="plants" role="group" aria-label="Building"></div></div></header>
+<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="abatement.html" aria-current=page>Abatement and demolition</a></nav></div><div class="in"><h1>Abatement and demolition in 3D</h1><p>Choose a building or worker safety, then a lesson. Click any part to see the real thing.</p>
+<div id="plants" role="group" aria-label="Building or topic"></div></div></header>
 <main>
 <section id="tool"><div class="in">
 <div id="warn"><p><b>This page teaches you to recognize and read, not to do the work.</b> Only trained workers with a work plan remove hazardous materials or take down buildings.</p></div>
@@ -75,7 +75,7 @@ svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f
 </div></section>
 <style>
 #ref{background:var(--band);padding:clamp(36px,5vw,68px) max(4vw,16px)}
-#ref .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}#ref p{margin-top:8px;color:var(--soft)}
+#ref .in{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}#ref p{margin-top:8px;color:var(--soft)}
 .ky{display:grid;grid-template-columns:120px 1fr;gap:10px 18px;margin-top:20px;align-items:center}.ky svg{width:120px;height:34px}.ky path{stroke:var(--ink)!important;fill:none}
 .or{margin:20px 0 0;padding:0;list-style:none}.or div{padding:10px 0;border-top:1px solid var(--line)}.or a{font:700 20px var(--head);color:inherit}.or button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:10px 0;border-top:1px solid var(--line);display:block}.or button:focus-visible{outline:3px solid var(--hot)}.or b{font:700 20px var(--head)}.or button:hover b{text-decoration:underline}.or span{display:block;color:var(--soft)}
 footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
@@ -83,20 +83,24 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 </style>
 <section id="ref"><div class="in">
 <div><h2>Three questions before every cut</h2><p>Ask them out loud, every time.</p><ol class="or"><li><div><b>Has it been tested?</b><span>If nobody can show you the result, treat it as hazardous.</span></div></li><li><div><b>Is it shut off?</b><span>Power, gas, water and steam. Someone must confirm it, not guess.</span></div></li><li><div><b>What is it holding up?</b><span>If you do not know what will fall, do not cut.</span></div></li></ol></div>
-<div><h2>Where the safety facts come from</h2><p>The buildings, amounts and percentages are invented. The rules below were checked on 24 December 2026. Rules change and differ by province, so follow your own work plan.</p><ul class="or">
+<div><h2>Where the safety facts come from</h2><p>The buildings, amounts and percentages are invented. The rules below were checked on 24 and 25 December 2026. Rules change and differ by province, so follow your own work plan.</p><ul class="or">
 <li><div><a href="https://ohs.guide.constructionsafetyns.ca/topic/asbestos/">Construction Safety Nova Scotia: asbestos</a><span>Enclosures, negative air, decontamination</span></div></li>
 <li><div><a href="https://ohs.guide.constructionsafetyns.ca/topic/demolition/">Construction Safety Nova Scotia: demolition</a><span>Services, glass, demolition zone, order of work</span></div></li>
 <li><div><a href="https://open.alberta.ca/dataset/9a034140-f346-457f-92cf-fefb8a48a68f/resource/d7a35bac-88be-464d-86bb-6e744e8aef4b/download/jend-ohsorp-fi009-cleaning-up-burned-structures-2023-03-02.pdf">Government of Alberta: cleaning up burned structures</a><span>Wetting, lined bins, washing</span></div></li>
 <li><div><a href="https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/health-risks-asbestos.html">Health Canada: asbestos and your health</a><span>Where asbestos is found in older buildings</span></div></li>
-<li><div><a href="https://www.osha.gov/sites/default/files/publications/OSHA_FS-3629.pdf">OSHA: silica dust from chipping tools</a><span>Water and vacuum shrouds</span></div></li></ul></div>
+<li><div><a href="https://www.osha.gov/sites/default/files/publications/OSHA_FS-3629.pdf">OSHA: silica dust from chipping tools</a><span>Water and vacuum shrouds</span></div></li>
+<li><div><a href="https://constructionsafetyns.ca/fall-protection-safety-for-construction-work-in-nova-scotia/">Construction Safety Nova Scotia: fall protection</a><span>When it is needed, anchors, harness, rescue</span></div></li>
+<li><div><a href="https://www.ccohs.ca/oshanswers/chemicals/whmis_ghs/pictograms.html">CCOHS: WHMIS pictograms</a><span>What each symbol means</span></div></li>
+<li><div><a href="https://www.worksafebc.com/en/health-safety/hazards-exposures/lead">WorkSafeBC: lead</a><span>Washing, clothes, order of controls</span></div></li>
+<li><div><a href="https://novascotia.ca/just/regulations/regs/envasbestos.htm">Nova Scotia: asbestos waste rules</a><span>Double bags and drums</span></div></li></ul></div>
 </div></section>
 </main>
-<footer><div class="in"><p>These three buildings are invented and simplified for learning. They are not to scale. This page does not replace training, a survey, a work plan or your supervisor.</p></div></footer>
+<footer><div class="in"><p>These buildings and work scenes are invented and simplified for learning. They are not to scale. This page does not replace training, a survey, a work plan or your supervisor.</p></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"school",title:"Abatement and demolition in 3D",alt:(p,d)=>d===2?L3[p]:null};
+const CFG={first:"school",title:"Abatement and demolition in 3D",alt:(p,d)=>p==="safe"?LS[d]:d===2?L3[p]:null};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -488,6 +492,241 @@ const plants=builds,types=[
  ['Work area set-up','','Work area set-up',(B,bk)=>bk==='fire'?siteSetup(B):contain(B,bk),'How the work area is closed, so danger stays inside and people stay outside.',['Find the way in and the way out.','Follow the arrows from clean to dirty.','Check what must run all the time.'],'Supervisors, abatement crews and inspectors'],
  ['Demolition order','','Demolition order',sequence,'Nine steps, from the first check to the last bin.',['Follow the numbers.','Nothing below is touched until the work above it is finished.','Machines and people do not share the zone.'],'Demolition crews and machine operators'],
  ['Tools','','Tools',toolBoard,'Twelve common tools. The right tool depends on the material, the services and the dust.',['Is the material tested?','Are the services off?','What will fall when I cut this?'],'Everyone who does the work']];
+// ---------- worker safety: six lessons on the topics of awareness training. Invented scenes. ----------
+Object.assign(col,{skin:[0xc99a78,.8,0],cream:[0xf4f0e4,.9,0],black:[0x15191b,.7,0],redb:[0xd42b1c,.6,0],blueP:[0x3f7fd0,.6,0],ylw:[0xf2c200,.7,0],bagy:[0xf0c419,.55,0,.72],clearb:[0xcfe6ee,.2,0,.35]});
+const limb=(K,m,a,b,r,r2=r)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),o=K.add(new T.CylinderGeometry(r2,r,Math.max(.001,A.distanceTo(B)),20),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());K.ball(m,r,...a);K.ball(m,r2,...b);return o};
+// a simple person, 1.8 m tall. o.g names the part group for each piece, so pieces can be shown alone
+function fig(K,x,y,z,o={}){const ry=o.ry||0,c=Math.cos(ry),s=Math.sin(ry),p=(a,b,d=0)=>[x+a*c+d*s,y+b,z-a*s+d*c],U=n=>o.g&&K.use(o.g[n]||o.g.x),co=o.coat||'warn',pa=o.pants||'body',arm=o.arms||[[[-.31,1.12,.02],[-.33,.86,.1]],[[.31,1.12,.02],[.33,.86,.1]]];
+ U('boots');[-.11,.11].forEach(a=>{limb(K,o.boot||'rubber',p(a,.07,-.05),p(a,.06,.15),.075);limb(K,o.boot||'rubber',p(a,.07,0),p(a,.26,0),.085)});
+ U('legs');[-.11,.11].forEach(a=>limb(K,pa,p(a,.26,0),p(a*.95,.9,0),.09,.115));U('body');limb(K,co,p(0,.98),p(0,1.32),.185,.205);limb(K,co,p(-.17,1.38),p(.17,1.38),.1);
+ U('arms');arm.forEach(([e,h],i)=>{limb(K,o.sleeve||co,p(i?.23:-.23,1.37),p(...e),.075,.065);limb(K,o.sleeve||co,p(...e),p(...h),.065,.055)});U('hands');arm.forEach(([,h])=>K.ball(o.glove||'dark',.075,...p(...h)));
+ U('head');limb(K,'skin',p(0,1.42),p(0,1.55),.055);K.ball('skin',.115,...p(0,1.64),.9,1.12,1);if(o.hat){U('hat');K.ball(o.hat,.14,...p(0,1.7),1,.82,1.05);const b=p(0,1.69,.03);K.cyl(o.hat,.17,.02,...b)}return p}
+const tube=(pts,w)=>{const d='M'+pts.map(q=>q.map(v=>+v.toFixed(1)).join(' ')).join('L');return`<path class="pw" style="stroke-width:${w+5};stroke-linecap:round" d="${d}"/><path class="pi" style="stroke-width:${w};stroke-linecap:round" d="${d}"/>`};
+const sfig=(cx,gy,S,hat=1,hands=[[-.33,.86],[.33,.86]])=>{const P=(a,b)=>[cx+a*S,gy-b*S];return[-.11,.11].map(a=>tube([P(a,.9),P(a,.06)],.13*S)).join('')+hands.map((h,i)=>tube([P(i?.2:-.2,1.36),P(i?.29:-.29,1.1),P(...h)],.09*S)).join('')+tube([P(0,1.3),P(0,.98)],.3*S)+kc(...P(0,1.63),.12*S)+(hat?kp(`M${cx-.17*S} ${gy-1.67*S}h${.34*S}q-${.02*S} -${.16*S} -${.17*S} -${.16*S}t-${.17*S} ${.16*S}z`):'')};
+// 1 hazard assessment
+function assess(){const I={
+ TT:['Toolbox talk','People stand together and nobody knows the plan.','A short meeting before work. Say what you will do today, what is dangerous and who to call. Ask if you do not understand.'],
+ EX:['Blocked exit','Boxes stand in front of the only door. In a fire, seconds matter.','Move the boxes first. Every worker should know two ways out.'],
+ FE:['Fire extinguisher','It is missing, empty or hidden behind material.','Check that it is full and easy to reach before any hot work starts.'],
+ TL:['Broken old floor tile','Old tile and its black glue may contain asbestos. Walking on broken pieces spreads dust.','Stop and ask for the test result. Do not sweep it. Keep people away until it is checked.'],
+ WR:['Hanging wire','It may still be live, even when the lights are off.','An electrician shuts it off, locks it and tests it. Until then, stay back.'],
+ HO:['Open hole in the floor','People look at their work, not at their feet. A sheet of wood that is not fixed can slide.','Put up a guardrail, or a strong cover that is fastened and marked.'],
+ LD:['Damaged ladder','A bent leg or a missing step can drop you without warning.','Tag it and take it away, so nobody else uses it. Check your ladder every time.'],
+ OV:['Loose pipe overhead','The hanger is broken. Vibration from demolition can bring it down.','Close the area below. Support the pipe before anyone cuts it.'],
+ HV:['Heavy load','Lifting while you twist can injure your back.','Use a cart, make smaller loads or lift with two people.'],
+ DU:['Dusty concrete wall','Cutting or grinding it makes silica dust that you cannot see.','Use water or a vacuum on the tool first. A respirator is added after that, not instead of it.']};
+ const S=78,X=x=>42+x*S,Y=y=>420-y*S;let g=tx(40,40,'Look at the room before you start','start',20);
+ g+=ln([[X(0),Y(3)],[X(8.5),Y(3)]],'m')+ln([[X(0),Y(3)],[X(0),Y(0)],[X(5),Y(0)],[X(5),Y(-.75)],[X(5.95),Y(-.75)],[X(5.95),Y(0)],[X(8.1),Y(0)]],'m')+kr(X(.25),Y(2.1),.9*S,2.1*S)+kc(X(1),Y(1),4,'f');
+ g+=it('EX',kr(X(.15),Y(.62),.62*S,.62*S)+kr(X(.72),Y(.5),.55*S,.5*S)+kr(X(.34),Y(1.12),.55*S,.5*S));
+ g+=it('FE',kr(X(1.47),Y(1.25),.2*S,.52*S)+kp(`M${X(1.52)} ${Y(1.25)}v-10h12M${X(1.62)} ${Y(1.25)}l10 14`,'s'));
+ g+=it('TT',kr(X(2.45),Y(2.05),.75*S,.55*S)+ln([[X(2.55),Y(1.9)],[X(3.1),Y(1.9)]],'s')+ln([[X(2.55),Y(1.75)],[X(3),Y(1.75)]],'s')+[2.1,2.8,3.5].map(x=>sfig(X(x),Y(0),62)).join(''));
+ g+=it('TL',`<rect class="hit0" x="${X(3.95)}" y="${Y(.2)}" width="${.95*S}" height="26"/>`+kp(`M${X(4)} ${Y(0)}v-9h20v9zM${X(4.33)} ${Y(0)}l6 -13 14 7 -4 6zM${X(4.62)} ${Y(0)}v-9h20v9z`));
+ g+=it('WR',`<rect class="hit0" x="${X(4.15)}" y="${Y(3)}" width="34" height="${1.6*S}"/>`+kp(`M${X(4.35)} ${Y(3)}q-14 40 2 66t-4 46`,'m')+kp(`M${X(4.33)-4} ${Y(1.55)}l-7 14h8l-4 14 15 -19h-8l5 -9z`,'f'));
+ g+=it('HO',`<rect class="hit0" x="${X(5)}" y="${Y(.12)}" width="${.95*S}" height="${.85*S}"/>`+kp(`M${X(5)} ${Y(0)}l7 9 -6 8M${X(5.95)} ${Y(0)}l-8 10 6 8`,'s')+kr(X(5.05),Y(.09),.5*S,5));
+ g+=it('OV',`<rect class="hit0" x="${X(5.05)}" y="${Y(2.95)}" width="${2.75*S}" height="${1.05*S}"/>`+ln([[X(7.6),Y(3)],[X(7.6),Y(2.6)]],'s')+ln([[X(5.4),Y(3)],[X(5.4),Y(2.75)]],'s')+tube([[X(7.75),Y(2.52)],[X(5.15),Y(2.05)]],13));
+ g+=it('LD',`<rect class="hit0" x="${X(6.05)}" y="${Y(1.75)}" width="${.8*S}" height="${1.75*S}"/>`+kp(`M${X(6.2)} ${Y(0)}L${X(6.36)} ${Y(1.7)}M${X(6.85)} ${Y(.05)}l-12 -34 6 -14 -6 -84`,'m')+[.3,.62,1.25,1.5].map(y=>ln([[X(6.23+y*.09),Y(y)],[X(6.72),Y(y)]],'s')).join(''));
+ g+=it('HV',kr(X(7.05),Y(.62),.62*S,.62*S)+tx(X(7.36),Y(.22),'40 kg','middle',14));g+=it('DU',kr(X(8.1),Y(3),.4*S,3*S)+Array.from({length:26},(_,i)=>`<circle class="f" cx="${X(7.82)+((i*.7548)%1)*48}" cy="${Y(1.9-((i*.5698)%1)*1.4)}" r="2"/>`).join(''));
+ g+=tagAt(I,{TT:[X(2.8),Y(2.35)],EX:[X(.6),Y(1.4)],FE:[X(1.58),Y(1.6)],TL:[X(4.4),Y(-.32)],WR:[X(4.02),Y(2.2)],HO:[X(5.48),Y(-.42)],LD:[X(6.5),Y(-.32)],OV:[X(6.45),Y(2.68)],HV:[X(7.36),Y(-.32)],DU:[X(7.8),Y(2.15)]});
+ return{svg:sheet(g+sideList('Find ten things',I,70,46),'Invented room. Do this again every day, because the site changes.'),items:asItems(I,'Item '),h:['What can go wrong','How to control it'],dir:[-.12,.5,1],scene(K){const {use,box,cyl,ball,beam,pipe}=K,x=a=>a-4.2;
+  use('base');box('conc',5.05,.16,4.4,x(2.45),-.08,0);box('conc',2.8,.16,4.4,x(7.35),-.08,0);box('conc',1,.16,1.6,x(5.48),-.08,-1.4);box('conc',1,.16,1.6,x(5.48),-.08,1.4);box('dark',1.4,.05,1.4,x(5.48),-1.2,0);
+  use('room');box('wall',8.7,3,.12,x(4.3),1.5,-2.2);box('wall',.12,3,4.4,x(0),1.5,0);box('wood',.95,2.1,.08,x(.75),1.05,-2.1);ball('brass',.05,x(1.1),1,-2.02);
+  use('EX');[[.45,.32,-1.6,.62],[1.12,.26,-1.62,.52],[.72,.88,-1.62,.5]].forEach(([a,b,c,s])=>{box('wood',s,s,s,x(a),b,c);box('cream',s*.2,s*1.01,s*1.01,x(a),b,c)});
+  use('FE');cyl('redb',.1,.46,x(1.75),1,-2);ball('redb',.1,x(1.75),1.23,-2,1,.5,1);cyl('black',.03,.12,x(1.75),1.33,-2);box('black',.16,.03,.04,x(1.8),1.38,-2);pipe(.015,[[x(1.75),1.33,-1.95],[x(1.93),1.3,-1.93],[x(1.93),.95,-1.93]],'black');
+  use('TT');[[2.2,-.5,.5,'yellow'],[3,-.95,0,'white'],[3.75,-.4,-.55,'yellow']].forEach(([a,c,r,h],i)=>fig(K,x(a),0,c,{ry:r,hat:h,coat:'warn',pants:'body',arms:i===1?[[[-.33,1.12,.1],[-.24,1.2,.34]],[[.33,1.12,.1],[.2,1.2,.36]]]:0}));box('wood',.34,.03,.26,x(3),1.21,-.6);box('white',.3,.01,.22,x(3),1.235,-.6);box('white',1.3,.8,.04,x(3),2.05,-2.1);[2.25,2.08,1.9].forEach((y,i)=>box('dark',.9-i*.15,.05,.02,x(2.9),y,-2.07));
+  use('TL');for(let i=0;i<4;i++)for(let j=0;j<4;j++){const q=box((i+j)%2?'tile':'cream',.28,.03,.28,x(4.05)+i*.3,.02,.55+j*.3);if((i*3+j)%4===1)q.rotation.set(.18,.3,-.15)}for(let i=0;i<14;i++)box(i%2?'tile':'cream',.09,.02,.06,x(4)+((i*.7548)%1),.05,.5+((i*.5698)%1)*1.1).rotation.y=i;
+  use('WR');pipe(.022,[[x(4.6),3,-1.2],[x(4.45),2.5,-1.1],[x(4.65),2,-1.15],[x(4.5),1.5,-1.05]],'black');[[-.05,'redb'],[.05,'cream']].forEach(([a,m])=>beam(m,[x(4.5),1.5,-1.05],[x(4.5)+a,1.36,-1],.02));box('ylw',.05,.2,.02,x(4.68),1.42,-1).rotation.z=-.5;box('ylw',.05,.2,.02,x(4.72),1.27,-1).rotation.z=-.5;
+  use('HO');[[5.48,-.62,1,.06],[5.48,.62,1,.06],[4.97,0,.06,1.24],[5.98,0,.06,1.24]].forEach(([a,c,w,d])=>box('redb',w,.05,d,x(a),.02,c));[[-.5,0],[.5,0]].forEach(([a])=>box('frame',.02,1.1,1.2,x(5.48)+a,-.6,0));box('wood',.5,.03,1.1,x(5.15),.05,.1).rotation.y=.25;
+  use('OV');cyl('pipe',.11,2.9,x(6.5),2.35,-1.2,'x').rotation.z=-Math.PI/2+.19;box('steel',.03,.5,.03,x(7.6),2.8,-1.2);box('steel',.03,.32,.03,x(5.35),2.84,-1.2);cyl('warn',.13,.14,x(5.95),2.25,-1.2,'x').rotation.z=-Math.PI/2+.19;
+  use('LD');beam('orange',[x(6.45),0,.95],[x(6.62),1.8,.55],.055);beam('orange',[x(6.98),0,.95],[x(7.12),.45,.85],.055);beam('orange',[x(7.12),.45,.85],[x(6.98),1.8,.55],.055);[.3,.62,1.25,1.55].forEach(y=>beam('steel',[x(6.45+y*.09),y,.95-y*.22],[x(7.04),y,.95-y*.22],.04));
+  use('HV');box('wood',.7,.6,.6,x(7.85),.3,.6);box('dark',.72,.06,.62,x(7.85),.12,.6);box('dark',.72,.06,.62,x(7.85),.48,.6);
+  use('DU');box('blockw',.22,3,4.4,x(8.6),1.5,0);box('dark',.03,.5,.7,x(8.48),1.3,-.4);for(let i=0;i<60;i++)ball('ash',.03,x(8.42)-((i*.7548)%1)*.6,.2+((i*.5698)%1)*1.4,-1+((i*.37)%1)*1.2)}}}
+// 2 protective gear
+function gear(){const I={
+ SU:['Coverall with hood','The outer line of the left person.','Stops fibres from sticking to clothes and hair. It goes into the waste, not home.'],
+ FP:['Full facepiece','The mask over the whole face.','It must seal on clean-shaven skin. It is fit tested for you, so never share it untested.'],
+ BT:['Breathing tube','The curved tube from the belt to the mask.','Carries filtered air. Check for cracks and loose ends before you go in.'],
+ FU:['Fan and filter unit','The box on the belt.','A battery fan pushes air through 100-class filters. Check the air flow and the battery first.'],
+ GL:['Gloves for wet work','The ends of the arms.','Keep glue, water and fibres off your skin. The work plan says which type.'],
+ BO:['Washable boots','The dark feet.','Rubber can be washed in the shower area. Laces and cloth hold fibres.'],
+ HH:['Hard hat','The curved top of the right person.','Protects from small falling objects. Replace it after a hard hit or when it cracks.'],
+ EY:['Eye protection','The band across the eyes.','For chips and wire ends. Use a face shield too when you grind.'],
+ EA:['Hearing protection','A circle on each side of the head.','For breakers, saws and grinders. If you must shout to be heard, you need it.'],
+ DM:['Half mask with filters','The small shape under the nose, with two discs.','For dust such as silica. A paper dust mask is not the same thing.'],
+ VE:['High-visibility vest','The V shape on the chest.','Machine operators must be able to see you. Dirt hides the bright bands, so keep it clean.'],
+ CG:['Cut-resistant gloves','The ends of the arms on the right person.','For sheet metal, glass and wire. They do not protect you from electricity.'],
+ SB:['Safety boots','Boots with a small line at the toe.','A hard toe for falling loads and a hard sole for nails.']};
+ const S=262,G=566,A=200,B=520,P=(c,a,b)=>[c+a*S,G-b*S];let g=tx(A,56,'Abatement','middle',20)+tx(B,56,'Demolition','middle',20)+ln([[40,G+4],[700,G+4]],'m');
+ const legs=(c,k)=>it(k,[-.11,.11].map(a=>tube([P(c,a,.88),P(c,a,.27)],.17*S)).join('')),arms=c=>[-1,1].map(s=>tube([P(c,s*.2,1.36),P(c,s*.31,1.1),P(c,s*.34,.9)],.12*S)).join(''),boots=(c,k,q='')=>it(k,[-1,1].map(d=>{const u=v=>c+d*v*S,h=v=>G-v*S;return kp(`M${u(.02)} ${h(.27)}H${u(.2)}V${h(.12)}Q${u(.27)} ${h(.1)} ${u(.27)} ${h(0)}H${u(.02)}z`)+(q?ln([[u(.02),h(.035)],[u(.27),h(.035)]],'s')+ln([[u(.19),h(.12)],[u(.19),h(.035)]],'s'):'')}).join(''));
+ g+=boots(A,'BO')+it('SU',[-.11,.11].map(a=>tube([P(A,a,.88),P(A,a,.27)],.17*S)).join('')+arms(A)+tube([P(A,0,1.27),P(A,0,1)],.36*S)+kc(...P(A,0,1.63),.165*S)+ln([P(A,0,1.42),P(A,0,.9)],'s'));
+ g+=it('GL',[-1,1].map(s=>kc(...P(A,s*.35,.83),.075*S)).join(''))+it('BT',`<path class="pw" style="stroke-width:15" d="M${P(A,.09,1.55)}Q${P(A,.36,1.4)} ${P(A,.19,1.02)}"/><path class="pi" style="stroke-width:10" d="M${P(A,.09,1.55)}Q${P(A,.36,1.4)} ${P(A,.19,1.02)}"/>`)+it('FU',kr(P(A,.03,1.02)[0],P(A,0,1.02)[1],.22*S,.14*S)+kc(...P(A,.14,.95),12,'s'))+it('FP',kp(`M${P(A,-.1,1.73)}h${.2*S}v${.13*S}l${-.05*S} ${.08*S}h${-.1*S}l${-.05*S} ${-.08*S}z`)+kc(...P(A,0,1.555),8,'f'));
+ g+=boots(B,'SB',1)+[-.11,.11].map(a=>tube([P(B,a,.88),P(B,a,.27)],.17*S)).join('')+arms(B)+tube([P(B,0,1.27),P(B,0,1)],.36*S)+kc(...P(B,0,1.62),.125*S);
+ g+=it('VE',kp(`M${P(B,-.17,1.42)}L${P(B,0,1.18)}L${P(B,.17,1.42)}L${P(B,.2,1)}H${P(B,-.2,1)[0]}z`)+ln([P(B,-.19,1.1),P(B,.19,1.1)],'mm'))+it('CG',[-1,1].map(s=>kc(...P(B,s*.35,.83),.075*S)+ln([P(B,s*.35-.05,.86),P(B,s*.35+.05,.86)],'s')).join(''));
+ g+=it('EA',[-1,1].map(s=>kc(...P(B,s*.135,1.62),13)).join(''))+it('EY',kr(P(B,-.1,0)[0],P(B,0,1.685)[1],.2*S,.055*S)+ln([P(B,0,1.685),P(B,0,1.63)],'s'))+it('DM',kp(`M${P(B,0,1.61)}l${.055*S} ${.09*S}h${-.11*S}z`)+[-1,1].map(s=>kc(...P(B,s*.075,1.55),9)).join(''))+it('HH',kp(`M${P(B,-.19,1.7)}h${.38*S}l${-.03*S} ${-.02*S}q${-.01*S} ${-.15*S} ${-.16*S} ${-.15*S}t${-.16*S} ${.15*S}z`));
+ g+=tagAt(I,{SU:[52,250,...P(A,-.27,1.25)],FP:[52,130,...P(A,-.06,1.68)],BT:[330,180,...P(A,.24,1.38)],FU:[345,330,...P(A,.22,.95)],GL:[52,352,...P(A,-.35,.83)],BO:[60,520,...P(A,-.16,.1)],HH:[410,98,...P(B,-.1,1.78)],EY:[640,112,...P(B,.08,1.66)],EA:[660,162,...P(B,.14,1.62)],DM:[400,170,...P(B,-.075,1.55)],VE:[395,270,...P(B,-.1,1.15)],CG:[660,350,...P(B,.35,.83)],SB:[660,520,...P(B,.17,.1)]});
+ return{svg:sheet(g+sideList('What they wear',I,70,39),'The work plan decides the gear for the real job. Gear is the last layer of protection.'),items:asItems(I,'Item '),h:['On the drawing','Why it matters'],dir:[.2,.1,1],scene(K){const {use,box,cyl,ball,ring,pipe}=K,a=-.75,b=.75;use('base');cyl('conc',.62,.06,a,-.03,0);cyl('conc',.62,.06,b,-.03,0);
+  fig(K,a,0,0,{g:{x:'SU',boots:'BO',hands:'GL',head:'SU'},coat:'white',pants:'white',glove:'blueP',boot:'black'});use('SU');ball('white',.165,a,1.63,-.035,1,1.08,1);
+  use('FP');ball('dark',.125,a,1.62,.05,.95,1.12,.85);ball('glass',.105,a,1.655,.085,.95,.8,.8);cyl('black',.04,.08,a,1.54,.16,'z');[-.1,.1].forEach(q=>box('black',.05,.03,.2,a+q*1.5,1.66,-.02));
+  use('BT');pipe(.028,[[a+.03,1.53,.19],[a+.2,1.42,.26],[a+.27,1.15,.18],[a+.2,1.02,.2]],'dark');for(let i=0;i<9;i++)ring('black',.031,.006,a+.235+.02*Math.sin(i*.35),1.36-i*.03,.225-.003*i);
+  use('FU');box('body',.26,.17,.1,a+.1,.96,.23);[.04,.17].forEach(q=>cyl('ylw',.05,.05,a+q,.96,.3,'z'));ring('black',.205,.018,a,.97,0);
+  fig(K,b,0,0,{g:{x:'worker',boots:'SB',hands:'CG'},coat:'body',pants:'frame',glove:'warn',boot:'wood'});use('SB');[-.11,.11].forEach(q=>ball('steel',.078,b+q,.06,.17,1,.9,.8));
+  use('VE');K.add(new T.CylinderGeometry(.222,.205,.46,28,1,true),'orange',b,1.17,0);[1.05,1.24].forEach(y=>cyl('ylw',.226,.045,b,y,0,'y',.226,true));[-.12,.12].forEach(q=>box('ylw',.045,.3,.02,b+q,1.33,.185).rotation.x=-.25);
+  use('HH');{const h=K.add(new T.SphereGeometry(.145,28,12,0,Math.PI*2,0,Math.PI/2),'ylw',b,1.71,0);h.scale.set(1,.85,1.08)};cyl('ylw',.175,.018,b,1.71,.03);box('ylw',.03,.03,.25,b,1.825,0);use('EY');box('glass',.19,.05,.03,b,1.655,.115);box('black',.2,.012,.034,b,1.682,.115);[-.1,.1].forEach(q=>box('black',.01,.015,.14,b+q,1.665,.05));
+  use('EA');[-.125,.125].forEach(q=>cyl('redb',.055,.05,b+q,1.63,0,'x'));K.add(new T.TorusGeometry(.15,.01,8,30,Math.PI),'black',b,1.66,-.01);use('DM');ball('frame',.06,b,1.565,.1,1,.9,.8);[-.065,.065].forEach(q=>cyl('merc',.038,.03,b+q,1.55,.12,'z'))}}}
+// 3 working at height
+function heights(){const I={
+ GR:['Guardrail','Posts with lines between them.','The best choice, because it stops the fall and nobody has to wear anything. It goes on open sides and around holes.'],
+ HC:['Hole cover','A thin plate on the roof, wider than the hole.','Strong, fastened and marked. An unmarked board looks like rubbish, and someone will pick it up.'],
+ LD:['Access ladder','Two lines with steps, above the roof edge.','Tie it at the top. Let it pass above the edge, so you can hold it while you step off.'],
+ AN:['Anchor','A small block fixed to the roof.','Holds the rope. In Nova Scotia, an anchor that is not engineered must hold 22 kN. That is about the weight of 2,200 kg. A thin pipe is never an anchor.'],
+ RO:['Rope to the anchor','A line from the back of the person to the anchor.','This rope is too short to reach the edge. This is called travel restraint: you cannot fall because you cannot get there.'],
+ EA:['Energy absorber','A small pack on the rope.','If someone falls, stitches tear open and slow the stop. Once it has opened, take it out of service.'],
+ HN:['Full-body harness','Lines around the shoulders, chest and legs.','Spreads the force over the body. A belt alone must never be used to stop a fall. Check straps and buckles before each use.'],
+ CN:['Self-locking hook','The small loop at each end of the rope.','It needs two actions to open, so it cannot open by accident. Look and pull to check it.'],
+ FC:['Free space below','A dashed box from the roof edge to the ground.','A rope, an opening absorber and your own height all need space. Here the ground is only 4.5 m below, so a long rope might not stop you in time.'],
+ RS:['Rescue lift','A platform that goes up, near the building.','Someone who hangs in a harness needs help fast. Plan the rescue before work starts. Do not only plan to call 911.']};
+ const S=56,X=x=>108+x*S,Y=y=>540-y*S;let g=tx(40,40,'Flat roof, seen from the front','start',20)+ln([[20,Y(0)],[716,Y(0)]],'m')+kr(X(0),Y(4.5),8*S,4.5*S)+kr(X(.9),Y(2.6),70,54,'s')+kr(X(6.2),Y(2.2),52,2.2*S,'s')+dimV(Y(4.5),Y(0),X(4),'4.5 m');
+ g+=it('LD',`<rect class="hit0" x="${X(-1.5)}" y="${Y(5.6)}" width="96" height="${5.6*S}"/>`+kp(`M${X(-1.45)} ${Y(0)}L${X(-.1)} ${Y(5.6)}M${X(-1.1)} ${Y(0)}L${X(.25)} ${Y(5.6)}`,'m')+Array.from({length:13},(_,i)=>{const t=(i+1)/14;return ln([[X(-1.45+1.35*t),Y(5.6*t)],[X(-1.1+1.35*t),Y(5.6*t)]],'s')}).join(''));
+ g+=it('GR',`<rect class="hit0" x="${X(.4)}" y="${Y(5.6)}" width="${3.2*S}" height="${1.1*S}"/>`+[.4,1.45,2.5,3.55].map(x=>ln([[X(x),Y(4.5)],[X(x),Y(5.6)]],'m')).join('')+[5.05,5.57].map(y=>ln([[X(.4),Y(y)],[X(3.55),Y(y)]],'m')).join(''));
+ g+=it('HC',`<rect class="hit0" x="${X(1.4)}" y="${Y(4.72)}" width="${1.3*S}" height="26"/>`+kr(X(1.4),Y(4.62),1.3*S,8)+ln([[X(1.65),Y(4.48)],[X(1.65),Y(4.15)],[X(2.45),Y(4.15)],[X(2.45),Y(4.48)]],'d'));
+ g+=sfig(X(6.6),Y(4.5),58);const D=[X(6.42),Y(5.85)],E=[X(4.55),Y(4.82)];
+ g+=it('RO',`<path class="hit" d="M${D}L${E}"/>`+ln([D,E],'m'))+it('EA',tube([[D[0]-34,D[1]+19],[D[0]-52,D[1]+29]],12))+it('CN',[[D[0]-6,D[1]+4],[E[0]+8,E[1]-5]].map(q=>kc(...q,6.5)).join(''))+it('AN',kr(X(4.3),Y(4.72),.4*S,.22*S)+kc(X(4.5),Y(4.82),6));
+ g+=it('HN',`<rect class="hit0" x="${X(6.6)-20}" y="${Y(5.95)}" width="40" height="52"/>`+kp(`M${X(6.6)-9} ${Y(5.93)}L${X(6.6)+7} ${Y(5.42)}M${X(6.6)+9} ${Y(5.93)}L${X(6.6)-7} ${Y(5.42)}M${X(6.6)-11} ${Y(5.68)}h22M${X(6.6)-12} ${Y(5.3)}h10M${X(6.6)+2} ${Y(5.3)}h10`,'m'));
+ g+=it('FC',`<rect class="hit0" x="${X(8.15)}" y="${Y(4.5)}" width="${.95*S}" height="${4.5*S}"/><rect class="d" x="${X(8.15)}" y="${Y(4.5)}" width="${.95*S}" height="${4.5*S}"/>`+`<path class="s" ${ar} d="M${X(8.62)} ${Y(4.2)}V${Y(.3)}"/>`);
+ g+=it('RS',kr(X(9.45),Y(.55),1.25*S,.42*S)+[9.7,10.45].map(x=>kc(X(x),Y(.12),7)).join('')+kp(`M${X(9.55)} ${Y(.55)}L${X(10.6)} ${Y(1.2)}L${X(9.55)} ${Y(1.85)}M${X(10.6)} ${Y(.55)}L${X(9.55)} ${Y(1.2)}L${X(10.6)} ${Y(1.85)}`,'m')+kr(X(9.45),Y(2.02),1.25*S,9)+kp(`M${X(9.5)} ${Y(2.02)}V${Y(3)}H${X(10.65)}V${Y(2.02)}M${X(9.5)} ${Y(2.5)}H${X(10.65)}`,'s'));
+ g+=tagAt(I,{GR:[X(2),Y(6.2),X(2),Y(5.57)],HC:[X(2.98),Y(4.02),X(2.6),Y(4.58)],LD:[X(-1.2),Y(2.9),X(-.65),Y(2.6)],AN:[X(4.5),Y(4),X(4.5),Y(4.6)],RO:[X(4.6),Y(6),X(5.1),Y(5.14)],EA:[X(5.5),Y(6.35),X(5.72),Y(5.5)],HN:[X(7.35),Y(6.6),X(6.7),Y(5.6)],CN:[X(6.2),Y(6.75),D[0]-6,D[1]+4],FC:[X(8.62),Y(4.95)],RS:[X(10.08),Y(3.45)]});
+ return{svg:sheet(g+sideList('Stop the fall',I,70,46),'In Nova Scotia, fall protection is needed at 3 m or more, and lower above dangerous things.'),items:asItems(I,'Item '),dir:[.42,.42,1],near:.035,scene(K){const {use,box,cyl,ball,beam,ring,pipe}=K,x=a=>a-4.6,h=4.5;
+  use('base');box('grass',15,.1,9,.3,-.06,0);use('house');box('blockw',8,h,5,x(4),h/2-.02,0);box('dark',8.2,.12,5.2,x(4),h-.08,0);box('glass',1.3,1,.06,x(1.5),2.1,2.52);box('body',.95,2.1,.06,x(6.7),1.05,2.52);
+  use('LD');[-.18,.18].forEach(a=>beam('orange',[x(-1.4),0,1+a],[x(.02),5.7,1+a],.07));for(let i=1;i<15;i++){const t=i/15;beam('steel',[x(-1.4+1.42*t),5.7*t,.82],[x(-1.4+1.42*t),5.7*t,1.18],.045)}
+  use('GR');const rail=(p,q)=>{const n=4;for(let i=0;i<n;i++){const t=i/(n-1),X=p[0]+(q[0]-p[0])*t,Z=p[1]+(q[1]-p[1])*t;box('ylw',.07,1.1,.07,X,h+.53,Z)}[.12,.55,1.05].forEach(y=>beam('ylw',[p[0],h+y,p[1]],[q[0],h+y,q[1]],.055))};rail([x(.3),2.4],[x(3.6),2.4]);rail([x(.3),-2.4],[x(3.6),-2.4]);
+  use('HC');box('wood',1.4,.05,1.4,x(2),h+.02,.3);box('orange',1.41,.055,.14,x(2),h+.022,.3);box('orange',.14,.056,1.41,x(2),h+.023,.3);[-.6,.6].forEach(a=>[-.6,.6].forEach(c=>cyl('steel',.035,.05,x(2)+a,h+.055,.3+c)));
+  use('AN');box('steel',.45,.04,.45,x(4.4),h+.01,.5);cyl('steel',.07,.28,x(4.4),h+.15,.5);ring('steel',.08,.022,x(4.4),h+.35,.5,0);[-.16,.16].forEach(a=>[-.16,.16].forEach(c=>cyl('bolt',.03,.05,x(4.4)+a,h+.05,.5+c)));
+  const wx=x(6.5),d=[wx-.24,h+1.36,.5],a=[x(4.4)+.1,h+.36,.5],L=t=>d.map((v,i)=>v+(a[i]-v)*t);use('worker');fig(K,wx,h-.02,.5,{ry:Math.PI/2,hat:'white',coat:'body',pants:'frame',arms:[[[-.3,1.12,.12],[-.24,1.05,.36]],[[.3,1.12,.12],[.24,1.05,.36]]]});
+  use('RO');beam('redb',L(.05),L(.95),.035);use('EA');const e=beam('ylw',L(.2),L(.36),.11);use('CN');[L(.02),L(.98)].forEach(q=>{ring('steel',.06,.018,...q,0);});
+  use('HN');[-.1,.1].forEach(c=>{beam('redb',[wx+.2,h+1,.5+c],[wx+.17,h+1.42,.5+c],.045);beam('redb',[wx-.2,h+1,.5-c],[wx-.19,h+1.42,.5+c*.6],.045);beam('redb',[wx-.17,h+1.46,.5+c],[wx+.16,h+1.46,.5+c],.045)});beam('redb',[wx+.225,h+1.22,.38],[wx+.225,h+1.22,.62],.04);cyl('redb',.2,.05,wx,h+.97,.5);[.39,.61].forEach(c=>cyl('redb',.125,.05,wx,h+.8,c));cyl('steel',.05,.02,wx-.22,h+1.36,.5,'x');
+  use('FC');[[8.12,.02],[9.1,.02]].forEach(([q])=>[-.1,.9].forEach(c=>{for(let i=0;i<9;i++)box('redb',.04,.3,.04,x(q),.25+i*.5,c)}));[0,h-.05].forEach(y=>{[-.1,.9].forEach(c=>box('redb',1,.04,.04,x(8.61),y+.03,c));[8.12,9.1].forEach(q=>box('redb',.04,.04,1,x(q),y+.03,.4))});cyl('redb',.04,2.6,x(8.61),2.6,.4);cyl('redb',.18,.4,x(8.61),1.1,.4,'y',.001).rotation.x=Math.PI;
+  use('RS');box('warn',1.5,.4,1,x(10.2),.4,.6);[-.5,.5].forEach(q=>[.12,1.08].forEach(c=>cyl('black',.2,.14,x(10.2)+q,.2,c,'z')));[.25,.95].forEach(c=>{beam('steel',[x(9.6),.6,c],[x(10.8),1.2,c],.07);beam('steel',[x(10.8),.6,c],[x(9.6),1.2,c],.07);beam('steel',[x(9.6),1.2,c],[x(10.8),1.85,c],.07);beam('steel',[x(10.8),1.2,c],[x(9.6),1.85,c],.07)});box('warn',1.5,.08,1,x(10.2),1.92,.6);[[-.72,.14],[.72,.14],[-.72,1.06],[.72,1.06]].forEach(([q,c])=>box('ylw',.05,1,.05,x(10.2)+q,2.45,c));[2.45,2.93].forEach(y=>{[.14,1.06].forEach(c=>box('ylw',1.48,.05,.05,x(10.2),y,c));[-.72,.72].forEach(q=>box('ylw',.05,.05,.95,x(10.2)+q,y,.6))})}}}
+// 4 lead paint
+function leadWork(){const I={
+ LP:['Lead paint','A frame with many thin lines around it.','Old layers under new paint. Never burn, dry sand or grind it, because that puts lead into the air.'],
+ DS:['Plastic on the floor','A thick line under the work.','Catches chips and water. Fold it inwards when you finish, so the dust stays inside.'],
+ PB:['Plastic across the door','A dashed line from floor to ceiling.','Keeps dust in one room.'],
+ RE:['Respirator and coverall','The person with a mask.','Lead gets into you when you breathe it or swallow it. This is the last layer of protection, after wetting and closing the room.'],
+ SP:['Water sprayer','A small tank with a tube.','Wet paint makes chips. Dry paint makes dust.'],
+ HV:['HEPA vacuum','A round tank on wheels.','Use it often, not only at the end. Never dry sweep, and never blow dust with air.'],
+ WB:['Waste bag','A tied bag next to the work.','Close it before you carry it. The test result decides where lead waste may go.'],
+ SG:['Warning sign','A sheet on the wall outside the room.','Tells other people to stay out. It should say what the danger is.'],
+ CL:['Clothes stay here','A hook with work clothes.','Lead dust on clothes can poison your family. Children are at the highest risk. Leave work clothes at work.'],
+ WA:['Wash place','A basin with a tap.','Wash hands and face before you eat, drink or smoke. Eat in a different place.']};
+ const S=94,X=x=>36+x*S,Y=y=>440-y*S;let g=tx(40,40,'Removing old paint from a window','start',20)+ln([[X(0),Y(2.7)],[X(7.15),Y(2.7)]],'m')+ln([[X(0),Y(2.7)],[X(0),Y(0)],[X(7.15),Y(0)]],'m')+ln([[X(5),Y(2.7)],[X(5),Y(2.1)]],'mm')+tx(X(2.3),Y(2.85),'Work room','middle',18)+tx(X(6.1),Y(2.85),'Clean side','middle',18);
+ g+=it('LP',kr(X(2.1),Y(2.35),1.4*S,1.35*S)+kr(X(2.1)+7,Y(2.35)+7,1.4*S-14,1.35*S-14)+kr(X(2.1)+14,Y(2.35)+14,1.4*S-28,1.35*S-28)+ln([[X(2.8),Y(2.35)+14],[X(2.8),Y(1)-14]],'s'));
+ g+=it('DS',`<rect class="hit0" x="${X(.5)}" y="${Y(.08)}" width="${4*S}" height="24"/>`+kp(`M${X(.5)} ${Y(.12)}v9H${X(4.5)}v-9`,'mm'));
+ g+=it('RE',sfig(X(1.45),Y(.05),92,0,[[-.36,.9],[.62,1.35]])+kp(`M${X(1.45)-9} ${Y(.05)-1.62*92}h18l-3 13h-12z`,'f'));g+=it('SP',kr(X(.42),Y(.55),24,46)+kp(`M${X(.42)+12} ${Y(.55)}v-14m-9 0h18M${X(.42)+24} ${Y(.35)}q18 0 18 -24l8 -14`,'s'));
+ g+=it('HV',kr(X(3.85),Y(.68),44,50)+kr(X(3.85)+4,Y(.68)-10,36,10)+kc(X(3.85)+9,Y(.1),6)+kc(X(3.85)+35,Y(.1),6)+kp(`M${X(3.85)} ${Y(.45)}q-26 0 -26 -40`,'m'));
+ g+=it('WB',kp(`M${X(2.75)} ${Y(.06)}q-14 -30 10 -46l-4 -10h20l-4 10q24 16 10 46z`));g+=it('PB',`<rect class="hit0" x="${X(5)-12}" y="${Y(2.1)}" width="24" height="${2.1*S}"/>`+ln([[X(5),Y(2.1)],[X(5),Y(0)]],'d'));
+ g+=it('SG',kr(X(5.25),Y(2),58,52)+kp(`M${X(5.25)+29} ${Y(2)+8}l17 30h-34z`,'s')+ln([[X(5.25)+29,Y(2)+18],[X(5.25)+29,Y(2)+28]],'m'));g+=it('CL',kp(`M${X(6.2)+4} ${Y(1.75)}h20l16 14 -8 10 -6 -4v44h-24v-44l-6 4 -8 -10z`)+ln([[X(6.2)+14,Y(1.75)],[X(6.2)+14,Y(1.88)]],'s'));
+ g+=it('WA',kp(`M${X(6.45)} ${Y(.9)}h54l-8 24h-38z`)+kr(X(6.45)+20,Y(.64),14,60)+kp(`M${X(6.45)+44} ${Y(.9)}v-18h-16v7`,'m'));
+ g+=tagAt(I,{LP:[X(3.85),Y(2.35),X(3.42),Y(2.1)],DS:[X(2.1),Y(-.36),X(2.1),Y(.04)],PB:[X(4.7),Y(1.6),X(4.98),Y(1.4)],RE:[X(.8),Y(1.95),X(1.35),Y(1.6)],SP:[X(.3),Y(1.15),X(.5),Y(.72)],HV:[X(4.45),Y(1.05),X(4.15),Y(.72)],WB:[X(2.6),Y(.75),X(2.85),Y(.4)],SG:[X(5.56),Y(2.25)],CL:[X(6.95),Y(1.9),X(6.55),Y(1.55)],WA:[X(6.1),Y(.55),X(6.55),Y(.75)]});
+ return{svg:sheet(g+sideList('Keep lead out of people',I,70,46),'Example only. The work plan decides the method, the respirator and the tests.'),items:asItems(I,'Item '),dir:[.3,.6,1],dirs:{SG:[.3,.25,1],PB:[-.8,.35,1]},scene(K){const {use,box,cyl,ball,beam,pipe}=K,x=a=>a-3.6;
+  use('base');box('conc',7.6,.12,4,x(3.6),-.07,0);use('room');box('wall',7.3,2.7,.12,x(3.55),1.35,-1.6);box('wall',.12,2.7,3.2,x(0),1.35,0);box('wall',.12,2.7,1.1,x(5),1.35,-1);box('wall',.12,.6,2.1,x(5),2.4,.55);
+  use('LP');box('glass',1.2,1.1,.03,x(2.8),1.68,-1.52);[[0,.64,1.5,.16],[0,-.64,1.5,.16],[-.68,0,.16,1.4],[.68,0,.16,1.4],[0,0,.07,1.2]].forEach(([a,b,w,h])=>box('lead',w,h,.14,x(2.8)+a,1.68+b,-1.5));for(let i=0;i<22;i++)box(['cream','lead','mold','cream'][i%4],.05+.05*(i%3),.05+.04*(i%2),.015,x(2.8)+(i%2?.68:-.68)+((i*.7548)%1-.5)*.12,1.1+((i*.5698)%1)*1.2,-1.42);
+  use('DS');box('poly',4,.02,2.4,x(2.5),.01,-.35);[[-2,0,.06,2.4],[2,0,.06,2.4],[0,1.2,4,.06],[0,-1.2,4,.06]].forEach(([a,c,w,d])=>box('clearb',w,.1,d,x(2.5)+a,.05,-.35+c));for(let i=0;i<18;i++)box(i%2?'lead':'cream',.07,.01,.05,x(2.2)+((i*.7548)%1)*1.2,.03,-1.1+((i*.5698)%1)*.8).rotation.y=i;
+  use('RE');fig(K,x(1.75),.02,-.65,{ry:2.3,coat:'white',pants:'white',glove:'blueP',boot:'black',arms:[[[-.3,1.18,.2],[-.16,1.4,.46]],[[.33,1.12,.02],[.32,.9,.16]]]});const hx=x(1.75),hz=-.65,q=[Math.sin(2.3),Math.cos(2.3)];ball('white',.16,hx-q[0]*.03,1.65,hz-q[1]*.03,1,1.05,1);ball('dark',.09,hx+q[0]*.1,1.6,hz+q[1]*.1);[-1,1].forEach(s=>ball('merc',.045,hx+q[0]*.14+s*q[1]*.08,1.58,hz+q[1]*.14-s*q[0]*.08));box('black',.17,.05,.17,hx+q[0]*.07,1.7,hz+q[1]*.07);
+  use('SP');cyl('white',.14,.42,x(.7),.24,.35);ball('white',.14,x(.7),.45,.35,1,.5,1);cyl('black',.03,.2,x(.7),.6,.35);cyl('black',.03,.22,x(.7),.7,.35,'x');pipe(.014,[[x(.84),.2,.35],[x(1.02),.2,.35],[x(1.02),.6,.35]],'black');beam('brass',[x(1.02),.55,.35],[x(1.12),.95,.35],.025);
+  use('HV');cyl('body',.24,.42,x(4),.32,-.5);cyl('dark',.245,.14,x(4),.58,-.5);ball('dark',.24,x(4),.64,-.5,1,.4,1);[[-.17,.17],[.17,.17],[-.17,-.17],[.17,-.17]].forEach(([a,c])=>cyl('black',.06,.05,x(4)+a,.07,-.5+c,'z'));box('orange',.26,.12,.02,x(4),.32,-.255);pipe(.03,[[x(3.78),.35,-.4],[x(3.5),.35,-.3],[x(3.5),.9,-.45]],'black');
+  use('WB');ball('ylw',.24,x(3),.23,.35,1,.95,1);cyl('ylw',.05,.16,x(3),.5,.35,'y',.1);box('white',.2,.13,.02,x(3),.25,.59);use('PB');box('poly',.03,2.1,2.1,x(5),1.05,.55);[-.5,1.6].forEach(c=>box('orange',.05,2.1,.05,x(5),1.05,c));box('orange',.05,.05,2.1,x(5),2.1,.55);box('orange',.045,1.6,.03,x(5.02),1,.55);
+  use('SG');box('ylw',.6,.6,.03,x(5.65),1.65,-1.52);{const s=new T.Shape([[-.2,-.14],[.2,-.14],[0,.2]].map(a=>new T.Vector2(...a)));K.add(new T.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false}),'black',x(5.65),1.7,-1.505);box('ylw',.035,.14,.01,x(5.65),1.72,-1.485);ball('ylw',.02,x(5.65),1.61,-1.485)}box('black',.42,.05,.012,x(5.65),1.44,-1.5);
+  use('CL');box('wood',.7,.1,.05,x(6.65),1.9,-1.5);cyl('steel',.02,.12,x(6.65),1.86,-1.45,'z');box('blueP',.42,.55,.1,x(6.65),1.5,-1.44);[-1,1].forEach(s=>beam('blueP',[x(6.65)+s*.2,1.72,-1.44],[x(6.65)+s*.33,1.3,-1.44],.1));[-.12,.12].forEach(s=>{box('wood',.12,.2,.26,x(6.65)+s,.1,-1.3)});
+  use('WA');cyl('steel',.05,.75,x(6.55),.38,.3);cyl('white',.2,.2,x(6.55),.82,.3,'y',.32);cyl('clean',.27,.03,x(6.55),.92,.3);pipe(.022,[[x(6.55),.85,.02],[x(6.55),1.18,.02],[x(6.55),1.18,.22],[x(6.55),1.1,.22]],'steel');box('ylw',.1,.05,.07,x(6.8),.95,.45)}}}
+// 5 hazard labels. Symbols are simple shapes, used for the drawing and the 3D sign
+const flameP=(s,dy)=>[[0,-30],[5,-14],[13,-20],[17,-4],[21,2],[18,18],[8,26],[11,12],[3,0],[-2,10],[-6,4],[-8,14],[-5,26],[-17,18],[-21,2],[-14,-10],[-8,-4],[-7,-18]].map(([a,b])=>[a*s,b*s+dy]);
+const sym={
+ FL:[['p',0,flameP(1,-4)],['p',0,[[-20,26],[20,26],[20,30],[-20,30]]]],
+ OX:[['p',0,flameP(.62,-17)],['c',0,0,13,14],['c',1,0,13,9],['p',0,[[-18,29],[18,29],[18,33],[-18,33]]]],
+ GC:[['p',0,[[-32,9],[14,-14],[21,-12],[24,-5],[21,0],[-25,23],[-31,20],[-34,14]]],['p',0,[[23,-15],[31,-19],[35,-11],[27,-7]]]],
+ CO:[['p',0,[[-30,-18],[-8,-26],[-5,-18],[-27,-10]]],['p',0,[[30,-18],[8,-26],[5,-18],[27,-10]]],['c',0,-9,-10,2.6],['c',0,-11,-2,2.6],['c',0,9,-10,2.6],['c',0,11,-2,2.6],['p',0,[[-32,8],[-14,8],[-11,12],[-7,8],[-3,8],[-3,14],[-32,14]]],['p',0,[[3,12],[12,6],[24,6],[32,10],[32,17],[14,17],[3,16]]]],
+ EB:[['c',0,-2,8,11],['p',0,[[-12,-6],[-24,-18],[-7,-9]]],['p',0,[[-4,-8],[0,-31],[4,-8]]],['p',0,[[8,-4],[24,-18],[12,0]]],['p',0,[[12,6],[34,6],[12,12]]],['p',0,[[-14,6],[-34,8],[-14,12]]],['p',0,[[7,17],[18,28],[11,13]]],['p',0,[[-10,17],[-20,28],[-14,13]]]],
+ SK:[['p',0,[[-30,12],[-27,8],[30,24],[28,29]]],['p',0,[[30,12],[27,8],[-30,24],[-28,29]]],['c',0,0,-9,17],['p',0,[[-9,4],[9,4],[8,14],[-8,14]]],['c',1,-6.5,-9,4.4],['c',1,6.5,-9,4.4],['p',1,[[0,-4],[3,2],[-3,2]]]],
+ HL:[['c',0,0,-24,9],['p',0,[[-7,-15],[7,-15],[21,-7],[22,28],[-22,28],[-21,-7]]],['p',1,[[0,-10],[4,-1],[14,-4],[7,4],[14,13],[4,10],[0,20],[-4,10],[-14,13],[-7,4],[-14,-4],[-4,-1]]]],
+ EM:[['p',0,[[-6,-29],[6,-29],[4,10],[-4,10]]],['c',0,0,21,6]],
+ BI:[['c',0,0,-13,13],['c',1,0,-17,10],['c',0,-13,9,13],['c',1,-16,12,10],['c',0,13,9,13],['c',1,16,12,10],['c',0,0,2,7],['c',1,0,2,3.4]]};
+const symSvg=(k,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${k==='BI'?'<circle class="k" r="50" style="stroke:#0c1c20;stroke-width:4"/>':'<path class="k" style="stroke:#d42b1c;stroke-width:6" d="M0 -56L56 0L0 56L-56 0z"/>'}${sym[k].map(q=>q[0]==='c'?`<circle cx="${q[2]}" cy="${q[3]}" r="${q[4]}" fill="${q[1]?'#fff':'#0c1c20'}"/>`:`<path d="M${q[2].map(p=>p.join(' ')).join('L')}z" fill="${q[1]?'#fff':'#0c1c20'}"/>`).join('')}</g>`;
+function sym3(K,k,x,y,z,s){const sh=(P,m,d)=>K.add(new T.ExtrudeGeometry(new T.Shape(P.map(p=>new T.Vector2(p[0]*s,-p[1]*s))),{depth:.02,bevelEnabled:false}),m,x,y,z+d),D=r=>[[0,-r],[r,0],[0,r],[-r,0]];if(k==='BI'){K.cyl('black',54*s,.04,x,y,z,'z');K.cyl('white',49*s,.045,x,y,z+.005,'z')}else{sh(D(62),'redb',-.02);sh(D(50),'white',0)}
+ sym[k].forEach((q,i)=>q[0]==='c'?K.cyl(q[1]?'white':'black',q[4]*s,.02,x+q[2]*s,y-q[3]*s,z+.035+i*.0035,'z'):sh(q[2],q[1]?'white':'black',.02+i*.0035))}
+function labels(){const I={
+ PI:['Product name','The largest text at the top.','It must match the name on the safety data sheet (SDS). If the names differ, stop and ask.'],
+ PG:['Pictograms','Symbols inside red diamonds.','They tell you the type of danger in one second, in any language.'],
+ SW:['Signal word','One strong word near the pictograms.','There are only two. Danger is for the more severe hazards. Warning is for the less severe ones.'],
+ HS:['Hazard statement','Short sentences next to the signal word.','They say what the product can do to you.'],
+ PS:['Precautions','The longer list below.','They say how to protect yourself, what to do after contact and how to store it.'],
+ SI:['Supplier','The name and address at the bottom.','Who to call for more information. The SDS has 16 sections with the full details.'],
+ FL:['Flame','A flame on a line.','It can catch fire. Paint thinner, fuel and some spray cans. Keep it away from grinders and torches.'],
+ OX:['Flame over circle','A flame that sits on a ring.','It makes other things burn faster. Oxygen cylinders are an example. Keep them away from oil and fuel.'],
+ GC:['Gas cylinder','A long bottle.','Gas under pressure. A cylinder can fly like a rocket if the valve breaks. Chain it upright.'],
+ CO:['Corrosion','Drops that eat a hand and a bar.','It burns skin and eyes, and can damage metal. Strong cleaners and paint strippers may carry it.'],
+ EB:['Exploding bomb','A ball that breaks apart.','It may explode if it is heated, hit or rubbed. If you find old containers with this sign, leave and report it.'],
+ SK:['Skull and crossbones','A skull with two bones.','A small amount can poison you or kill you quickly. Do not open it without training.'],
+ HL:['Health hazard','A person with a star on the chest.','It can cause cancer, breathing allergy or organ damage, often years later. Silica products and some solvents may carry it.'],
+ EM:['Exclamation mark','One large mark.','Less severe, but still harmful. It may irritate skin and eyes. Common on glue and cleaners.'],
+ BI:['Biohazard','Three open rings in a circle, not a diamond.','Living things that cause disease. Needles and droppings in old buildings are also dangerous, but they have no label.']};
+ let g=tx(30,40,'A supplier label','start',20)+tx(540,40,'The nine pictograms','start',20)+kr(30,56,470,530);
+ g+=it('PI',kr(44,70,442,58,'k')+tx(265,108,'Sample Solvent 10','middle',28));g+=it('PG',`<rect class="hit0" x="44" y="136" width="442" height="104"/>`+['FL','HL','EM'].map((k,i)=>symSvg(k,125+i*140,188,.82)).join(''));
+ g+=it('SW',kr(44,250,442,44,'k')+tx(265,281,'DANGER','middle',27));g+=it('HS',kr(44,304,442,72,'k')+tx(58,334,'Highly flammable liquid and vapour.','start',18)+tx(58,360,'Causes damage to organs.','start',18));
+ g+=it('PS',kr(44,386,442,122,'k')+['Keep away from heat and sparks.','Do not breathe vapours.','Wear protective gloves and eye protection.','If on skin: rinse with water.'].map((s,i)=>tx(58,413+i*26,s,'start',17)).join(''));g+=it('SI',kr(44,518,442,54,'k')+tx(58,552,'Example Supplier (invented), Canada','start',17));
+ [['PI',99],['PG',188],['SW',272],['HS',340],['PS',447],['SI',545]].forEach(([k,y],i)=>g+=bub(486,y-22,i+1,k,14));
+ ['FL','OX','GC','CO','EB','SK','HL','EM','BI'].forEach((k,i)=>{const x=612+(i%3)*150,y=118+Math.floor(i/3)*178;g+=it(k,`<rect class="hit0" x="${x-72}" y="${y-62}" width="144" height="162"/>`+symSvg(k,x,y,.96)+tx(x,y+82,I[k][0]==='Skull and crossbones'?'Skull':I[k][0],'middle',17))});
+ return{svg:sheet(g,'Invented product. Real supplier labels are in English and French.'),items:asItems(I,'Item '),dir:[.1,.12,1],dirs:Object.fromEntries(Object.keys(I).map(k=>[k,[.18,.12,1]])),scene(K){const {use,box,cyl,ball,ring,pipe}=K;
+  use('base');box('conc',12.4,.1,2.6,0,-.05,-.2);use('drum');cyl('body',1.45,4,-4,2,-1.3);[.1,1.35,2.65,3.95].forEach(y=>ring('body',1.46,.05,-4,y,-1.3));cyl('dark',.16,.1,-4.6,4.05,-1.2);box('cream',3,3.7,.05,-4,2.05,.2);
+  const q=(k,m,y,h,l)=>{use(k);box('white',2.76,h,.06,-4,y,.25);l.forEach(([w,dy,t=.05,c='black'])=>box(c,w,t,.03,-4,y+dy,.29))};
+  q('PI','white',3.62,.42,[[2.1,0,.14]]);q('SW','white',2.35,.3,[[1.4,0,.16,'redb']]);q('HS','white',1.92,.46,[[2.3,.1,.06],[1.7,-.1,.06]]);q('PS','white',1.2,.86,[[2,.28],[1.5,.1],[2.4,-.1],[1.7,-.28]]);q('SI','white',.5,.4,[[2.2,0,.06]]);use('PG');['FL','HL','EM'].forEach((k,i)=>sym3(K,k,-4.9+i*.9,2.95,.26,.0066));
+  const at=(k,f)=>{const i=['FL','OX','GC','CO','EB','SK','HL','EM','BI'].indexOf(k),X=-1.1+(i%3)*2.55,Y=3.02-Math.floor(i/3)*1.45;use(k);sym3(K,k,X,Y+.62,-.1,.0088);f(X+1.12,Y)};
+  use('shelf');[.12,1.57,3.02].forEach(y=>box('wood',8,.08,1,1.95,y-.06,-.1));[-1.98,5.9].forEach(x=>box('frame',.1,4.4,1,x,2.2,-.1));box('wall',8,4.4,.04,1.95,2.2,-.62);
+  at('FL',(x,y)=>{box('redb',.55,.7,.34,x,y+.35,0);box('redb',.3,.06,.08,x,y+.86,0);box('redb',.05,.16,.08,x-.14,y+.78,0);cyl('ylw',.06,.2,x+.18,y+.8,0)});
+  const cylr=(m,x,y)=>{cyl(m,.17,.78,x,y+.39,0);ball(m,.17,x,y+.78,0,1,.8,1);cyl('brass',.045,.16,x,y+.96,0);cyl('brass',.03,.16,x,y+1.02,0,'x')};at('OX',(x,y)=>cylr('mold',x,y));at('GC',(x,y)=>{cylr('steel',x-.16,y);cylr('redb',x+.24,y);box('steel',.95,.04,.04,x+.04,y+.55,.19)});
+  const bot=(m,c,x,y)=>{cyl(m,.2,.52,x,y+.26,0);cyl(m,.2,.16,x,y+.6,0,'y',.08);cyl(c,.09,.12,x,y+.74,0)};at('CO',(x,y)=>{bot('white','redb',x,y);box('merc',.26,.28,.02,x,y+.27,.2)});at('EB',(x,y)=>{box('wood',.7,.5,.5,x,y+.25,0);[.06,.44].forEach(d=>box('dark',.72,.05,.52,x,y+d,0));box('redb',.3,.2,.02,x,y+.25,.26)});
+  at('SK',(x,y)=>{bot('dark','black',x,y);box('ylw',.26,.28,.02,x,y+.27,.2)});at('HL',(x,y)=>{box('cream',.62,.8,.3,x,y+.4,0);box('frame',.63,.24,.31,x,y+.45,0);box('cream',.5,.1,.2,x,y+.82,0)});at('EM',(x,y)=>{cyl('ylw',.2,.46,x,y+.23,0);cyl('steel',.21,.05,x,y+.48,0);ring('steel',.2,.012,x,y+.55,0,0)});
+  at('BI',(x,y)=>{box('redb',.46,.6,.36,x,y+.3,0);box('white',.5,.12,.4,x,y+.65,0);cyl('black',.1,.03,x,y+.72,0)})}}}
+// 6 waste
+function waste(){const I={
+ A1:['Fill the first bag','An open bag with wet pieces inside.','The material is still wet. Nova Scotia guidance asks for bags 0.15 mm thick. Do not overfill, and keep sharp pieces from cutting the plastic.'],
+ A2:['Close and clean it','A tied bag with a cloth or vacuum.','Close it and clean the outside before it leaves the work area. Do not squeeze the bag, because fibres can come out.'],
+ A3:['Put it in a second bag','A bag inside a larger line.','Two layers. If one tears, the other still holds. A labelled drum can also be the second layer.'],
+ A4:['Check the label','A bag with a printed sign.','The asbestos warning must be easy to read. The next person only knows what the label says.'],
+ A5:['Approved waste site','A closed truck.','Not every landfill takes asbestos. The site must be told before the truck arrives.'],
+ LW:['Lead waste','A drum with its own mark.','Paint chips, plastic and filters. Keep them apart until a test shows where they may go.'],
+ TB:['Lamps and tubes','A long closed box.','They contain mercury. Keep them whole and send them to a recycler.'],
+ CD:['Chemicals','A drum on a tray.','Keep the product in its own container with its label. Never mix chemicals or pour them into a drain.'],
+ MT:['Metal','An open bin with bars.','Clean metal is recycled. Pipe with old insulation is not clean.'],
+ WD:['Wood','An open bin with boards.','Clean wood can be separated. Painted wood may contain lead, so ask first.'],
+ CC:['Concrete and brick','An open bin with blocks.','Heavy, so the bin is only partly filled. Spray water to keep dust down.']};
+ const bag=(x,y,s,o='')=>`M${x} ${y}q${-26*s} ${-46*s} ${8*s} ${-72*s}l${-6*s} ${-14*s}h${44*s}l${-6*s} ${14*s}q${34*s} ${26*s} ${8*s} ${72*s}z`;
+ let g=tx(40,40,'Asbestos waste: five steps','start',20)+tx(40,324,'Other waste: keep it apart','start',20)+ln([[30,262],[706,262]],'m')+ln([[30,556],[706,556]],'m');
+ g+=it('A1',kp('M46 262q-20 -50 4 -86h64q24 36 4 86z')+kp('M44 180l-8 -14h92l-8 14','s')+kp('M52 252l12 -26 20 10 14 -20 14 30z','f'));g+=it('A2',kp(bag(186,262,1))+kr(236,206,38,22)+ln([[248,206],[262,206]],'mm'));
+ g+=it('A3',kp(bag(318,262,1.2))+kp(bag(327,256,.78)));g+=it('A4',kp(bag(452,262,1.15))+kr(450,206,60,34)+kp('M480 210l12 22h-24z','s'));
+ g+=it('A5',kr(566,176,96,68)+kp('M662 200h26l16 20v24h-42z')+kc(592,248,14)+kc(680,248,14)+kp('M676 206h10l10 13h-20z','s')+kp('M604 188l14 25h-28z','s'));
+ [[130,166],[288,300],[426,438],[540,556]].forEach(([a,b])=>g+=`<path class="m" ${ar} d="M${a-6} 154H${b+16}"/>`);
+ g+=it('LW',kr(44,440,74,112)+ln([[44,466],[118,466]],'s')+ln([[44,526],[118,526]],'s')+tx(81,504,'Pb','middle',22));g+=it('TB',kr(144,500,122,52)+[158,176,194,212,230,248].map(x=>kc(x,526,6)).join(''));g+=it('CD',kr(300,446,62,92)+ln([[300,470],[362,470]],'s')+kr(286,538,90,14));
+ const bin=x=>`M${x} 478h92l-8 74h-76z`;g+=it('MT',[[402,458,484,440],[410,440,470,470],[430,430,440,476]].map(q=>ln([[q[0],q[1]],[q[2],q[3]]],'m')).join('')+kp(bin(396)));g+=it('WD',[[512,470,560,424],[530,474,596,440],[524,452,590,462]].map(q=>tube([[q[0],q[1]],[q[2],q[3]]],7)).join('')+kp(bin(506)));g+=it('CC',[[624,454,26],[652,446,28],[680,456,22],[640,430,24]].map(([x,y,w])=>kr(x,y,w,26)).join('')+kp(bin(614)));
+ g+=tagAt(I,{A1:[82,140],A2:[228,140],A3:[352,140],A4:[480,140],A5:[612,140],LW:[81,414],TB:[205,474],CD:[331,420],MT:[440,406],WD:[552,396],CC:[664,404]});
+ return{svg:sheet(g+sideList('Where does it go?',I,70,45),'Your province and the landfill set the rules. Ask before you load.'),items:asItems(I,'No. '),dir:[-.05,1,1],scene(K){const {use,box,cyl,ball,beam,ring}=K;use('base');box('conc',15.5,.12,8,0,-.07,0);box('road',15.5,.02,2.6,0,0,-2.4);
+  const tie=(m,x,z,s=1)=>{ball(m,.5*s,x,.46*s,z,1,.95,1);cyl(m,.1*s,.24*s,x,1*s,z,'y',.2*s);cyl('black',.11*s,.05*s,x,.93*s,z)};
+  use('A1');cyl('bagy',.42,.95,-5.9,.48,-2.2,'y',.5,true);cyl('bagy',.42,.03,-5.9,.03,-2.2);ring('ylw',.5,.035,-5.9,.96,-2.2);for(let i=0;i<34;i++)box(i%3?'cream':'ash',.2,.09,.16,-5.9+Math.cos(i*2.4)*.27*((i*.37)%1+.3),.12+.5*((i*.5698)%1),-2.2+Math.sin(i*2.4)*.27*((i*.37)%1+.3)).rotation.set(i,i,i);for(let i=0;i<14;i++)ball('clean',.03,-5.9+Math.cos(i*2)*.3,.72,-2.2+Math.sin(i*2)*.3);
+  use('A2');tie('ylw',-3.3,-2.2);cyl('body',.2,.4,-2.35,.32,-1.9);ball('dark',.2,-2.35,.54,-1.9,1,.6,1);K.pipe(.03,[[-2.4,.45,-1.75],[-2.5,.45,-1.45],[-2.75,.7,-1.5],[-2.9,.62,-1.8]],'black');box('dark',.2,.05,.1,-2.93,.6,-1.85);
+  use('A3');tie('ylw',-.7,-2.2,.88);ball('clearb',.64,-.7,.6,-2.2,1,.95,1);cyl('clearb',.12,.32,-.7,1.26,-2.2,'y',.26);cyl('black',.13,.05,-.7,1.17,-2.2);
+  use('A4');tie('ylw',1.7,-2.2,1.2);box('white',.6,.42,.03,1.7,.6,-1.59);{const s=new T.Shape([[-.14,-.1],[.14,-.1],[0,.14]].map(a=>new T.Vector2(...a)));K.add(new T.ExtrudeGeometry(s,{depth:.01,bevelEnabled:false}),'redb',1.7,.66,-1.575)}box('black',.42,.05,.02,1.7,.47,-1.58);
+  use('A5');box('white',2.7,1.6,1.7,4.6,1.35,-2.4);box('dark',3.9,.18,1.5,5.1,.48,-2.4);box('body',.95,1.25,1.6,6.55,1.1,-2.4);box('glass',.05,.5,1.4,7.03,1.4,-2.4);[3.8,6.4].forEach(x=>[-1.65,-3.15].forEach(z=>cyl('black',.36,.24,x,.36,z,'z')));box('ylw',.7,.7,.03,4.6,1.4,-1.54);{const s=new T.Shape([[-.24,-.18],[.24,-.18],[0,.24]].map(a=>new T.Vector2(...a)));K.add(new T.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false}),'black',4.6,1.38,-1.525)}
+  const dr=(m,x,z)=>{cyl(m,.42,1.15,x,.6,z);[.05,.42,.8,1.16].forEach(y=>ring(m,.43,.025,x,y,z));cyl('dark',.38,.03,x,1.18,z)};use('LW');dr('blueP',-6,1.6);box('white',.5,.34,.03,-6,.62,2.02);[[-.09,0],[.09,0]].forEach(([a])=>box('black',.05,.2,.02,-6+a,.62,2.05));
+  use('TB');box('wood',1.9,.5,.6,-3.9,.27,1.7);box('cream',1.92,.12,.62,-3.9,.4,1.7);[-.18,0,.18].forEach(z=>[.62].forEach(y=>cyl('white',.05,1.75,-3.9,y,1.7+z,'x')));[-.18,0,.18].forEach(z=>[-.89,.89].forEach(a=>cyl('steel',.052,.05,-3.9+a,.62,1.7+z,'x')));
+  use('CD');box('ylw',1.2,.18,1.2,-1.6,.1,1.6);K.place(0,.12,0);dr('mold',-1.6,1.6);K.off();sym3(K,'CO',-1.6,.78,2.06,.0036);
+  const bn=(k,x,m,f)=>{use(k);ex3.bin(K,x,1.6,m,2.1);f(x)};bn('MT',1.2,'frame',x=>{for(let i=0;i<13;i++)beam(i%3?'steel':'spr',[x-.85+((i*.37)%1)*.6,.5+.7*((i*.7548)%1),1+((i*.5698)%1)*1.2],[x+.3+((i*.73)%1)*.6,.7+.9*((i*.29)%1),1+((i*.41)%1)*1.2],.07)});
+  bn('WD',3.7,'warn',x=>{for(let i=0;i<13;i++)box('wood',1.5,.05,.18,x+((i*.37)%1-.5)*.4,.5+i*.07,1+((i*.5698)%1)*1.2).rotation.set(.1*i,i*.9,((i*.3)%1-.5)*.3)});bn('CC',6.2,'body',x=>{for(let i=0;i<34;i++)box(i%3?'conc':'brick',.34,.2,.24,x-.8+((i*.7548)%1)*1.6,.4+((i*.37)%1)*.6,.8+((i*.5698)%1)*1.6).rotation.set(i,i,i)})}}}
+builds.safe={n:'Worker safety'};
+const LS=[
+ ['Hazard assessment','','Hazard check',assess,'One room before work starts. Find what could hurt someone, then decide how to control it.',['Look up, down and around before you touch anything.','For each thing, ask: what can go wrong?','Remove the danger first. Protective gear is the last choice.'],'Everyone, before each job'],
+ ['Protective gear','','Protective gear',gear,'Two workers, two jobs. The gear changes with the danger.',['Left is asbestos removal. Right is demolition.','Start at the head and go down.','Check each piece before you put it on.'],'Abatement and demolition workers'],
+ ['Working at height','','Working at height',heights,'A flat roof with different ways to stop a fall.',['Find every edge and every hole.','Follow the line from the person to the anchor.','Look at the space below the edge.'],'Anyone who works 3 m or more above the ground'],
+ ['Lead paint work','','Lead paint',leadWork,'A room set up to remove old paint without spreading dust.',['Find the dirty side and the clean side.','Ask how the dust is stopped at each step.','Follow what leaves the room: air, waste, clothes and hands.'],'Workers near old painted surfaces'],
+ ['Hazard labels','WHMIS','Hazard labels',labels,'The label on a chemical container, and what each symbol means.',['Read the product name first.','Then look at the symbols and the signal word.','If there is no label, do not use it.'],'Everyone who uses or finds chemicals'],
+ ['Waste packing and sorting','','Waste',waste,'How waste is packed, and why different waste stays apart.',['The top row is asbestos. Follow the numbers.','The bottom row is other waste.','If you are not sure, keep it separate and ask.'],'Workers, drivers and supervisors']];
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
@@ -542,7 +781,7 @@ function makeStage(){
    o.material=f?ghost:k&&base&&!on?floorM:m;o.visible=!(f&&only);o.renderOrder=on?10:0;const v=on&&a<1?.6:a,tr=on||v<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=v;m.depthWrite=v===1;o.castShadow=!base&&!f;o.receiveShadow=true});
   if(k&&!cur.groups[k].userData.ed){const g=cur.groups[k];g.userData.ed=1;[...g.children].forEach(o=>{if(!o.isMesh||o.geometry.attributes.position.count>240000)return;const l=new T.LineSegments(new T.EdgesGeometry(o.geometry,32),edgeM);l.renderOrder=11;g.add(l)})}
   cur.runs.forEach(r=>r.m.visible=!k||r.k===k);R.shadowMap.needsUpdate=true;
-  let p,t;if(k){const b=boxOf(k),s=b.getSize(V3()),mn=cur.R*(cur.plant?.05:.09);b.expandByScalar(Math.max(0,mn-Math.max(s.x,s.y,s.z)/2)+mn*.25);[p,t]=fit(b,D.dirs?.[k]||(cur.plant?[-.42,.55,1]:cur.dir),1.16)}else[p,t]=fit(cur.box,cur.dir,1.06);
+  let p,t;if(k){const b=boxOf(k),s=b.getSize(V3()),mn=cur.R*(D.near||(cur.plant?.05:.09));b.expandByScalar(Math.max(0,mn-Math.max(s.x,s.y,s.z)/2)+mn*.25);[p,t]=fit(b,D.dirs?.[k]||(cur.plant?[-.42,.55,1]:cur.dir),1.16)}else[p,t]=fit(cur.box,cur.dir,1.06);
   if(calm||cam.userData.jump&&!k||!cam.userData.on){cam.position.copy(p);ctl.target.copy(t);fly=null}else fly={a:cam.position.clone(),b:p,c:ctl.target.clone(),d:t,t:0};cam.userData.on=1;cam.userData.jump=false;dirty=true}
  const O=new T.Object3D(),UP=V3(0,1,0),W=V3(0,0,0);let clock=0;
  function flow(t){cur.runs.forEach(r=>{for(let i=0;i<r.n;i++){const s=((i+.5)/r.n*r.len+t*(cur.plant?3:.7))%r.len;let j=1;while(j<r.cum.length-1&&r.cum[j]<s)j++;const a=r.path[j-1],b=r.path[j];O.position.lerpVectors(a,b,(s-r.cum[j-1])/((r.cum[j]-r.cum[j-1])||1));O.quaternion.setFromUnitVectors(UP,W.subVectors(b,a).normalize());O.scale.set(r.r*1.25,cur.plant?.4:.05,r.r*1.25);O.updateMatrix();r.m.setMatrixAt(i,O.matrix)}r.m.instanceMatrix.needsUpdate=true})}
