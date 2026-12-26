@@ -101,7 +101,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"school",title:"Abatement and demolition in 3D",n:{boiler:5,school:10,house:7,fire:7,tools:1},groups:[["Places",["school","house","fire","boiler"]],["Work skills",["safe","tools"]]],old:{"#room-1":"#school-8","#room-2":"#school-9"},alt:(p,d)=>p==="tools"?types[5]:p==="boiler"?LBH[d]:p==="safe"?LS[d]:d===2?L3[p]:d===4||d===5?LV[p][d-4]:p==="school"&&d>5&&d<9?LR[d-6]:d>5?types[6]:null};
+const CFG={first:"school",title:"Abatement and demolition in 3D",n:{safe:6,boiler:5,school:10,house:7,fire:7,tools:1},groups:[["Places",["school","house","fire","boiler"]],["Work skills",["safe","tools"]]],old:{"#room-1":"#school-8","#room-2":"#school-9"},alt:(p,d)=>p==="tools"?types[5]:p==="boiler"?LBH[d]:p==="safe"?LS[d]:d===2?L3[p]:d===4||d===5?LV[p][d-4]:p==="school"&&d>5&&d<9?LR[d-6]:d>5?types[6]:null};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
