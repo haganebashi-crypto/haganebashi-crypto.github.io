@@ -23,7 +23,7 @@ header{background:var(--petrol);color:#fff;padding:6px max(4vw,16px) 0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:0 24px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid #ffffff2e;padding-bottom:4px}
 .top a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}.top nav{display:flex;gap:0 22px;flex-wrap:wrap}.br{font:700 20px var(--head)}.top a:hover,.top [aria-current]{text-decoration:underline;text-underline-offset:5px}
 header p{color:#cfe4e4;margin-top:4px}
-#plants{display:flex;gap:6px;margin-top:16px}
+#plants{display:flex;gap:10px 34px;margin-top:14px;flex-wrap:wrap}.gp>span{display:block;color:#cfe4e4;margin-bottom:5px}.gp>div{display:flex;gap:6px;flex-wrap:wrap}
 #plants button{border:0;background:#ffffff1c;color:#fff;border-radius:6px 6px 0 0;padding:10px 20px;font:700 19px var(--head);text-align:left}
 #plants button:hover{background:#ffffff33}#plants [aria-pressed=true]{background:var(--bg);color:var(--ink)}
 #tool{padding:16px max(4vw,16px) 28px}
@@ -55,7 +55,7 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 .i:hover .k,.i:focus-visible .k{fill:#ffe3d6}.i:hover .hit0,.i:focus-visible .hit0{fill:#ff5a1f22}.i:hover .hit,.i:focus-visible .hit{stroke:#ff5a1f33}.i:hover .pi{stroke:#ffe3d6}
 .i.on .k{fill:#ffb693}.i.on .hit0{fill:#ff5a1f3d}.i.on .hit{stroke:#ff5a1f66}.i.on .m,.i.on .s,.i.on .hd,.i.on .mm,.i.on .bus{stroke:#d43f08}.i.on .pi{stroke:#ffb693}.i.on .w{fill:#d43f08}
 @media(max-width:980px){#types{display:none}#pick{display:block}#work,#work.big{grid-template-columns:minmax(0,1fr)}#view{border-left:0;border-bottom:2px solid #0c2f35;min-height:0;height:36vh;order:-1;position:sticky;top:0;z-index:2}#sel button{padding:8px 12px;font-size:15px}#big{display:none}#info{grid-template-columns:minmax(0,1fr);padding:18px 16px}#info .w{grid-column:auto}
-#plants{flex-wrap:wrap}#plants button{flex:1 1 40%;padding:8px 10px;font-size:17px;border-radius:6px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
+#plants{display:block}.gp{margin-top:10px}.gp:last-child{padding-bottom:12px}#plants button{flex:1 1 40%;padding:8px 10px;font-size:17px;border-radius:6px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
 .wl{fill:none;stroke:#0c1c20;stroke-width:5}svg .z{fill-opacity:.45;stroke-width:2}.za{fill:#ff8a1f;stroke:#b34700}.zl{fill:none;stroke-width:8;stroke-opacity:.75}svg .z.zl{fill:#5b93db;stroke:#1f4f93}svg path.zl{fill:none}svg path.zl.za{stroke:#e2700a}svg path.zl.zs{stroke:#c8321e}.zm{fill:#8b5cd6;stroke:#54309b}.zo{fill:#5c9348;stroke:#2f5a20}.zs{fill:#d2473a;stroke:#8c1f14}.ze{fill:#f2c200;stroke:#8a6d00}.zw{fill:#4fa3c5;stroke:#1a5f7d}
 svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f08;stroke-width:5;stroke-dasharray:16 8}svg .flap{fill:#fff;stroke:none}svg .air{fill:none;stroke:#1583c4;stroke-width:5}svg .gap{stroke:#fff;stroke-width:9}svg .fen{fill:none;stroke:#0c1c20;stroke-width:2.6;stroke-dasharray:14 4 3 4}
 .i.on .z{fill-opacity:.95;stroke-width:4}.i.on path.zl{stroke-opacity:1;stroke-width:12}.i:hover .z{fill-opacity:.75}
@@ -63,8 +63,8 @@ svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f
 </style>
 </head>
 <body>
-<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="abatement.html" aria-current=page>Abatement and demolition</a></nav></div><div class="in"><h1>Abatement and demolition in 3D</h1><p>Choose a building or topic, then a lesson. Click any part to see the real thing.</p>
-<div id="plants" role="group" aria-label="Building or topic"></div></div></header>
+<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="abatement.html" aria-current=page>Abatement and demolition</a></nav></div><div class="in"><h1>Abatement and demolition in 3D</h1><p>Choose a place or a work skill, then a lesson. Click any part to see the real thing.</p>
+<div id="plants" role="group" aria-label="Place or skill"></div></div></header>
 <main>
 <section id="tool"><div class="in">
 <div id="warn"><p><b>This page teaches you to recognize and read, not to do the work.</b> Only trained workers with a work plan remove hazardous materials or take down buildings.</p></div>
@@ -100,7 +100,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"school",title:"Abatement and demolition in 3D",n:{room:2},alt:(p,d)=>p==="room"?LR[d]:p==="safe"?LS[d]:d===2?L3[p]:null};
+const CFG={first:"school",title:"Abatement and demolition in 3D",n:{room:2,school:5,house:5,fire:5,tools:1},groups:[["Places",["school","house","fire","room"]],["Work skills",["safe","tools"]]],old:{"#school-6":"#tools-1","#house-6":"#tools-1","#fire-6":"#tools-1"},alt:(p,d)=>p==="tools"?types[5]:p==="room"?LR[d]:p==="safe"?LS[d]:d===2?L3[p]:null};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -812,14 +812,14 @@ function takeOut(){const I={
   use('S2');K.pipe(.09,[[-2.3,.35,z0],[.2,.35,z0]],'hot');K.pipe(.07,[[-1.95,.35,z0],[-1.95,1.05,z0],[-.15,1.05,z0],[-.15,.35,z0]],'hot');[.35,1.05].forEach(y=>{cyl('body',.17,.34,-1.05,y,z0,'x');cyl('steel',.03,.42,-1.05,y+.25,z0);ring('wheel',.17,.025,-1.05,y+.44,z0);box('redb',.15,.13,.08,-1.05+.17,y+.28,z0+.13);ring('steel',.045,.012,-1.05+.17,y+.38,z0+.13,0);box('white',.14,.2,.015,-1.05-.14,y+.22,z0+.2)});[-2.1,0].forEach(x=>box('frame',.08,.65,.08,x,0,z0));
   use('S3');K.pipe(.06,[[.75,1,z0],[1.5,1,z0],[1.5,.6,z0]],'water');cyl('brass',.08,.12,1.5,.62,z0);box('wheel',.24,.03,.05,1.5,.7,z0+.1);for(let i=0;i<4;i++)ball('clean',.035,1.5,.48-i*.12,z0,1,1.4,1);cyl('body',.24,.42,1.5,-.12,z0,'y',.29,true);cyl('clean',.26,.02,1.5,-.02,z0);cyl('body',.24,.02,1.5,-.32,z0);box('frame',.07,1.35,.07,.85,.35,z0);
   use('S4');const px=6.1,pz=4.1;[-.9,.9].forEach(a=>[-.45,.45].forEach(b=>{box('ylw',.06,2.6,.06,px+a,.95,pz+b);cyl('black',.09,.06,px+a,-.26,pz+b,'z')}));box('wood',1.85,.06,.95,px,1.15,pz);[1.65,2.2].forEach(y=>{[-.45,.45].forEach(b=>box('ylw',1.8,.045,.045,px,y,pz+b));box('ylw',.045,.045,.9,px+.9,y,pz)});[-.45,.45].forEach(b=>beam('ylw',[px-.9,-.2,pz+b],[px+.9,1.1,pz+b],.035));[3.6,4.9].forEach(x=>{cyl('orange',.16,.55,x,-.05,5.5,'y',.03);box('orange',.36,.04,.36,x,-.3,5.5);cyl('white',.1,.09,x,0,5.5,'y',.08)});box('redb',1.3,.07,.02,4.25,.2,5.5)}}}
-builds.room={n:'Mechanical room'};
+builds.room={n:'Mechanical room'};builds.tools={n:'Tools'};
 const LR=[
  ['Inside a big air unit','','Inside the unit',inside,'A machine that heats and cools air for several rooms, cut open so you can see every part.',['Follow the blue arrows. Air goes from left to right.','A box with a zigzag is a coil, with steam or water inside.','For each part, ask: is it tested, shut off and supported?'],'Demolition crews, mechanics and supervisors'],
  ['Taking out a big machine','','Take-apart order',takeOut,'Ten steps, from the test results to a clean floor. In 3D the unit is pulled apart, so you can see each group.',['The top row happens before any cutting.','Then work from the outside in, and from the top down.','Support each heavy part before you release it.'],'Demolition crews, riggers and supervisors']];
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
-$('plants').innerHTML=pks.map(k=>`<button data-p="${k}">${plants[k].n}</button>`).join('');
+$('plants').innerHTML=CFG.groups.map(([t,ks],i)=>`<div class="gp" role="group" aria-labelledby="gp${i}"><span id="gp${i}">${t}</span><div>${ks.map(k=>`<button data-p="${k}">${plants[k].n}</button>`).join('')}</div></div>`).join('');
 $('types').innerHTML=types.map((t,i)=>`<button data-d="${i}"><b>${i+1}</b>${t[2]}</button>`).join('');
 $('pick').innerHTML=types.map((t,i)=>`<option value="${i}">${i+1}. ${t[0]}</option>`).join('');
 if($('order'))$('order').innerHTML=CFG.order.map(([i,t])=>`<li><button data-d="${i}"><b>${i+1}. ${types[i][0]}</b><span>${t}</span></button></li>`).join('');
@@ -832,12 +832,12 @@ function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
 function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
 function open(p,d,keep){pk=p;dn=d=d<cnt(p)?d:0;const P=plants[pk],t=tt();D=t[3](P,pk);
  $('sheet').innerHTML=D.svg;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
- document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('pick').innerHTML=types.slice(0,cnt(pk)).map((t,i)=>`<option value="${i}">${i+1}. ${(CFG.alt?.(pk,i)||t)[0]}</option>`).join('');$('pick').value=dn;
+ document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('pick').innerHTML=types.slice(0,cnt(pk)).map((t,i)=>`<option value="${i}">${i+1}. ${(CFG.alt?.(pk,i)||t)[0]}</option>`).join('');$('pick').value=dn;$('types').hidden=$('pick').hidden=cnt(pk)<2;
  $('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
 
  sel=keep&&D.items[sel]?sel:null;mark();info();stage?.load(D.key||(D.plant?'plant'+pk:'d'+dn+pk),D.scene,D.top?[-.12,1.5,1]:D.dir||(D.plant?[-.85,.72,1]:[-.28,.42,1]),D.plant);stage?.show(sel);
  const h='#'+pk+'-'+(dn+1);if(location.hash!==h)history.replaceState(null,'',h)}
-const fromHash=()=>{const m=location.hash.match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.first,0]};
+const fromHash=()=>{const m=(CFG.old?.[location.hash]||location.hash).match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.first,0]};
 $('sheet').addEventListener('click',e=>{const g=e.target.closest('.i');if(g)pick(g.dataset.k)});
 $('sheet').addEventListener('keydown',e=>{const g=e.target.closest('.i');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
 $('plants').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.p,dn)};

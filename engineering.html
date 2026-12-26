@@ -23,7 +23,7 @@ header{background:var(--petrol);color:#fff;padding:6px max(4vw,16px) 0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:0 24px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid #ffffff2e;padding-bottom:4px}
 .top a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}.top nav{display:flex;gap:0 22px;flex-wrap:wrap}.br{font:700 20px var(--head)}.top a:hover,.top [aria-current]{text-decoration:underline;text-underline-offset:5px}
 header p{color:#cfe4e4;margin-top:4px}
-#plants{display:flex;gap:6px;margin-top:16px}
+#plants{display:flex;gap:10px 34px;margin-top:14px;flex-wrap:wrap}.gp>span{display:block;color:#cfe4e4;margin-bottom:5px}.gp>div{display:flex;gap:6px;flex-wrap:wrap}
 #plants button{border:0;background:#ffffff1c;color:#fff;border-radius:6px 6px 0 0;padding:10px 20px;font:700 19px var(--head);text-align:left}
 #plants button:hover{background:#ffffff33}#plants [aria-pressed=true]{background:var(--bg);color:var(--ink)}
 #tool{padding:16px max(4vw,16px) 28px}
@@ -55,12 +55,12 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 .i:hover .k,.i:focus-visible .k{fill:#ffe3d6}.i:hover .hit0,.i:focus-visible .hit0{fill:#ff5a1f22}.i:hover .hit,.i:focus-visible .hit{stroke:#ff5a1f33}.i:hover .pi{stroke:#ffe3d6}
 .i.on .k{fill:#ffb693}.i.on .hit0{fill:#ff5a1f3d}.i.on .hit{stroke:#ff5a1f66}.i.on .m,.i.on .s,.i.on .hd,.i.on .mm,.i.on .bus{stroke:#d43f08}.i.on .pi{stroke:#ffb693}.i.on .w{fill:#d43f08}
 @media(max-width:980px){#types{display:none}#pick{display:block}#work,#work.big{grid-template-columns:minmax(0,1fr)}#view{border-left:0;border-bottom:2px solid #0c2f35;min-height:0;height:36vh;order:-1;position:sticky;top:0;z-index:2}#sel button{padding:8px 12px;font-size:15px}#big{display:none}#info{grid-template-columns:minmax(0,1fr);padding:18px 16px}#info .w{grid-column:auto}
-#plants{flex-wrap:wrap}#plants button{flex:1 1 40%;padding:8px 10px;font-size:17px;border-radius:6px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
+#plants{display:block}.gp{margin-top:10px}.gp:last-child{padding-bottom:12px}#plants button{flex:1 1 40%;padding:8px 10px;font-size:17px;border-radius:6px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
 </style>
 </head>
 <body>
-<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html" aria-current=page>Industrial engineering</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Read plant drawings in 3D</h1><p>Choose a plant or topic, then a drawing. Click any part of the drawing to see the real thing.</p>
-<div id="plants" role="group" aria-label="Plant or topic"></div></div></header>
+<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html" aria-current=page>Industrial engineering</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Read plant drawings in 3D</h1><p>Choose a plant or a design skill, then a drawing. Click any part of the drawing to see the real thing.</p>
+<div id="plants" role="group" aria-label="Plant or skill"></div></div></header>
 <main>
 <section id="tool"><div class="in">
 <div id="types" role="group" aria-label="Drawing"></div><select id="pick" aria-label="Drawing"></select>
@@ -92,7 +92,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"food",title:"Read plant drawings in 3D",n:{pipe:6},alt:(p,d)=>p==="pipe"?LP[d]:null,order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
+const CFG={first:"food",title:"Read plant drawings in 3D",n:{pipe:6},groups:[["Plants",["food","water","oil"]],["Design skills",["pipe"]]],alt:(p,d)=>p==="pipe"?LP[d]:null,order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -322,7 +322,7 @@ use('w2');pipe(.22,[[-6.8,7,-22],[-4,7,-22],[-4,3,-22],[-2.2,3,-22]],'yellow',1)
 
 // ---------- plant data. Units: [tag, name, what it does, shape on plot plan: c x z r | r x z w d, ...] ----------
 const plants={
-food:{n:'Food and drink',s:'Dairy plant',scene:dairy,flow:'Raw milk becomes safe, bottled milk.',
+food:{n:'Dairy plant',s:'Dairy plant',scene:dairy,flow:'Raw milk becomes safe, bottled milk.',
  u:{recv:['TK-100','Milk reception','Road tankers arrive from farms. The milk is tested and pumped into the silos.',['r',-34,8,18,9]],
   silo:['T-101 A/B','Raw milk silos','Two insulated tanks keep raw milk cold until it is processed.',['c',-24,-8,3],['c',-16.5,-8,3]],
   sep:['S-201','Separator','Spins very fast. Cream is lighter than milk, so it collects in the middle and can be taken off.',['c',-9,2,1.6]],
@@ -341,7 +341,7 @@ food:{n:'Food and drink',s:'Dairy plant',scene:dairy,flow:'Raw milk becomes safe
   e:[['recv.r','silo.l'],['silo.r','sep.l',{k:'s1'}],['sep.r','homo.l',{k:'s2'}],['homo.r','past.l',{k:'s3'}],['past.r','buf.l',{k:'s4'}],['buf.r','fill.l'],['fill.t+30','cold.b'],['boil.t','past.b-15',{k:'w1',m:340}],['ice.t','past.b+15',{k:'w2',m:340}]],x:[[330,292,330,350,'Cream',0,'s5']]},
  pid:{T:['Raw milk silo','Stores cold raw milk and feeds the pump.'],E:'Hot water in the tubes warms the milk around them. They never mix.',V:['Vertical vessel','Holds warm milk at a steady level before the next step.'],PSV:'Opens by itself if the pressure gets too high and releases it to a safe drain.',TI:'Shows how well the milk is being heated. The sensor sits in a small pocket inside the pipe.',lab:['HWS','HWR','To safe drain','To filling'],note:'HWS and HWR: hot water supply and return.',fluid:'M',fl:'milk'}
 },
-water:{n:'Wastewater treatment',s:'City treatment plant',scene:sewage,flow:'Dirty water from homes becomes clean enough for the river.',
+water:{n:'Wastewater plant',s:'City treatment plant',scene:sewage,flow:'Dirty water from homes becomes clean enough for the river.',
  u:{inlet:['SC-101','Inlet screens','Steel bars catch rags, plastic and sticks before they can block the pumps.',['r',-42,0,11,5.6]],
   grit:['G-102','Grit chamber','Slows the water so that sand and small stones sink.',['c',-30,0,2.9]],
   prim:['CL-201','Primary clarifier','A calm round tank. Solids sink and become sludge, and a slow scraper pushes them out.',['c',-16,0,7]],
@@ -825,7 +825,7 @@ const LP=[
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
-$('plants').innerHTML=pks.map(k=>`<button data-p="${k}">${plants[k].n}</button>`).join('');
+$('plants').innerHTML=CFG.groups.map(([t,ks],i)=>`<div class="gp" role="group" aria-labelledby="gp${i}"><span id="gp${i}">${t}</span><div>${ks.map(k=>`<button data-p="${k}">${plants[k].n}</button>`).join('')}</div></div>`).join('');
 $('types').innerHTML=types.map((t,i)=>`<button data-d="${i}"><b>${i+1}</b>${t[2]}</button>`).join('');
 $('pick').innerHTML=types.map((t,i)=>`<option value="${i}">${i+1}. ${t[0]}</option>`).join('');
 if($('order'))$('order').innerHTML=CFG.order.map(([i,t])=>`<li><button data-d="${i}"><b>${i+1}. ${types[i][0]}</b><span>${t}</span></button></li>`).join('');
@@ -838,12 +838,12 @@ function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
 function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
 function open(p,d,keep){pk=p;dn=d=d<cnt(p)?d:0;const P=plants[pk],t=tt();D=t[3](P,pk);
  $('sheet').innerHTML=D.svg;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
- document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('pick').innerHTML=types.slice(0,cnt(pk)).map((t,i)=>`<option value="${i}">${i+1}. ${(CFG.alt?.(pk,i)||t)[0]}</option>`).join('');$('pick').value=dn;
+ document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('pick').innerHTML=types.slice(0,cnt(pk)).map((t,i)=>`<option value="${i}">${i+1}. ${(CFG.alt?.(pk,i)||t)[0]}</option>`).join('');$('pick').value=dn;$('types').hidden=$('pick').hidden=cnt(pk)<2;
  $('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
 
  sel=keep&&D.items[sel]?sel:null;mark();info();stage?.load(D.key||(D.plant?'plant'+pk:'d'+dn+pk),D.scene,D.top?[-.12,1.5,1]:D.dir||(D.plant?[-.85,.72,1]:[-.28,.42,1]),D.plant);stage?.show(sel);
  const h='#'+pk+'-'+(dn+1);if(location.hash!==h)history.replaceState(null,'',h)}
-const fromHash=()=>{const m=location.hash.match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.first,0]};
+const fromHash=()=>{const m=(CFG.old?.[location.hash]||location.hash).match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.first,0]};
 $('sheet').addEventListener('click',e=>{const g=e.target.closest('.i');if(g)pick(g.dataset.k)});
 $('sheet').addEventListener('keydown',e=>{const g=e.target.closest('.i');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
 $('plants').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.p,dn)};
