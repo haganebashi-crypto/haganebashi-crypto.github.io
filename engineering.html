@@ -55,12 +55,12 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 .i:hover .k,.i:focus-visible .k{fill:#ffe3d6}.i:hover .hit0,.i:focus-visible .hit0{fill:#ff5a1f22}.i:hover .hit,.i:focus-visible .hit{stroke:#ff5a1f33}.i:hover .pi{stroke:#ffe3d6}
 .i.on .k{fill:#ffb693}.i.on .hit0{fill:#ff5a1f3d}.i.on .hit{stroke:#ff5a1f66}.i.on .m,.i.on .s,.i.on .hd,.i.on .mm,.i.on .bus{stroke:#d43f08}.i.on .pi{stroke:#ffb693}.i.on .w{fill:#d43f08}
 @media(max-width:980px){#types{display:none}#pick{display:block}#work,#work.big{grid-template-columns:minmax(0,1fr)}#view{border-left:0;border-bottom:2px solid #0c2f35;min-height:0;height:36vh;order:-1;position:sticky;top:0;z-index:2}#sel button{padding:8px 12px;font-size:15px}#big{display:none}#info{grid-template-columns:minmax(0,1fr);padding:18px 16px}#info .w{grid-column:auto}
-#plants button{flex:1;padding:8px 10px;font-size:17px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
+#plants{flex-wrap:wrap}#plants button{flex:1 1 40%;padding:8px 10px;font-size:17px;border-radius:6px}.hint::after{content:" Swipe the drawing sideways to see all of it."}}
 </style>
 </head>
 <body>
-<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html" aria-current=page>Industrial engineering</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Read plant drawings in 3D</h1><p>Choose a plant and a drawing. Click any part of the drawing to see the real thing.</p>
-<div id="plants" role="group" aria-label="Plant"></div></div></header>
+<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html" aria-current=page>Industrial engineering</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Read plant drawings in 3D</h1><p>Choose a plant or topic, then a drawing. Click any part of the drawing to see the real thing.</p>
+<div id="plants" role="group" aria-label="Plant or topic"></div></div></header>
 <main>
 <section id="tool"><div class="in">
 <div id="types" role="group" aria-label="Drawing"></div><select id="pick" aria-label="Drawing"></select>
@@ -87,12 +87,12 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <svg viewBox="0 0 120 34"><path d="M8 24H112" stroke-width="3" stroke-dasharray="24 5 5 5"/><path d="M8 24V6M112 24V6M4 12L8 5L12 12M108 12L112 5L116 12" stroke-width="2.4"/></svg><span>Cutting line: where a section view is taken, and which way you look</span></div></div>
 </div></section>
 </main>
-<footer><div class="in"><p>These three plants are invented and simplified for learning. They are not to scale, and the numbers are typical examples. Symbols follow common North American practice, but every company has its own variations, so always check the legend that comes with a real drawing.</p></div></footer>
+<footer><div class="in"><p>These plants and examples are invented and simplified for learning. They are not to scale, and the numbers are typical examples. Symbols follow common North American practice, but every company has its own variations, so always check the legend that comes with a real drawing.</p></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"food",title:"Read plant drawings in 3D",order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
+const CFG={first:"food",title:"Read plant drawings in 3D",n:{pipe:6},alt:(p,d)=>p==="pipe"?LP[d]:null,order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -703,6 +703,125 @@ const types=[
  ['Equipment arrangement drawing','','Equipment',vessel,'One vessel with every opening, called a nozzle.',['Read the height from the front view.','Read the direction from the view above.','Check the nozzle list for size and use.'],'Vessel makers and piping designers'],
  ['Structural and foundation drawing','','Structure',steel,'The steel frame and the concrete under it.',['Numbers and letters in circles name the column lines, such as A-1.','EL gives the height of each level.','Everything below the ground line is concrete.'],'Steel erectors and concrete crews'],
  ['Electrical single line diagram','','Electrical',electric,'How power gets from the utility to each motor. One line stands for three wires.',['Start at the top and follow the power down.','The thick line is the busbar. Every circuit starts there.','Each branch has a breaker, a starter and a motor.'],'Electricians']];
+const sideList=(ti,I,y0=70,st=42)=>tx(740,y0-16,ti,'start',21)+Object.entries(I).map(([k,o],j)=>it(k,`<rect class="hit0" x="730" y="${y0+j*st}" width="262" height="${st-3}"/><circle class="k" cx="748" cy="${y0+st/2-2+j*st}" r="13"/>`+tx(748,y0+st/2+4+j*st,j+1,'middle',15)+tx(770,y0+st/2+4+j*st,o[0],'start',18))).join('');
+const asItems=(I,pre)=>Object.fromEntries(Object.entries(I).map(([k,o],j)=>[k,{g:pre+(j+1),n:o[0],r:o[1],t:o[2]}]));
+const tagAt=(I,P)=>Object.keys(I).map((k,j)=>P[k]?(P[k][2]!==undefined?ln([[P[k][0],P[k][1]],[P[k][2],P[k][3]]],'t')+`<circle class="f" cx="${P[k][2]}" cy="${P[k][3]}" r="3"/>`:'')+bub(P[k][0],P[k][1],j+1,k,14):'').join('');
+const kr=(x,y,w,h,c='k')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,kc=(x,y,r,c='k')=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`,kp=(d,c='k')=>`<path class="${c}" d="${d}"/>`;
+Object.assign(col,{skin:[0xc99a78,.8,0],cream:[0xf4f0e4,.9,0],black:[0x15191b,.7,0],redb:[0xd42b1c,.6,0],blueP:[0x3f7fd0,.6,0],ylw:[0xf2c200,.7,0],bagy:[0xf0c419,.55,0,.72],clearb:[0xcfe6ee,.2,0,.35]});
+const limb=(K,m,a,b,r,r2=r)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),o=K.add(new T.CylinderGeometry(r2,r,Math.max(.001,A.distanceTo(B)),20),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());K.ball(m,r,...a);K.ball(m,r2,...b);return o};
+// a simple person, 1.8 m tall. o.g names the part group for each piece, so pieces can be shown alone
+function fig(K,x,y,z,o={}){const ry=o.ry||0,c=Math.cos(ry),s=Math.sin(ry),p=(a,b,d=0)=>[x+a*c+d*s,y+b,z-a*s+d*c],U=n=>o.g&&K.use(o.g[n]||o.g.x),co=o.coat||'warn',pa=o.pants||'body',arm=o.arms||[[[-.31,1.12,.02],[-.33,.86,.1]],[[.31,1.12,.02],[.33,.86,.1]]];
+ U('boots');[-.11,.11].forEach(a=>{limb(K,o.boot||'rubber',p(a,.07,-.05),p(a,.06,.15),.075);limb(K,o.boot||'rubber',p(a,.07,0),p(a,.26,0),.085)});
+ U('legs');[-.11,.11].forEach(a=>limb(K,pa,p(a,.26,0),p(a*.95,.9,0),.09,.115));U('body');limb(K,co,p(0,.98),p(0,1.32),.185,.205);limb(K,co,p(-.17,1.38),p(.17,1.38),.1);
+ U('arms');arm.forEach(([e,h],i)=>{limb(K,o.sleeve||co,p(i?.23:-.23,1.37),p(...e),.075,.065);limb(K,o.sleeve||co,p(...e),p(...h),.065,.055)});U('hands');arm.forEach(([,h])=>K.ball(o.glove||'dark',.075,...p(...h)));
+ U('head');limb(K,'skin',p(0,1.42),p(0,1.55),.055);K.ball('skin',.115,...p(0,1.64),.9,1.12,1);if(o.hat){U('hat');K.ball(o.hat,.14,...p(0,1.7),1,.82,1.05);const b=p(0,1.69,.03);K.cyl(o.hat,.17,.02,...b)}return p}
+const tube=(pts,w)=>{const d='M'+pts.map(q=>q.map(v=>+v.toFixed(1)).join(' ')).join('L');return`<path class="pw" style="stroke-width:${w+5};stroke-linecap:round" d="${d}"/><path class="pi" style="stroke-width:${w};stroke-linecap:round" d="${d}"/>`};
+const sfig=(cx,gy,S,hat=1,hands=[[-.33,.86],[.33,.86]])=>{const P=(a,b)=>[cx+a*S,gy-b*S];return[-.11,.11].map(a=>tube([P(a,.9),P(a,.06)],.13*S)).join('')+hands.map((h,i)=>tube([P(i?.2:-.2,1.36),P(i?.29:-.29,1.1),P(...h)],.09*S)).join('')+tube([P(0,1.3),P(0,.98)],.3*S)+kc(...P(0,1.63),.12*S)+(hat?kp(`M${cx-.17*S} ${gy-1.67*S}h${.34*S}q-${.02*S} -${.16*S} -${.17*S} -${.16*S}t-${.17*S} ${.16*S}z`):'')};
+// ---------- good and bad piping: six ideas, each shown the wrong way and the right way ----------
+Object.assign(col,{clearP:[0xdfeef2,.15,0,.36],good:[0x2f9a57,.6,0],bad:[0xd42b1c,.6,0],wallp:[0xdcd8cc,.95,0],path:[0xb9d3c4,1,0],floorp:[0xd8dad5,.95,0],wat:[0x1583c4,.3,0],airb:[0xffffff,.3,0]});
+const PW=(pts,w,c='')=>{const d='M'+pts.map(q=>q.map(v=>+v.toFixed(1)).join(' ')).join('L');return`<path class="pw" style="stroke-width:${w+5}" d="${d}"/><path class="pi" style="stroke-width:${w}${c}" d="${d}"/>`};
+// draws the two halves and the list under each half. I holds three bad items, then three good items
+function pair(I,L,R,PL,PR,note,extra){const ks=Object.keys(I);let g=`<rect x="14" y="14" width="482" height="606" fill="#fdecea"/><rect x="504" y="14" width="482" height="606" fill="#e6f4ea"/>`+ln([[500,14],[500,590]],'t');
+ g+=`<path d="M34 34l18 18m0 -18l-18 18" fill="none" stroke="#c1271a" stroke-width="6"/>`+tx(64,51,'Bad','start',23)+`<path d="M524 44l8 9 16 -20" fill="none" stroke="#1f7d43" stroke-width="6"/>`+tx(560,51,'Good','start',23);
+ g+=`<g transform="translate(20 70)">${L}${tagAt(I,PL)}</g><g transform="translate(510 70)">${R}${tagAt(I,PR)}</g>`;
+ ks.forEach((k,j)=>{const x=j<3?30:520,y=486+(j%3)*34;g+=it(k,`<rect class="hit0" x="${x-6}" y="${y}" width="456" height="32"/><circle class="k" cx="${x+12}" cy="${y+16}" r="13"/>`+tx(x+12,y+22,j+1,'middle',15)+tx(x+36,y+22,I[k][0],'start',18))});
+ return{svg:sheet(g,note),items:Object.fromEntries(ks.map((k,j)=>[k,{g:j<3?'Bad design':'Good design',n:I[k][0],r:I[k][1],t:I[k][2]}])),h:['What you see','Why it matters'],dir:[.06,.42,1],...extra}}
+const marks=K=>{K.use('signs');[[-5.1,0],[.75,1]].forEach(([x,g])=>{K.box('white',.72,.72,.05,x,3.35,-1.5);K.box('frame',.06,3.3,.06,x,1.5,-1.55);if(g){K.beam('good',[x-.2,3.36,-1.45],[x-.05,3.18,-1.45],.1);K.beam('good',[x-.07,3.17,-1.45],[x+.24,3.56,-1.45],.1)}else{K.beam('bad',[x-.2,3.15,-1.45],[x+.2,3.55,-1.45],.1);K.beam('bad',[x-.2,3.55,-1.45],[x+.2,3.15,-1.45],.1)}});K.use('base');[-3,2.95].forEach(x=>K.box('floorp',5.3,.1,3.6,x,-.06,0))};
+const XB=a=>a-5.3,XG=a=>a+.65,vS=(x,y,s=1,v)=>`<g transform="translate(${x} ${y})${v?' rotate(90)':''} scale(${s})">${kp('M-24 -15v30l48 -30v30z')}${ln([[0,0],[0,-32]],'s')}${ln([[-20,-33],[20,-33]],'mm')}</g>`;
+const floorS=`<path class="m" d="M4 372H456"/>`;
+// 1
+function pReach(){const I={
+ B1:['Valve near the ceiling','The handle is higher than a person can reach.','In an emergency nobody can close it fast enough.'],
+ B2:['Stretching to reach','The worker stands on toes and pulls with one arm.','It is easy to slip, and hard to turn a stiff valve this way.'],
+ B3:['Pipe used as a step','A small pipe near the floor becomes a ladder.','It can bend, break or leak. When you take pipes down, never climb on one. You do not know what holds it.'],
+ G1:['Handle at chest height','The valve is on the vertical part of the pipe.','A person can use both hands and stand straight.'],
+ G2:['Clear place to stand','Nothing is on the floor in front of the valve.','You can reach it quickly, and you can step back if something leaks.'],
+ G3:['Name tag','A small plate on the valve with a number.','You know which line you are closing. For demolition, check the tag against the drawing, then test. Old tags can be wrong.']};
+ const S=98,X=x=>x*S,Y=y=>372-y*S,L=floorS+PW([[X(.1),Y(2.75)],[X(4.5),Y(2.75)]],22)+it('B1',vS(X(2.75),Y(2.75),1.15))+it('B3',PW([[X(.9),Y(.24)],[X(3.4),Y(.24)]],14)+[1.2,3.1].map(x=>ln([[X(x),Y(.14)],[X(x),Y(0)]],'s')).join(''))+it('B2',sfig(X(2.1),Y(.32),S,1,[[-.36,.95],[.52,2.05]])),
+ R=floorS+PW([[X(.1),Y(2.75)],[X(1.35),Y(2.75)],[X(1.35),Y(0)]],22)+it('G2',`<rect class="k" x="${X(1.95)}" y="${Y(0)}" width="${1.9*S}" height="9"/>`)+it('G1',vS(X(1.35),Y(1.2),1.15,1))+sfig(X(2.75),Y(0),S,1,[[-.72,1.2],[.34,.9]])+it('G3',kr(X(.45),Y(1.5),46,28)+tx(X(.45)+23,Y(1.5)+20,'V-12','middle',14)+ln([[X(.45)+46,Y(1.42)],[X(1.35)-14,Y(1.3)]],'t'));
+ return pair(I,L,R,{B1:[X(3.45),Y(2.25),X(3),Y(2.7)],B2:[X(1.3),Y(1.75),X(1.85),Y(1.45)],B3:[X(3.8),Y(.55),X(3.3),Y(.28)]},{G1:[X(1.35)-56,Y(.75),X(1.35)-12,Y(1.1)],G2:[X(3.5),Y(.45),X(3.4),Y(-.03)],G3:[X(.3),Y(1.98),X(.6),Y(1.52)]},'A valve is only useful if a person can use it.',{scene(K){const {use,box,cyl,pipe,place,off,gate}=K;marks(K);
+  use('pB');pipe(.11,[[XB(0),2.75,0],[XB(4.6),2.75,0]]);[.6,4.1].forEach(x=>box('steel',.04,.6,.04,XB(x),3.05,0));use('B1');place(XB(2.75),2.75,0);gate(.11);off();use('B3');pipe(.07,[[XB(.9),.24,.35],[XB(3.6),.24,.35]],'relief');[1.2,3.3].forEach(x=>box('frame',.06,.2,.12,XB(x),.08,.35));use('B2');fig(K,XB(2.1),.31,.35,{hat:'white',arms:[[[-.31,1.12,.02],[-.36,.9,.1]],[[.36,1.62,-.05],[.52,1.98,-.2]]]});
+  use('pG');pipe(.11,[[XG(0),2.75,0],[XG(1.35),2.75,0],[XG(1.35),0,0]]);use('G1');place(XG(1.35),1.2,0,-Math.PI/2);gate(.11);off();use('G2');box('path',2,.03,1.6,XG(3),.01,.1);use('man');fig(K,XG(2.85),0,.05,{ry:-Math.PI/2,hat:'white',arms:[[[-.28,1.12,.25],[-.2,1.2,.55]],[[.28,1.12,.25],[.2,1.2,.55]]]});use('G3');box('white',.34,.22,.02,XG(.85),1.62,.2);box('dark',.22,.06,.01,XG(.85),1.62,.215);K.beam('steel',[XG(1),1.56,.2],[XG(1.27),1.3,.1],.015)}})}
+// 2
+function pWalk(){const I={
+ B1:['Pipe at head height','A circle in front of the worker’s face. The circle is a pipe that points toward you.','People look at the floor when they walk, and hit their heads.'],
+ B2:['Pipe across the floor','A small circle at ankle height.','People trip, and the pipe gets kicked and damaged.'],
+ B3:['Handle in the path','A valve handle sticks out from the wall into the walkway.','It catches clothes and tool bags. Someone can open it by accident.'],
+ G1:['Pipes above the walkway','Circles in a row, on a frame high above the head.','A tall person with a hard hat passes easily. The frame also holds the pipes in order.'],
+ G2:['Steps over the floor pipe','A small bridge with a handrail.','Use this only when the pipe cannot move. The bridge also protects the pipe.'],
+ G3:['Handle turned away','The handle is flat against the wall.','The path stays clear. In demolition, this path is also your way out, so keep it free of cut pipe.']};
+ const S=98,X=x=>x*S,Y=y=>372-y*S,L=floorS+sfig(X(1.7),Y(0),S,1,[[-.4,.95],[.4,.95]])+it('B1',kc(X(2.45),Y(1.68),19)+kc(X(2.45),Y(1.68),12))+it('B2',kc(X(2.7),Y(.13),12)+kc(X(2.7),Y(.13),7))+it('B3',kr(X(3.6),Y(1.25),34,20)+ln([[X(3.6),Y(1.15)],[X(3.3),Y(1.15)]],'m')+ln([[X(3.3),Y(1.4)],[X(3.3),Y(.9)]],'mm'))+kr(X(3.95),Y(2.9),20,2.9*S),
+ R=floorS+it('G1',ln([[X(.5),Y(2.55)],[X(3.6),Y(2.55)]],'mm')+[.7,3.4].map(x=>ln([[X(x),Y(3.2)],[X(x),Y(2.55)]],'s')).join('')+[1.1,1.6,2.1,2.7].map((x,i)=>kc(X(x),Y(2.55)-15,13)+kc(X(x),Y(2.55)-15,8)).join(''))+it('G2',kc(X(2.55),Y(.13),12)+kp(`M${X(1.75)} ${Y(0)}v-22h26v-22h${1*S}v22h26v22`,'m')+[2,3].map(x=>ln([[X(x+.02),Y(.45)],[X(x+.02),Y(1.4)]],'s')).join('')+ln([[X(2.02),Y(1.4)],[X(3.02),Y(1.4)]],'m')+`<rect class="hit0" x="${X(1.75)}" y="${Y(1.4)}" width="${1.55*S}" height="${1.4*S}"/>`)+sfig(X(1.05),Y(0),S,1,[[-.4,.95],[.4,.95]])+kr(X(3.95),Y(2.9),20,2.9*S)+it('G3',kr(X(3.7),Y(1.4),24,50)+ln([[X(3.7),Y(1.52)],[X(3.7),Y(.78)]],'mm'));
+ return pair(I,L,R,{B1:[X(2.95),Y(2.1),X(2.55),Y(1.8)],B2:[X(3.1),Y(.55),X(2.78),Y(.22)],B3:[X(3.2),Y(1.85),X(3.3),Y(1.35)]},{G1:[X(3.1),Y(2.95),X(2.75),Y(2.72)],G2:[X(2.5),Y(1.75),X(2.5),Y(1.42)],G3:[X(3.5),Y(1.95),X(3.72),Y(1.45)]},'Side view of a walkway. Think about the biggest person with the heaviest tool bag.',{dir:[-.3,.4,1],scene(K){const {use,box,cyl,pipe,place,off,ring}=K;marks(K);
+  use('wall');box('wallp',.15,2.9,3.2,XB(4.35),1.45,0);box('wallp',.15,2.9,3.2,XG(4.35),1.45,0);use('B1');cyl('pipe',.18,3.3,XB(2.5),1.66,0,'z');[-1,1].forEach(z=>cyl('steel',.21,.06,XB(2.5),1.66,z,'z'));use('B2');cyl('relief',.1,3.3,XB(2.75),.12,0,'z');use('B3');cyl('body',.14,.4,XB(4.1),1.15,.2,'x');cyl('steel',.03,.4,XB(3.75),1.15,.2,'x');ring('wheel',.26,.035,XB(3.55),1.15,.2,0,Math.PI/2);[0,1].forEach(i=>box('wheel',.04,i?.04:.5,i?.5:.04,XB(3.55),1.15,.2));use('man');fig(K,XB(1.75),0,.1,{ry:Math.PI/2,hat:'ylwh'});
+  use('G1');[-1.2,1.2].forEach(z=>{box('frame',3.6,.12,.12,XG(2.1),2.45,z);[.4,3.8].forEach(x=>box('steel',.05,.85,.05,XG(x),2.9,z))});[[1.1,'water'],[1.65,'hot'],[2.2,'pipe'],[2.8,'relief']].forEach(([x,m])=>cyl(m,.14,3.3,XG(x),2.66,0,'z'));use('G2');cyl('relief',.1,3.3,XG(2.6),.12,0,'z');box('frame',1,.06,1.2,XG(2.6),.46,.1);[[1.95,.23],[3.25,.23]].forEach(([x,y])=>box('frame',.3,.05,1.2,XG(x),y,.1));[2.12,3.08].forEach(x=>[-.48,.68].forEach(z=>box('ylw2',.05,1.4,.05,XG(x),.72,z)));[-.48,.68].forEach(z=>[1,1.42].forEach(y=>box('ylw2',1,.05,.05,XG(2.6),y,z)));use('G3');cyl('body',.12,.5,XG(4.12),1.15,.2,'y');ring('wheel',.24,.035,XG(4.05),1.15,.5,Math.PI/2*0,0);cyl('steel',.03,.3,XG(4.05),1.15,.38,'z');use('man');fig(K,XG(1.05),0,.1,{ry:Math.PI/2,hat:'ylwh'})}})}
+Object.assign(col,{warn:[0xff8a1f,.6,0],ylwh:[0xf2c200,.7,0],ylw2:[0xf2c200,.7,0]});
+// 3
+const flS=(x,y,w=15)=>kr(x-9,y-w,8,w*2)+kr(x+1,y-w,8,w*2)+[-1,1].map(s=>ln([[x-15,y+s*(w-5)],[x+15,y+s*(w-5)]],'s')).join('');
+function pFlange(){const I={
+ B1:['Flanges in one line','Three joints at the same place, almost touching.','The pipes must be far apart, or the bolts cannot be reached.'],
+ B2:['Pipe too close to the wall','One pipe runs right beside the wall.','You cannot turn the bolts on the wall side. That joint will leak, and nobody can fix it.'],
+ B3:['No room for the wrench','The wrench hits the next flange.','Bolts must be tightened evenly all around. Here only some of them can be.'],
+ G1:['Flanges in steps','Each joint is moved a little along the pipe.','The pipes can be closer together, and every bolt can be reached.'],
+ G2:['Space beside the wall','A clear gap between the pipe and the wall.','There is room for a hand, a wrench and insulation.'],
+ G3:['The wrench can turn','The wrench swings freely.','Good for building and for taking apart. When you loosen a flange, start with the bolts on the side away from you, so any liquid sprays away.']};
+ const wall=`<rect class="k" x="6" y="22" width="450" height="18"/>`+Array.from({length:22},(_,i)=>ln([[12+i*20,40],[26+i*20,24]],'t')).join(''),wr=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})">${kp('M-12 -9l10 5v8l-10 5a14 14 0 1 1 0 -18z')}${kr(-2,-5,88,10)}</g>`;
+ const L=wall+tx(230,16,'Wall','middle',16)+it('B2',PW([[20,66],[440,66]],20))+PW([[20,142],[440,142]],20)+PW([[20,216],[440,216]],20)+it('B1',flS(220,66,24)+flS(220,142,34)+flS(220,216,34))+it('B3',wr(252,176,28)),
+ R=wall+tx(230,16,'Wall','middle',16)+it('G2',PW([[20,112],[440,112]],20)+`<path class="t" marker-start="url(#as)" marker-end="url(#ar2)" d="M60 42V98"/><rect class="hit0" x="44" y="40" width="32" height="60"/>`)+PW([[20,178],[440,178]],20)+PW([[20,244],[440,244]],20)+it('G1',flS(130,112,34)+flS(235,178,34)+flS(345,244,34))+it('G3',wr(262,150,-24));
+ return pair(I,L+tx(230,330,'Seen from above','middle',17),R+tx(230,330,'Seen from above','middle',17),{B1:[168,252,208,222],B2:[400,100,390,72],B3:[372,262,318,212]},{G1:[285,280,332,262],G2:[92,70],G3:[392,120,330,122]},'The wrench must reach every bolt, not only the easy ones.',{dir:[.05,1,.75],scene(K){const {use,box,cyl,place,off,flange}=K;marks(K);const row=(X,zs,fx,ids,r=.13)=>zs.forEach((z,i)=>{use(ids[i]);cyl(i===0?'water':i===1?'hot':'pipe',r,4.5,X(2.3),.55,z,'x');[.5,4.1].forEach(x=>box('frame',.1,.42,.16,X(x),.2,z))});
+  use('wall');[XB,XG].forEach(X=>box('wallp',4.9,1.3,.14,X(2.3),.62,-1.35));const fl=(X,x,z)=>{place(X(x),.55,z);flange(-.05,.15);flange(.05,.15);off()};
+  row(XB,[-.98,-.4,.18],0,['B2','p2','p3']);use('B1');[-.98,-.4,.18].forEach(z=>fl(XB,2.2,z));use('B3');const wr3=(x,y,z,a)=>{place(x,y,z,0,a);box('ylw2',.95,.05,.09,.52,0,0);K.ring('ylw2',.09,.035,0,0,0);off()};wr3(XB(2.35),.84,-.1,-.65);
+  row(XG,[-.62,-.06,.5],0,['G2','p2','p3']);use('G2');box('path',4.5,.02,.5,XG(2.3),.01,-1);use('G1');[[1.3,-.62],[2.3,-.06],[3.4,.5]].forEach(([x,z])=>fl(XG,x,z));use('G3');wr3(XG(2.45),.84,-.06,.55)}})}
+// 4
+const pumpS=(x,y)=>kr(x-34,y+30,140,12)+kc(x,y,30)+kr(x-10,y-46,20,20)+kr(x+36,y-20,66,40)+ln([[x+30,y],[x+36,y]],'m')+kc(x,y,7,'f');
+function pHold(){const I={
+ B1:['Pump carries the pipe','All the weight comes down on the pump’s outlet.','The pump casing bends a little, the shaft moves out of line, and the pump wears out early.'],
+ B2:['Pipe that sags','The long pipe hangs down in the middle.','It shakes when the pump runs, and water collects in the low part.'],
+ B3:['Heavy valve in the middle','A valve hangs where the pipe is weakest.','The most weight is where the pipe can move most.'],
+ G1:['Support beside the pump','A stand under the pipe, near the first bend.','The stand carries the weight, so the pump only pumps.'],
+ G2:['Valve next to a support','The valve sits close to a stand.','The pipe stays straight, and someone can remove the valve without the pipe falling.'],
+ G3:['Support at the far end','A second stand holds the other end.','The pipe has no free end. Before you cut a pipe, ask what will hold each side after the cut. Support both sides first.']};
+ const st=(x,y)=>kr(x-7,y,14,372-y)+kr(x-22,360,44,12)+kr(x-20,y-6,40,8),L=floorS+it('B1',pumpS(70,330)+`<path class="m" style="stroke:#c1271a" ${ar} d="M70 176v88"/>`)+it('B2',PW([[70,284],[70,130],[150,133],[260,152],[360,150],[452,130]],20))+it('B3',vS(270,152,1.2)),
+ R=floorS+pumpS(70,330)+PW([[70,284],[70,130],[452,130]],20)+it('G1',st(204,146))+it('G2',vS(262,130,1.2)+st(314,146))+it('G3',st(425,146));
+ return pair(I,L,R,{B1:[118,226,76,232],B2:[196,190,200,146],B3:[330,96,282,128]},{G1:[166,236,198,236],G2:[262,192,262,144],G3:[388,236,418,236]},'Ask one question for every pipe: what is holding this up?',{scene(K){const {use,box,cyl,pipe,place,off,gate}=K;marks(K);const pm=(X)=>{box('conc',1.75,.12,.8,X(1.1),.06,0);cyl('body',.33,.26,X(.7),.55,0,'z');cyl('body',.33,.26,X(.7),.55,0,'x');cyl('body',.13,.3,X(.7),.92,0);box('body',.2,.3,.3,X(.7),.22,0);cyl('steel',.04,.5,X(1.1),.55,0,'x');cyl('motor',.25,.75,X(1.55),.55,0,'x');box('motor',.5,.25,.3,X(1.55),.24,0);cyl('steel',.2,.05,X(.7),1.08,0)},sd=(X,x,y)=>{box('good',.12,y-.13,.12,X(x),(y-.13)/2,0);box('good',.45,.05,.4,X(x),.03,0);box('good',.36,.05,.34,X(x),y-.13,0)};
+  use('B1');pm(XB);K.beam('bad',[XB(.35),2.2,.4],[XB(.35),1.45,.4],.07);K.cyl('bad',.14,.3,XB(.35),1.33,.4,'y',.001).rotation.x=Math.PI;use('B2');pipe(.12,[[XB(.7),1.08,0],[XB(.7),2.45,0],[XB(1.6),2.42,0],[XB(2.7),2.22,0],[XB(3.6),2.24,0],[XB(4.6),2.45,0]]);use('B3');place(XB(2.75),2.22,0);gate(.12);off();
+  use('pumpG');pm(XG);pipe(.12,[[XG(.7),1.08,0],[XG(.7),2.45,0],[XG(4.6),2.45,0]]);use('G1');sd(XG,2.12,2.45);use('G2');place(XG(2.75),2.45,0);gate(.12);off();sd(XG,3.35,2.45);use('G3');sd(XG,4.4,2.45)}})}
+// 5
+function pDrain(){const I={
+ B1:['Water stays in the low part','A dip in the pipe with water in it.','The line looks empty but is not. The water rusts the pipe, and can freeze and break it.'],
+ B2:['Air stays in the high part','A hump in the pipe with bubbles.','The air blocks the flow and makes noise.'],
+ B3:['No way to empty it','A plain pipe, without any small valve.','To empty this pipe you must cut or open it. The water, or something worse, comes out on you.'],
+ G1:['Drain at the lowest point','A small valve that points down.','Open it to empty the pipe. For demolition, look for this valve first, but remember that it can be blocked.'],
+ G2:['Vent at the highest point','A small valve that points up.','It lets air out when you fill the pipe, and lets air in when you empty it. Without air coming in, liquid stays inside.'],
+ G3:['A small slope','The pipe goes down a little toward the drain.','Liquid runs to one place by itself. The slope is drawn steeper here, so that you can see it.']};
+ const L=floorS+PW([[6,150],[90,150],[90,262],[210,262],[210,96],[340,96],[340,150],[452,150]],24)+it('B1',`<rect class="hit0" x="72" y="196" width="156" height="84"/><path d="M90 206V262H210V206" fill="none" stroke="#1583c4" stroke-width="17"/>`)+it('B2',`<rect class="hit0" x="192" y="80" width="166" height="34"/>`+[228,250,268,290,308,326].map((x,i)=>kc(x,93+(i%2)*6,5)).join(''))+it('B3',`<rect class="hit0" x="352" y="134" width="100" height="32"/><path d="M400 132l26 36m0 -36l-26 36" fill="none" stroke="#c1271a" stroke-width="5"/>`),
+ sv=(x,y,d)=>ln([[x,y],[x,y+d*18]],'mm')+kp(`M${x-13} ${y+d*18}h26l-26 ${d*26}h26z`)+ln([[x+13,y+d*31],[x+27,y+d*31]],'m'),
+ R=floorS+it('G3',PW([[6,140],[300,190]],24))+PW([[300,190],[300,262],[372,262],[372,110],[452,110]],24)+it('G1',sv(336,274,1)+kp('M320 336h32l-5 30h-22z'))+it('G2',sv(410,98,-1));
+ return pair(I,L,R,{B1:[150,306,150,266],B2:[275,56,275,88],B3:[420,212,414,158]},{G1:[388,316,352,302],G2:[372,62,396,76],G3:[130,110,136,156]},'Water goes to the lowest place. Air goes to the highest place.',{scene(K){const {use,box,cyl,ball,pipe}=K;marks(K);const r=.15,sp=(X,x,y,z=0)=>box('frame',.08,y-r,.08,X(x),(y-r)/2,z);
+  use('B3');pipe(r,[[XB(0),1.75,0],[XB(.9),1.75,0],[XB(.9),.6,0],[XB(2.1),.6,0],[XB(2.1),2.4,0],[XB(3.4),2.4,0],[XB(3.4),1.75,0],[XB(4.6),1.75,0]],'clearP');use('stB');[.35,4.2].forEach(x=>sp(XB,x,1.75));sp(XB,1.5,.6);use('B1');pipe(r*.8,[[XB(.9),1.2,0],[XB(.9),.6,0],[XB(2.1),.6,0],[XB(2.1),1.2,0]],'wat');use('B2');for(let i=0;i<16;i++)ball('airb',.045+.02*(i%3),XB(2.2)+((i*.7548)%1)*1.15,2.46+.03*(i%2),(((i*.5698)%1)-.5)*.14);
+  use('G3');pipe(r,[[XG(0),1.95,0],[XG(3.1),1.35,0]],'pipe');use('stG');sp(XG,.5,1.85);sp(XG,2.4,1.48);pipe(r,[[XG(3.05),1.36,0],[XG(3.1),.75,0],[XG(3.8),.75,0],[XG(3.8),2.15,0],[XG(4.6),2.15,0]],'pipe');ball('pipe',.155,XG(3.07),1.36,0);
+  use('G1');const vl=(x,y,d)=>{cyl('steel',.05,.2,XG(x),y+d*.22,0);cyl('body',.09,.2,XG(x),y+d*.38,0);box('ylw2',.34,.04,.07,XG(x)+.18,y+d*.38,.09);cyl('steel',.05,.12,XG(x),y+d*.52,0)};vl(3.45,.75,-1);cyl('body',.2,.16,XG(3.45),.08,0,'y',.24,true);cyl('wat',.2,.02,XG(3.45),.1,0);use('G2');vl(4.2,2.15,1)}})}
+// 6
+function pHeat(){const I={
+ B1:['Fixed at both ends','The pipe is held tight at each wall.','A steel pipe 30 m long grows about 36 mm when it gets 100 °C hotter. Here it has nowhere to go.'],
+ B2:['The pipe bends','The straight pipe pushes sideways.','The force can bend the pipe, crack a weld or move the machine.'],
+ B3:['A joint that leaks','A flange near the wall is pulled out of line.','Heating and cooling every day loosens the bolts.'],
+ G1:['Expansion loop','A U shape in the middle of the pipe.','The legs of the U bend a little and take up the growth.'],
+ G2:['Sliding support','The pipe rests on a shoe that can move.','It carries the weight but lets the pipe slide.'],
+ G3:['One fixed point on each side','The ends are fixed on purpose, and the loop is between them.','The designer decides where the pipe moves. An old pipe can still be under force, so it may jump when you cut it. Stand to the side and support it.']};
+ const wl=x=>kr(x,60,18,312),fx=x=>kp(`M${x-14} 182h28v36h-28z`)+ln([[x-14,182],[x+14,218]],'s')+ln([[x+14,182],[x-14,218]],'s'),L=floorS+wl(4)+wl(438)+it('B2',`<path class="pw" style="stroke-width:25" d="M22 200Q230 96 438 200"/><path class="pi" style="stroke-width:20" d="M22 200Q230 96 438 200"/>`+ln([[22,200],[438,200]],'d'))+it('B1',fx(36)+fx(424))+it('B3',`<g transform="translate(96 169) rotate(-24)">${flS(0,0,26)}</g>`+[0,1,2].map(i=>kp(`M${88+i*12} ${206+i*9}q-5 9 0 11q5 -2 0 -11z`,'f')).join('')),
+ sh=x=>kr(x-16,212,32,10)+kr(x-26,224,52,7)+kr(x-6,231,12,141),R=floorS+wl(4)+wl(438)+PW([[22,200],[160,200]],20)+PW([[300,200],[438,200]],20)+it('G1',PW([[158,200],[168,200],[168,92],[292,92],[292,200],[302,200]],20))+it('G2',[104,356].map(sh).join('')+`<path class="s" marker-start="url(#as)" marker-end="url(#ar2)" d="M78 252h52"/><path class="s" marker-start="url(#as)" marker-end="url(#ar2)" d="M330 252h52"/>`)+it('G3',fx(36)+fx(424));
+ return pair(I,L,R,{B1:[62,256,40,220],B2:[230,108,230,142],B3:[134,120,104,152]},{G1:[230,130,230,102],G2:[152,290,112,290],G3:[62,150,42,182]},'Hot pipe grows. Good design gives it a place to go.',{scene(K){const {use,box,cyl,pipe,place,off,flange,ball}=K;marks(K);const y=1.5;use('walls');[XB,XG].forEach(X=>[.05,4.55].forEach(x=>box('wallp',.16,2.6,2.2,X(x),1.3,0)));const ax=(X,x)=>{box('dark',.3,.5,.5,X(x),y,0);box('dark',.1,.8,.8,X(x<2?.16:4.44),y,0)};
+  use('B2');const c=[];for(let i=0;i<=14;i++){const t=i/14;c.push([XB(.15+4.3*t),y+.62*Math.sin(Math.PI*t),0])}for(let i=0;i<14;i++)limb(K,'hot',c[i],c[i+1],.12);for(let i=0;i<9;i++)box('frame',.25,.03,.03,XB(.4+i*.48),y,0);use('B1');ax(XB,.35);ax(XB,4.25);use('B3');place(XB(.98),y+.4,0,.4);flange(-.06,.14);flange(.06,.14,1);off();for(let i=0;i<8;i++)ball('wat',.035,XB(1.02)+((i*.7548)%1-.5)*.14,y-.05-i*.15,.12,1,1.5,1);
+  use('pG');pipe(.12,[[XG(.15),y,0],[XG(1.62),y,0]],'hot');pipe(.12,[[XG(2.98),y,0],[XG(4.45),y,0]],'hot');use('G1');pipe(.12,[[XG(1.6),y,0],[XG(1.75),y,0],[XG(1.75),y+1.05,0],[XG(2.85),y+1.05,0],[XG(2.85),y,0],[XG(3),y,0]],'hot');use('G2');[1.05,3.55].forEach(x=>{box('steel',.36,.1,.2,XG(x),y-.17,0);box('good',.6,.05,.4,XG(x),y-.25,0);box('good',.12,y-.27,.12,XG(x),(y-.27)/2,0)});use('G3');ax(XG,.35);ax(XG,4.25)}})}
+plants.pipe={n:'Good and bad piping'};
+const LP=[
+ ['Valve height','','Valve height',pReach,'The same valve in two places. Only one can be used safely.',['Look at the bad side first, then the good side.','Find the handle.','Ask: can I reach it with both hands?'],'Piping designers and plant operators'],
+ ['Pipes and walkways','','Walkways',pWalk,'A walkway seen from the side. Pipes that cross it look like circles.',['A circle is a pipe that points toward you.','Follow the worker from left to right.','Look at the head, the feet and the elbows.'],'Piping designers and safety staff'],
+ ['Flanges side by side','','Flanges',pFlange,'Three pipes beside a wall, seen from above.',['A flange is where two pipes are bolted together.','Look at the space around each bolt.','Imagine turning the wrench.'],'Piping designers and pipefitters'],
+ ['Pipe supports','','Supports',pHold,'A pump and its pipe. One pump works too hard.',['Find the weight: long pipes and valves.','Follow it down to the floor.','If it goes through the pump, the design is bad.'],'Piping designers and stress engineers'],
+ ['Drains and vents','','Drains and vents',pDrain,'What stays inside a pipe after the pump stops.',['Find the lowest point and the highest point.','Look for a small valve at each one.','No valve means something is trapped.'],'Piping designers, operators and demolition crews'],
+ ['Heat expansion','','Heat expansion',pHeat,'A hot pipe between two walls.',['Find where the pipe is fixed.','Ask where the pipe can move.','A U shape is there for a reason. It is not a mistake.'],'Piping designers and stress engineers']];
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
@@ -712,14 +831,14 @@ $('pick').innerHTML=types.map((t,i)=>`<option value="${i}">${i+1}. ${t[0]}</opti
 if($('order'))$('order').innerHTML=CFG.order.map(([i,t])=>`<li><button data-d="${i}"><b>${i+1}. ${types[i][0]}</b><span>${t}</span></button></li>`).join('');
 const nodes=k=>document.querySelectorAll(`#sheet .i[data-k="${k}"]`);
 const mark=()=>document.querySelectorAll('#sheet .i').forEach(e=>{e.classList.toggle('on',e.dataset.k===sel)});
-const tt=()=>CFG.alt?.(pk,dn)||types[dn];
+const cnt=p=>CFG.n?.[p]||types.length,tt=()=>CFG.alt?.(pk,dn)||types[dn];
 function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
  $('info').innerHTML=o?`<div><h2>${o.n}</h2><p>${o.g}</p></div><div><h3>${D.h?.[0]||'On the drawing'}</h3><p>${o.r}</p></div><div><h3>${D.h?.[1]||'In real life'}</h3><p>${o.t}</p></div><div class="n"><button data-a="-1">Previous</button><button data-a="1">Next</button></div>`
  :`<div><h2>How to read it</h2></div><div><ol>${t[5].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h3>Who uses it</h3><p>${t[6]}.</p></div><div class="n"><button data-a="1">Start</button></div>`}
 function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
-function open(p,d,keep){pk=p;dn=d;const P=plants[pk],t=tt();D=t[3](P,pk);
+function open(p,d,keep){pk=p;dn=d=d<cnt(p)?d:0;const P=plants[pk],t=tt();D=t[3](P,pk);
  $('sheet').innerHTML=D.svg;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
- document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});[...$('pick').options].forEach((o,i)=>o.textContent=`${i+1}. ${(CFG.alt?.(pk,i)||types[i])[0]}`);$('pick').value=dn;
+ document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('pick').innerHTML=types.slice(0,cnt(pk)).map((t,i)=>`<option value="${i}">${i+1}. ${(CFG.alt?.(pk,i)||t)[0]}</option>`).join('');$('pick').value=dn;
  $('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
 
  sel=keep&&D.items[sel]?sel:null;mark();info();stage?.load(D.key||(D.plant?'plant'+pk:'d'+dn+pk),D.scene,D.top?[-.12,1.5,1]:D.dir||(D.plant?[-.85,.72,1]:[-.28,.42,1]),D.plant);stage?.show(sel);
@@ -729,7 +848,7 @@ $('sheet').addEventListener('click',e=>{const g=e.target.closest('.i');if(g)pick
 $('sheet').addEventListener('keydown',e=>{const g=e.target.closest('.i');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
 $('plants').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.p,dn)};
 $('types').onclick=e=>{const b=e.target.closest('button');if(b)open(pk,+b.dataset.d,1)};
-if($('order'))$('order').onclick=e=>{const b=e.target.closest('button');if(b){open(pk,+b.dataset.d);$('tool').scrollIntoView({behavior:'smooth'})}};
+if($('order'))$('order').onclick=e=>{const b=e.target.closest('button');if(b){open(cnt(pk)<types.length?CFG.first:pk,+b.dataset.d);$('tool').scrollIntoView({behavior:'smooth'})}};
 $('pick').onchange=e=>open(pk,+e.target.value,1);$('all').onclick=()=>pick(null);
 $('solo').onclick=e=>{const v=stage?.solo();e.target.setAttribute('aria-pressed',!!v);e.target.textContent=v?'Show the rest':'Hide the rest'};
 $('big').onclick=e=>{const v=$('work').classList.toggle('big');e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Bigger drawing':'Bigger 3D'};
@@ -757,7 +876,7 @@ function makeStage(){
    o.material=f?ghost:k&&base&&!on?floorM:m;o.visible=!(f&&only);o.renderOrder=on?10:0;const v=on&&a<1?.6:a,tr=on||v<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=v;m.depthWrite=v===1;o.castShadow=!base&&!f;o.receiveShadow=true});
   if(k&&!cur.groups[k].userData.ed){const g=cur.groups[k];g.userData.ed=1;[...g.children].forEach(o=>{if(!o.isMesh||o.geometry.attributes.position.count>240000)return;const l=new T.LineSegments(new T.EdgesGeometry(o.geometry,32),edgeM);l.renderOrder=11;g.add(l)})}
   cur.runs.forEach(r=>r.m.visible=!k||r.k===k);R.shadowMap.needsUpdate=true;
-  let p,t;if(k){const b=boxOf(k),s=b.getSize(V3()),mn=cur.R*(cur.plant?.05:.09);b.expandByScalar(Math.max(0,mn-Math.max(s.x,s.y,s.z)/2)+mn*.25);[p,t]=fit(b,D.dirs?.[k]||(cur.plant?[-.42,.55,1]:cur.dir),1.16)}else[p,t]=fit(cur.box,cur.dir,1.06);
+  let p,t;if(k){const b=boxOf(k),s=b.getSize(V3()),mn=cur.R*(D.near||(cur.plant?.05:.09));b.expandByScalar(Math.max(0,mn-Math.max(s.x,s.y,s.z)/2)+mn*.25);[p,t]=fit(b,D.dirs?.[k]||(cur.plant?[-.42,.55,1]:cur.dir),1.16)}else[p,t]=fit(cur.box,cur.dir,1.06);
   if(calm||cam.userData.jump&&!k||!cam.userData.on){cam.position.copy(p);ctl.target.copy(t);fly=null}else fly={a:cam.position.clone(),b:p,c:ctl.target.clone(),d:t,t:0};cam.userData.on=1;cam.userData.jump=false;dirty=true}
  const O=new T.Object3D(),UP=V3(0,1,0),W=V3(0,0,0);let clock=0;
  function flow(t){cur.runs.forEach(r=>{for(let i=0;i<r.n;i++){const s=((i+.5)/r.n*r.len+t*(cur.plant?3:.7))%r.len;let j=1;while(j<r.cum.length-1&&r.cum[j]<s)j++;const a=r.path[j-1],b=r.path[j];O.position.lerpVectors(a,b,(s-r.cum[j-1])/((r.cum[j]-r.cum[j-1])||1));O.quaternion.setFromUnitVectors(UP,W.subVectors(b,a).normalize());O.scale.set(r.r*1.25,cur.plant?.4:.05,r.r*1.25);O.updateMatrix();r.m.setMatrixAt(i,O.matrix)}r.m.instanceMatrix.needsUpdate=true})}
