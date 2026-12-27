@@ -65,12 +65,20 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 <main>
 <section id="tool"><div class="in">
 <div id="types" role="group" aria-label="Drawing"></div><select id="pick" aria-label="Drawing"></select>
-<div class="hd"><div><h2 id="ti"></h2><p class="hint" id="de"></p></div><button id="big" aria-pressed="false">Bigger 3D</button></div>
+<div class="hd"><div><h2 id="ti"></h2><p class="hint" id="de"></p></div><div class="hb"><button id="help">Show me how</button><button id="big" aria-pressed="false">Bigger 3D</button></div></div>
 <div id="work"><div id="sheet"></div><div id="view"><span id="vm">Loading 3D model…</span><div id="sel" hidden><button id="solo" aria-pressed="false">Hide the rest</button><button id="all">Show everything</button></div></div></div>
 <div id="info" aria-live="polite"></div>
 <div id="words" hidden></div>
+<div id="nx"></div>
+<div id="coach" role="region" aria-label="Hints" aria-live="polite" hidden></div>
 </div></section>
 <style>
+#nx{margin-top:14px;display:flex;justify-content:flex-end}#nx button{background:var(--hot);color:#1b0900;border:0;padding:10px 22px;text-align:left}#nx button:hover{background:#ff7a48}#nx small{display:block;font-size:15px;font-weight:500}#nx b{font:700 22px var(--head)}
+.hb{display:flex;gap:8px}#help{background:none;border:2px solid var(--petrol);color:var(--ink);border-color:light-dark(#0d4a53,#a9c6c7)}#help:hover{border-color:var(--hot)}#ti{scroll-margin-top:12px}
+#sheet{position:relative}#ring{position:absolute;border:5px solid var(--hot);border-radius:50%;pointer-events:none;animation:rg 1.3s ease-in-out infinite}@keyframes rg{50%{transform:scale(1.28);opacity:.55}}
+.tip{outline:5px solid var(--hot);outline-offset:0;z-index:1}#sheet.tip{outline-offset:-5px}#view.tip{outline:0}#view.tip::after{content:'';position:absolute;inset:0;border:5px solid var(--hot);pointer-events:none}
+#coach{position:fixed;z-index:9;left:50%;bottom:14px;translate:-50% 0;width:min(720px,calc(100vw - 20px));background:#062a30;color:#fff;border:3px solid var(--hot);border-radius:8px;padding:14px 20px;display:flex;gap:12px 24px;justify-content:space-between;align-items:center;box-shadow:0 8px 28px #0006}#coach small{font-size:15px;color:#ffc9b3}#coach h3{font-size:24px}#coach p{margin-top:3px}#coach .b{display:flex;gap:8px;flex:none}#coach button{border:1px solid #ffffff80;background:none;color:#fff}#coach [data-h="1"],#coach [data-h="2"],#coach button:only-child{background:var(--hot);border-color:var(--hot);color:#1b0900}.coached{padding-bottom:130px}
+@media(max-width:700px){#coach{flex-direction:column;align-items:stretch;padding:10px 14px;gap:8px}#coach h3{font-size:21px}#coach button{flex:1}.coached{padding-bottom:210px}#nx button{width:100%}}
 #words{border:2px solid #0c2f35;border-top:0;background:#fff;padding:18px 22px}#words[hidden]{display:none}#words h3{font-size:20px}#words dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 28px}#words dt{font-weight:700}#words dd{margin:2px 0 0;color:var(--soft)}#words p{margin:14px 0 0}
 #ref{background:var(--band);padding:clamp(36px,5vw,68px) max(4vw,16px)}
 #ref .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}#ref p{margin-top:8px;color:var(--soft)}
@@ -95,7 +103,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={seq:[0,1,12,13,2,3,4,5,6,7,8,9,10,11],first:"food",title:"Read plant drawings in 3D",n:{start:5,check:6,count:4,stage:3,pipe:6},groups:[["Plants",["food","water","oil","bio"]],["Design skills",["start","check","count","stage","pipe"]]],alt:(p,d)=>({start:LSH,pipe:LP,check:LC,count:LM,stage:LT})[p]?.[d],order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[12,'Learn the symbols first'],[13,'Learn the letters and codes'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
+const CFG={seq:[0,1,12,13,2,3,4,5,6,7,8,9,10,11],first:"food",title:"Read plant drawings in 3D",n:{start:5,check:6,count:4,stage:3,pipe:6},home:"start",groups:[["New to drawings?",["start"]],["Plants",["food","water","oil","bio"]],["Design skills",["check","count","stage","pipe"]]],alt:(p,d)=>({start:LSH,pipe:LP,check:LC,count:LM,stage:LT})[p]?.[d],order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[12,'Learn the symbols first'],[13,'Learn the letters and codes'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -1247,7 +1255,7 @@ types.push(['Legend sheet 1: symbols','','Legend: symbols',legend1,'The sheet yo
  ['Legend sheet 2: names and codes','','Legend: codes',legend2,'The letters and short words used on all the drawings of this plant.',['Read the letters before the number.','Find them in this list.','The number says which machine it is.'],'Everyone who reads the drawings of this plant']);
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
-let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
+let act=()=>{},ringAgain=()=>{};let pk=CFG.home||CFG.first,dn=0,D=null,sel=null,stage=null;
 $('plants').innerHTML=CFG.groups.map(([t,ks],i)=>`<div class="gp" role="group" aria-labelledby="gp${i}"><span id="gp${i}">${t}</span><div>${ks.map(k=>`<button data-p="${k}">${plants[k].n}</button>`).join('')}</div></div>`).join('');
 const seq=CFG.seq||types.map((_,i)=>i),num=i=>CFG.seq&&i>11?'L'+(i-11):i+1;
 $('types').innerHTML=seq.map(i=>`<button data-d="${i}"><b>${num(i)}</b>${types[i][2]}</button>`).join('');
@@ -1259,25 +1267,27 @@ function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
  $('info').innerHTML=o?`<div><h2>${o.n}</h2><p>${o.g}</p></div><div><h3>${D.h?.[0]||'On the drawing'}</h3><p>${o.r}</p></div><div><h3>${D.h?.[1]||'In real life'}</h3><p>${o.t}</p>${D.find?`<button class="fd" data-go="${D.find.d}">${D.find.t}</button>`:''}</div><div class="n"><button data-a="-1">Previous</button><button data-a="1">Next</button></div>`
  :`<div><h2>How to read it</h2></div><div><ol>${t[5].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h3>Who uses it</h3><p>${t[6]}.</p></div><div class="n"><button data-a="1">Start</button></div>`}
 function words(){const w=tt()[7],e=$('words');if(!e)return;e.hidden=!w;e.innerHTML=w?`<h3>Words in this lesson</h3><dl>${w.map(k=>`<div><dt>${W0[k][0]}</dt><dd>${W0[k][1]}</dd></div>`).join('')}</dl>${pk===(CFG.start||'start')?'':`<p>New to these words? <a href="#${CFG.start||'start'}-1">Go to Start here</a></p>`}`:''}
+// the lesson after this one, and after the last lesson of a group the first lesson of the next group
+function following(){const q=seq.filter(i=>i<cnt(pk)),i=q.indexOf(dn),ks=CFG.groups.flatMap(g=>g[1]),j=ks.indexOf(pk),same=i<q.length-1,p=same?pk:ks[(j+1)%ks.length],d=same?q[i+1]:0,t=CFG.alt?.(p,d)||types[d];$('nx').innerHTML=`<button data-p="${p}" data-d="${d}"><small>${same?'Next lesson':'Next group: '+plants[p].n}</small><b>${t[0]}</b></button>`}
 function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
 function open(p,d,keep){pk=p;dn=d=d<cnt(p)?d:0;const P=plants[pk],t=tt();D=t[3](P,pk);
- $('sheet').innerHTML=D.svg;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
+ $('sheet').innerHTML=D.svg;$('sheet').scrollLeft=0;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
  document.querySelectorAll('#sheet .go').forEach(e=>{e.setAttribute('role','link');e.setAttribute('tabindex','0')});
  document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('types').classList.toggle('c7',cnt(pk)>12);$('pick').innerHTML=seq.filter(i=>i<cnt(pk)).map(i=>`<option value="${i}">${num(i)}. ${(CFG.alt?.(pk,i)||types[i])[0]}</option>`).join('');$('pick').value=dn;$('types').hidden=$('pick').hidden=cnt(pk)<2;
- words();$('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
+ words();following();$('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
 
  sel=keep&&D.items[sel]?sel:null;mark();info();stage?.load(D.key||(D.plant?'plant'+pk:'d'+dn+pk),D.scene,D.top?[-.12,1.5,1]:D.dir||(D.plant?[-.85,.72,1]:[-.28,.42,1]),D.plant);stage?.show(sel);
- const h='#'+pk+'-'+(dn+1);if(location.hash!==h)history.replaceState(null,'',h)}
-const fromHash=()=>{const m=(CFG.old?.[location.hash]||location.hash).match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.first,0]};
-$('sheet').addEventListener('click',e=>{const l=e.target.closest('.go');if(l)return open(pk,+l.dataset.go);const g=e.target.closest('.i');if(g)pick(g.dataset.k)});
-$('sheet').addEventListener('keydown',e=>{const l=e.target.closest('.go');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return open(pk,+l.dataset.go)}const g=e.target.closest('.i');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
+ const h='#'+pk+'-'+(dn+1);if(location.hash!==h)history.replaceState(null,'',h);ringAgain()}
+const fromHash=()=>{const m=(CFG.old?.[location.hash]||location.hash).match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.home||CFG.first,0]};
+$('sheet').addEventListener('click',e=>{const l=e.target.closest('.go');if(l)return open(pk,+l.dataset.go);const g=e.target.closest('.i');if(g){pick(g.dataset.k);act('pick')}});
+$('sheet').addEventListener('keydown',e=>{const l=e.target.closest('.go');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return open(pk,+l.dataset.go)}const g=e.target.closest('.i');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k);act('pick')}});
 $('plants').onclick=e=>{const b=e.target.closest('button');if(b){const p=b.dataset.p;open(p,CFG.alt?.(p,0)||CFG.alt?.(pk,0)?0:dn)}};
-$('types').onclick=e=>{const b=e.target.closest('button');if(b)open(pk,+b.dataset.d,1)};
+$('types').onclick=e=>{const b=e.target.closest('button');if(b){open(pk,+b.dataset.d,1);act('open')}};
 if($('order'))$('order').onclick=e=>{const b=e.target.closest('button');if(b){open(cnt(pk)<types.length?CFG.first:pk,+b.dataset.d);$('tool').scrollIntoView({behavior:'smooth'})}};
-$('pick').onchange=e=>open(pk,+e.target.value,1);$('all').onclick=()=>pick(null);
+$('pick').onchange=e=>{open(pk,+e.target.value,1);act('open')};$('nx').onclick=e=>{const b=e.target.closest('button');if(!b)return;open(b.dataset.p,+b.dataset.d);act('open');$('ti').scrollIntoView({block:'start'})};$('all').onclick=()=>pick(null);
 $('solo').onclick=e=>{const v=stage?.solo();e.target.setAttribute('aria-pressed',!!v);e.target.textContent=v?'Show the rest':'Hide the rest'};
 $('big').onclick=e=>{const v=$('work').classList.toggle('big');e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Bigger drawing':'Bigger 3D'};
-$('info').onclick=e=>{const go=e.target.closest('[data-go]')?.dataset.go;if(go){sel=D.find.same?.[sel]||sel;open(pk,+go,1);$('ti').scrollIntoView({block:'nearest',behavior:'smooth'});return}const a=e.target.closest('button')?.dataset.a;if(!a)return;const ids=Object.keys(D.items);pick(ids[(ids.indexOf(sel)+ +a+ids.length)%ids.length])};
+$('info').onclick=e=>{const go=e.target.closest('[data-go]')?.dataset.go;if(go){sel=D.find.same?.[sel]||sel;open(pk,+go,1);$('ti').scrollIntoView({block:'nearest',behavior:'smooth'});return}const a=e.target.closest('button')?.dataset.a;if(!a)return;const ids=Object.keys(D.items);pick(ids[(ids.indexOf(sel)+ +a+ids.length)%ids.length]);act(a==='1'?'next':'')};
 addEventListener('hashchange',()=>{const [p,d]=fromHash();if(p!==pk||d!==dn){open(p,d);$('tool').scrollIntoView()}});
 
 function makeStage(){
@@ -1294,7 +1304,7 @@ function makeStage(){
  function load(key,scene,dir,plant){if(!cache.has(key)){const K=Kit();scene(K);const s=K.bake();s.runs.forEach(r=>{r.n=Math.max(1,Math.round(r.len/(plant?6:1.6)));r.m=new T.InstancedMesh(ringG,ringM,r.n);r.m.frustumCulled=false;r.m.userData.ring=1;r.m.renderOrder=12;s.root.add(r.m)});cache.set(key,s)}
   const old=cur;cur=cache.get(key);if(old!==cur){if(old)S.remove(old.root);S.add(cur.root)}cur.dir=dir;cur.plant=plant;ctl.maxPolarAngle=D.low?2.4:1.62;
   const b=new T.Box3();for(const id in cur.groups)if(id!=='base')b.union(boxOf(id));cur.box=b;const r=b.getSize(V3()).length()/2,c=b.getCenter(V3());cur.R=r;sun.position.copy(c).add(V3(-.55,.95,.75).normalize().multiplyScalar(r*2.4));sun.target.position.copy(c);sun.target.updateMatrixWorld();Object.assign(sun.shadow.camera,{left:-r*1.1,right:r*1.1,top:r*1.1,bottom:-r*1.1,near:r*.2,far:r*5});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0005;sun.shadow.normalBias=r*.0016;
-  cam.near=r*.01;cam.far=r*30;cam.updateProjectionMatrix();ctl.minDistance=r*.05;ctl.maxDistance=r*8;cam.userData.jump=old!==cur;flow(1);$('vm').textContent='3D model'}
+  cam.near=r*.01;cam.far=r*30;cam.updateProjectionMatrix();ctl.minDistance=r*.05;ctl.maxDistance=r*8;cam.userData.jump=old!==cur;flow(1);$('vm').textContent=matchMedia('(pointer:coarse)').matches?'3D model: drag to turn':'3D model: drag to turn, scroll to zoom'}
  // finds the closest camera position that keeps the whole box in view
  function fit(b,dir,pad){const c=b.getCenter(V3()),d=V3(...dir).normalize(),rt=V3(0,1,0).cross(d).normalize(),up=d.clone().cross(rt),tv=Math.tan(cam.fov*Math.PI/360)/pad,th=tv*cam.aspect;let D=0;for(let i=0;i<8;i++){const p=V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).sub(c);D=Math.max(D,p.dot(d)+Math.max(Math.abs(p.dot(rt))/th,Math.abs(p.dot(up))/tv))}return[d.multiplyScalar(D).add(c),c]}
  function show(k){if(!cur)return;want=k;if(k&&!cur.groups[k])k=null;front.visible=!!k;$('view').classList.toggle('on',!!k);S.background.set(k?0x5a7883:0xdcecea);for(const id in cur.groups)cur.groups[id].children.forEach(o=>{if(o.isLineSegments){o.visible=id===k;return}const u=o.userData,m=u.m||(u.m=o.material),on=id===k,base=id==='base',f=k&&!on&&!base,a=m.userData.o||1;
@@ -1309,11 +1319,28 @@ function makeStage(){
  const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(view);
  const el=R.domElement,ray=new T.Raycaster();let dnp;ctl.addEventListener('change',()=>dirty=true);
  el.addEventListener('pointerdown',e=>{dnp=[e.clientX,e.clientY];ctl.enableZoom=true;fly=null},true);el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')ctl.enableZoom=false});
- el.addEventListener('pointerup',e=>{if(!dnp||Math.hypot(e.clientX-dnp[0],e.clientY-dnp[1])>6)return;const r=el.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);for(const h of ray.intersectObjects(cur.root.children,true)){if(h.object.userData.ring||h.object.isLineSegments||!h.object.visible)continue;const id=h.object.parent.userData.id;if(D.items[id])return pick(id);if(id==='base')return}});
+ el.addEventListener('pointerup',e=>{if(!dnp||Math.hypot(e.clientX-dnp[0],e.clientY-dnp[1])>6)return;const r=el.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);for(const h of ray.intersectObjects(cur.root.children,true)){if(h.object.userData.ring||h.object.isLineSegments||!h.object.visible)continue;const id=h.object.parent.userData.id;if(D.items[id]){act('pick');return pick(id)}if(id==='base')return}});
  let last=0;(function frame(now=0){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!seen||document.hidden||!cur)return;if(fly){fly.t=Math.min(1,fly.t+dt/.9);const k=1-((1-fly.t)**3);cam.position.lerpVectors(fly.a,fly.b,k);ctl.target.lerpVectors(fly.c,fly.d,k);if(fly.t===1)fly=null;dirty=true}ctl.update();if(cur.runs.length&&!calm){clock+=dt;flow(clock);dirty=true}if(!dirty)return;dirty=false;R.render(S,cam)})();
  return{load,show,solo(){only=!only;show(want);return only},has:k=>!!cur.groups[k]}}
 open(...fromHash());
 try{if(!window.THREE)throw Error('three.js did not load');stage=makeStage();window.__stage=stage;open(pk,dn)}catch(e){console.error(e);$('vm').textContent='The 3D model needs WebGL, which this browser has turned off. The drawings and explanations still work.'}
+// ---------- hints for new visitors: four small steps that move on when the visitor does them ----------
+{const tap=matchMedia('(pointer:coarse)').matches,W=tap?'Tap':'Click',C=$('coach'),work=$('work');let st=-1;
+ const H=[['pick',()=>$('sheet'),`${W} a number on the drawing`,'The drawing is flat. The same part lights up in the 3D model.'],
+  ['turn',()=>$('view'),'Turn the 3D model',tap?'Drag with one finger to turn it. Use two fingers to zoom.':'Hold the mouse button on the model and move the mouse. Use the wheel to zoom.'],
+  ['next',()=>$('info'),'Read about the part','The dark box explains the part. Press <b>Next</b> in the box to see the next part.'],
+  ['open',()=>innerWidth<981?$('pick'):$('types'),'Choose another lesson','Choose one here, or press the orange <b>Next lesson</b> button at the bottom.']];
+ const save=v=>{try{v?localStorage.setItem('hints','done'):localStorage.removeItem('hints')}catch(e){}},isDone=()=>{try{return localStorage.getItem('hints')==='done'}catch(e){return false}};
+ const ring=()=>{document.querySelector('#ring')?.remove();if(st!==0)return;const n=[...document.querySelectorAll('#sheet .i')].filter(e=>e.dataset.k===document.querySelector('#sheet .i')?.dataset.k).map(e=>e.getBoundingClientRect()).filter(r=>r.width).sort((a,b)=>a.width*a.height-b.width*b.height)[0];if(!n)return;const s=$('sheet').getBoundingClientRect(),d=Math.max(46,Math.min(84,Math.min(n.width,n.height)+18)),r=document.createElement('i');r.id='ring';r.style.cssText=`width:${d}px;height:${d}px;left:${n.left-s.left+$('sheet').scrollLeft+n.width/2-d/2}px;top:${n.top-s.top+n.height/2-d/2}px`;$('sheet').append(r)};
+ const show=(n,move)=>{document.querySelectorAll('.tip').forEach(e=>e.classList.remove('tip'));st=n;C.hidden=n<0;document.body.classList.toggle('coached',n>=0);ring();if(n<0)return;const [,el,t,x]=H[n];el().classList.add('tip');
+  C.innerHTML=`<div><small>Hint ${n+1} of ${H.length}</small><h3>${t}</h3><p>${x}</p></div><div class="b">${n<H.length-1?(n===0&&!move&&$('sheet').getBoundingClientRect().top>innerHeight-C.offsetHeight-160?'<button data-h="2">Go to the drawing</button>':'<button data-h="1">Next hint</button>')+'<button data-h="0">Close hints</button>':'<button data-h="0">Done</button>'}</div>`;
+  if(move){const b=el().getBoundingClientRect(),h=innerHeight-C.offsetHeight-20,top=innerWidth<981&&n===2?$('view').offsetHeight+8:8;const by=b.top<top?b.top-top:b.bottom>h?Math.min(b.bottom-h,b.top-top):0;if(by)scrollBy({top:by,behavior:'smooth'})}};
+ act=k=>{if(st<0||H[st][0]!==k)return;if(st===H.length-1){save(1);show(-1)}else setTimeout(()=>show(st+1,k!=='pick'),k==='turn'?700:250)};
+ ringAgain=ring;C.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.h==='2'){show(0,true);scrollTo({top:scrollY+$('view').getBoundingClientRect().top-6,behavior:'smooth'})}else if(b.dataset.h==='1')show(st+1,true);else{save(1);show(-1);$('help').focus({preventScroll:true})}};
+ $('help').onclick=()=>show(0,true);
+ let q=null;$('view').addEventListener('pointerdown',e=>q=[e.clientX,e.clientY],true);addEventListener('pointerup',e=>{if(q&&Math.hypot(e.clientX-q[0],e.clientY-q[1])>12)act('turn');q=null},true);
+ let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;ring()}});
+ document.fonts?.ready.then(ring);if(!isDone())show(0)}
 
 }
 </script></body></html>
