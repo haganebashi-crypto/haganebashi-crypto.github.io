@@ -67,8 +67,10 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 <div class="hd"><div><h2 id="ti"></h2><p class="hint" id="de"></p></div><button id="big" aria-pressed="false">Bigger 3D</button></div>
 <div id="work"><div id="sheet"></div><div id="view"><span id="vm">Loading 3D model…</span><div id="sel" hidden><button id="solo" aria-pressed="false">Hide the rest</button><button id="all">Show everything</button></div></div></div>
 <div id="info" aria-live="polite"></div>
+<div id="words" hidden></div>
 </div></section>
 <style>
+#words{border:2px solid #0c2f35;border-top:0;background:#fff;padding:18px 22px}#words[hidden]{display:none}#words h3{font-size:20px}#words dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 28px}#words dt{font-weight:700}#words dd{margin:2px 0 0;color:var(--soft)}#words p{margin:14px 0 0}
 #ref{background:var(--band);padding:clamp(36px,5vw,68px) max(4vw,16px)}
 #ref .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}#ref p{margin-top:8px;color:var(--soft)}
 .ky{display:grid;grid-template-columns:120px 1fr;gap:10px 18px;margin-top:20px;align-items:center}.ky svg{width:120px;height:34px}.ky path{stroke:var(--ink)!important;fill:none}
@@ -77,7 +79,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 @media(max-width:860px){#ref .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="ref"><div class="in">
-<div><h2>New to drawings? Learn in this order</h2><p>Each one adds a single new skill.</p><ol class="or" id="order"></ol></div>
+<div><h2>New to drawings? Learn in this order</h2><p>First do the five short lessons in <a href="#start-1">Start here</a>. Then each drawing below adds a single new skill.</p><ol class="or" id="order"></ol></div>
 <div><h2>Six lines used on almost every drawing</h2><p>If you know the line, you know what it means before you read a word.</p><div class="ky">
 <svg viewBox="0 0 120 34"><path d="M4 17H116" stroke-width="4"/></svg><span>Visible edge, or a main pipe</span>
 <svg viewBox="0 0 120 34"><path d="M4 17H116" stroke-width="2.5" stroke-dasharray="9 6"/></svg><span>Hidden edge. On a P&amp;ID, an electrical signal</span>
@@ -92,7 +94,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={first:"food",title:"Read plant drawings in 3D",n:{check:6,count:4,stage:3,pipe:6},groups:[["Plants",["food","water","oil","bio"]],["Design skills",["check","count","stage","pipe"]]],alt:(p,d)=>({pipe:LP,check:LC,count:LM,stage:LT})[p]?.[d],order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
+const CFG={first:"food",title:"Read plant drawings in 3D",n:{start:5,check:6,count:4,stage:3,pipe:6},groups:[["Plants",["food","water","oil","bio"]],["Design skills",["start","check","count","stage","pipe"]]],alt:(p,d)=>({start:LSH,pipe:LP,check:LC,count:LM,stage:LT})[p]?.[d],order:[[7,'See a shape from three flat views'],[0,'Follow a process with arrows'],[1,'Learn equipment symbols and stream numbers'],[2,'Read valves, instruments and tags'],[3,'Find things on a site map'],[4,'Match a plan with a section'],[5,'See three directions in one view'],[8,'Read a cut view and a parts list'],[9,'Match nozzles with a list'],[6,'Understand how pipes are held'],[10,'Read steel and concrete'],[11,'Follow electric power']]};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -897,22 +899,22 @@ const flg=(K,p,u,m)=>{K.along(p,u);K.flange(0,R1);if(m)K.ring(m,.27,.035,0,0,0,0
 const arrow3=(K,m,a,b)=>{limb(K,m,a,b,.03);const d=b.map((v,i)=>v-a[i]),l=Math.hypot(...d);const o=K.add(new T.ConeGeometry(.1,.22,18),m);o.position.set(...b.map((v,i)=>v+d[i]/l*.08));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...d).normalize())};
 // 1 wrong length
 function cLen(){const I={
- B1:['The length says 3200','A number along the top pipe, in millimetres.','This number is wrong. The shop will cut the pipe to this number, not to the picture.'],
- B2:['The coordinates say 3500','E numbers beside the pump and the tank. 103.500 minus 100.000 is 3.500 m.','This is how a checker finds the mistake: subtract, then compare.'],
- B3:['The pipe misses the tank','On paper the two ends still touch. In 3D there is a gap of 300 mm.','An isometric is not to scale, so the picture looks right. On site, someone must cut, add a piece and weld again.'],
- G1:['The length says 3500','The same line, with the right number.','Now the shop cuts the right pipe.'],
- G2:['The numbers agree','103.500 minus 100.000 is 3.500 m, the same as 3500 mm.','Do this check in all three directions: east, north and height.'],
- G3:['The flanges meet','The pipe ends on the tank nozzle.','The bolts go in without force. Pulling a short pipe into place puts stress on the pump.']};
- const M=isoM(92,308,92),p=[[0,1,0],[0,2.5,0],[3.5,2.5,0],[3.5,1.4,0]],half=(k,t)=>ln(p.map(M),'mm')+valveAt('flange',...M([0,1.05,0]),-90,1.2)+dI(M,p[0],p[1],[-.55,0,0],'1500')+dI(M,p[1],p[2],[0,.5,0],t,k+'1')+dI(M,p[3],p[2],[.5,0,0],'1100')+it(k+'2',tx(28,262,'P-1','start',18)+tx(28,284,'E 100.000','start',17)+tx(300,378,'T-1','start',18)+tx(300,400,'E 103.500','start',17)+ln([[126,279],[290,390]],'d'))+it(k+'3',`<circle class="hit0" cx="${M(p[3])[0]}" cy="${M(p[3])[1]}" r="22"/>`+valveAt('flange',...M([3.5,1.45,0]),90,1.2));
- return pair(I,half('B','3200'),half('G','3500'),{B1:[330,92,299,150],B2:[190,372,206,334],B3:[298,300,356,312]},{G1:[330,92,299,150],G2:[190,372,206,334],G3:[298,300,356,312]},'E means east, in metres. Lengths are in millimetres.',{...DC,scene(K){const {use,box,cyl,pipe}=K;marks(K);[[XB,'B',3.65],[XG,'G',3.95]].forEach(([X,k,x])=>{use('eq'+k);smallPump(K,X(.45));cyl('white',.42,1,X(3.95),.62,0);K.ball('white',.42,X(3.95),1.12,0,1,.4,1);cyl('steel',.12,.2,X(3.95),1.3,0);cyl('steel',.2,.05,X(3.95),1.42,0);
+ B1:['Pipe length: 3200 mm (3.2 m)','The number along the top pipe. It is in millimetres, and it is the length between the middles of the two vertical pipes.','This number is wrong. The shop will cut the pipe to this number, not to the picture.'],
+ B2:['Pump to tank: 3500 mm (3.5 m)','E means east, in metres. Pump P-1 stands at E 100.000 and tank T-1 at E 103.500. 103.500 − 100.000 = 3.500 m, which is 3500 mm.','The distance is 3500, but the pipe is only 3200. That is the mistake. A checker finds it with this small sum.'],
+ B3:['The pipe is 300 mm too short','3500 − 3200 = 300 mm. On paper the ends still touch, but in 3D you can see the gap.','An isometric is not to scale, so the picture looks right. On site, someone must cut, add a piece and weld again.'],
+ G1:['Pipe length: 3500 mm (3.5 m)','The same line, with the right number.','Now the shop cuts the right pipe.'],
+ G2:['Pump to tank: 3500 mm (3.5 m)','103.500 − 100.000 = 3.500 m. Now the distance and the pipe length are the same.','Do this check in all three directions: east, north and height.'],
+ G3:['The pipe fits','The two flanges meet. A flange is a ring with bolts at the end of a pipe.','The bolts go in without force. Pulling a short pipe into place puts stress on the pump.']};
+ const M=isoM(92,308,92),p=[[0,1,0],[0,2.5,0],[3.5,2.5,0],[3.5,1.4,0]],half=(k,t)=>ln(p.map(M),'mm')+valveAt('flange',...M([0,1.05,0]),-90,1.2)+dI(M,p[0],p[1],[-.55,0,0],'1500')+dI(M,p[1],p[2],[0,.5,0],t,k+'1')+dI(M,p[3],p[2],[.5,0,0],'1100')+it(k+'2',tx(28,262,'Pump P-1','start',18)+tx(28,284,'E 100.000','start',17)+tx(300,378,'Tank T-1','start',18)+tx(28,332,'103.500 − 100.000','start',16)+tx(28,354,'= 3.500 m','start',18)+tx(300,400,'E 103.500','start',17)+ln([[126,279],[290,390]],'d'))+it(k+'3',`<circle class="hit0" cx="${M(p[3])[0]}" cy="${M(p[3])[1]}" r="22"/>`+valveAt('flange',...M([3.5,1.45,0]),90,1.2));
+ return pair(I,half('B','3200'),half('G','3500'),{B1:[330,92,299,150],B2:[190,372,206,334],B3:[298,300,356,312]},{G1:[330,92,299,150],G2:[190,372,206,334],G3:[298,300,356,312]},'E = east, in metres. Lengths are in millimetres (mm). 1000 mm = 1 m.',{...DC,scene(K){const {use,box,cyl,pipe}=K;marks(K);[[XB,'B',3.65],[XG,'G',3.95]].forEach(([X,k,x])=>{use('eq'+k);smallPump(K,X(.45));cyl('white',.42,1,X(3.95),.62,0);K.ball('white',.42,X(3.95),1.12,0,1,.4,1);cyl('steel',.12,.2,X(3.95),1.3,0);cyl('steel',.2,.05,X(3.95),1.42,0);
    use(k+'1');pipe(R1,[[X(.45),1,0],[X(.45),2.5,0],[X(x),2.5,0],[X(x),1.52,0]],'hot');flg(K,[X(.45),1.02,0],[0,1,0]);
    use(k+'2');[.45,3.95].forEach(q=>box(k==='B'?'bad':'good',.03,.05,1.5,X(q),.02,.75));box('dark',3.5,.03,.03,X(2.2),.03,1.4);use(k+'3');flg(K,[X(x),1.5,0],[0,1,0],k==='B'?'bad':'good');if(k==='B')arrow3(K,'bad',[X(3.35),1.75,.25],[X(3.62),1.55,.12])})}})}
 // 2 missing support
 function cSup(){const I={
- B1:['Supports are 8000 apart','A length between the two supports, PS-01 and PS-02.','A common guide for a 4 inch steel pipe full of water is a support about every 4.3 m. This gap is almost double.'],
+ B1:['Supports are 8000 mm (8 m) apart','The number between the two arrows. PS-01 and PS-02 are the names of the two supports.','A common guide for a 4 inch steel pipe full of water is a support about every 4.3 m. This gap is almost double.'],
  B2:['Nothing under the middle','A long pipe with empty space below it.','The pipe bends down. It shakes, and water stays in the low part.'],
  B3:['A valve adds weight','The valve symbol sits in the middle of the long gap.','Heavy items are the first place a checker looks. Ask: what holds this?'],
- G1:['Two gaps of 4000','The long length is now two shorter ones.','Each gap is below the guide.'],
+ G1:['Two gaps of 4000 mm (4 m)','The long gap of 8 m is now two shorter ones.','Each gap is below the guide.'],
  G2:['New support, PS-03','A new stand with its own number.','A new support needs a number, a detail drawing and a place in the list. Check all three.'],
  G3:['Valve close to the support','The valve is now right beside PS-03.','Its weight goes to the ground. Someone can also take the valve out, and the pipe stays up.']};
  const st=(x,t,k)=>{const s=kr(x-6,176,12,196)+kr(x-20,362,40,10)+kr(x-18,168,36,8)+tx(x+12,300,t,'start',16);return k?it(k,s):s},base=floorS+PW([[14,155],[446,155]],20),L=base+st(40,'PS-01')+st(400,'PS-02')+it('B1',`<rect class="hit0" x="40" y="60" width="360" height="34"/>`+dimH(40,400,88,'8000',140))+it('B2',`<rect class="hit0" x="80" y="172" width="280" height="110"/><path class="d" d="M60 178Q220 236 380 178"/>`)+it('B3',vS(220,155,1.05)),
@@ -922,8 +924,8 @@ function cSup(){const I={
   use('oldG');sd(XG,.35);sd(XG,4.25);use('pG');pipe(R1,[[XG(0),y,0],[XG(4.6),y,0]],'pipe');use('G1');box('good',3.9,.03,.03,XG(2.3),.05,.5);[.35,2.3,4.25].forEach(x=>box('good',.05,.05,.3,XG(x),.05,.5));use('G2');sd(XG,2.3,'good');use('G3');place(XG(2.95),y,0);gate(R1);off()}})}
 // 3 valve the wrong way
 function cVal(){const I={
- B1:['Check valve is backwards','The arrow on the valve points left, against the flow.','A check valve lets water pass one way only. Put in like this, it blocks the pump completely.'],
- B2:['The P&amp;ID shows the right way','The small strip at the top. The flow goes from the pump to the right.','Always compare the piping drawing with the P&amp;ID. The P&amp;ID decides the direction.'],
+ B1:['Check valve is backwards','The red arrow points left, but the water flows to the right.','A check valve lets water pass one way only. Put in like this, it blocks the pump completely.'],
+ B2:['The P&amp;ID shows the right way','The small drawing at the top. A P&amp;ID shows what is connected to what. The water goes from the pump to the right.','Always compare the piping drawing with the P&amp;ID. The P&amp;ID decides the direction.'],
  B3:['Handle against the wall','The handle of the gate valve points up, into the wall.','Nobody can turn it. The drawing looks tidy, but the valve is useless.'],
  G1:['Arrow follows the flow','The arrow on the valve points right.','Real check valves have an arrow on the body. Look for it before the bolts go in.'],
  G2:['Same direction as the P&amp;ID','Both drawings now show the flow going right.','Two drawings that agree are much safer than one that looks good.'],
@@ -934,10 +936,10 @@ function cVal(){const I={
    use(k+'1');place(X(1.55),y,0,0,k==='B'?Math.PI:0);check(R1);off();arrow3(K,k==='B'?'bad':'good',k==='B'?[X(1.85),y+.3,0]:[X(1.25),y+.3,0],k==='B'?[X(1.32),y+.3,0]:[X(1.78),y+.3,0]);use(k+'2');arrow3(K,'wat',[X(.3),.06,1.1],[X(4.1),.06,1.1]);use(k+'3');place(X(3.2),y,0,0,0,k==='B'?-Math.PI/2:Math.PI/2);gate(R1);off()})}})}
 // 4 clash
 function cHit(){const I={
- B1:['Pipe at EL 103.0','A height on the piping drawing. EL means elevation.','The piping drawing alone looks fine. It does not show the beam.'],
- B2:['Beam from EL 102.8 to 103.1','A height on the steel drawing. The I shape is a beam that points toward you.','A different team drew it. The checker must put both drawings together.'],
- B3:['They hit each other','The pipe and the beam share the same space.','This is called a clash. On site the crew stops, because nobody may cut a beam to make space. The pipe must be made again.'],
- G1:['Pipe moved to EL 102.5','The height is changed on the piping drawing.','A change like this can move supports and valves too, so check the whole line again.'],
+ B1:['Pipe height: EL 103.0','EL means elevation, which is height. The floor is EL 100.0, so the pipe is 3 m above the floor.','The piping drawing alone looks fine. It does not show the beam.'],
+ B2:['Beam height: EL 102.8 to 103.1','The beam is 2.8 to 3.1 m above the floor. It looks like the letter I, because you see its end.','A different team drew it. The checker must put both drawings together.'],
+ B3:['They hit each other','103.0 is between 102.8 and 103.1, so the pipe goes through the beam.','This is called a clash. On site the crew stops, because nobody may cut a beam to make space. The pipe must be made again.'],
+ G1:['New pipe height: EL 102.5','The pipe is now 2.5 m above the floor, below the beam.','A change like this can move supports and valves too, so check the whole line again.'],
  G2:['A gap of about 240 mm','A clear space between the top of the pipe and the beam.','There is room for insulation, paint and a hand. 3D software finds clashes, but a person must still decide what is right.'],
  G3:['People can still walk under','The space below the pipe is about 2.4 m.','A fix can make a new problem. Moving a pipe down must not bring it to head height.']};
  const S=100,Y=e=>372-(e-100)*S*1.02,bm=k=>it(k,kp(`M196 ${Y(103.1)}h72v8h-31v15h31v8h-72v-8h31v-15h-31z`)),el=(e,t,k,x=20)=>it(k,`<rect class="hit0" x="${x-4}" y="${Y(e)-44}" width="96" height="24"/>`+tx(x,Y(e)-26,t,'start',16)),man=sfig(112,372,S,1),L=floorS+PW([[8,Y(103)],[452,Y(103)]],13)+bm('B2')+el(103,'EL 103.0','B1')+it('B2',tx(284,Y(103.1)-14,'EL 102.8 to 103.1','start',16))+it('B3',`<circle cx="232" cy="${Y(102.97)}" r="36" fill="none" stroke="#c1271a" stroke-width="5"/>`)+man,
@@ -958,8 +960,8 @@ function cList(){const I={
 // 6 nozzle on the wrong side
 function cNoz(){const I={
  B1:['Pipe goes to the left side','Seen from above, the pipe comes to the tank from the left.','It looks like a good short route. The problem is on another drawing.'],
- B2:['The tank list says 90°','A small table from the tank drawing. 0° is north, and 90° is east.','Clockwise from north, 90° is the right side. The checker compares this number with the pipe.'],
- B3:['No nozzle here','The pipe ends at a plain wall of steel.','Cutting a new hole in a pressure tank on site is not allowed without an engineer and new tests.'],
+ B2:['The tank list says 90°','A small table from the tank drawing. 0° is north, and 90° is east.','Directions go around like a clock: north is 12 o’clock, and 90° is 3 o’clock, the right side. The checker compares this number with the pipe.'],
+ B3:['No nozzle here','A nozzle is the short pipe on a tank where another pipe connects. On this side there is none.','Cutting a new hole in a pressure tank on site is not allowed without an engineer and new tests.'],
  G1:['Pipe goes around the tank','The pipe now reaches the right side.','It is longer, but it fits.'],
  G2:['90° on both drawings','The pipe and the table agree.','Find the north arrow on both drawings first. Sometimes one of them is turned.'],
  G3:['Nozzle and pipe meet','Two flanges face each other on the right side.','The tank comes from a factory far away, so check this before anyone builds it.']};
@@ -969,12 +971,12 @@ function cNoz(){const I={
    use(k+'2');box('white',.5,.02,.3,c+.42,2.26,0);arrow3(K,k==='B'?'bad':'good',[c,2.32,0],[c+.75,2.32,0]);if(k==='B'){use('B1');pipe(R1,[[X(0),y,0],[c-.86,y,0]],'hot');use('B3');flg(K,[c-.82,y,0],[1,0,0],'bad')}else{use('G1');pipe(R1,[[X(0),y,0],[X(.7),y,0],[X(.7),y,1.15],[c+1.75,y,1.15],[c+1.75,y,0],[c+1.12,y,0]],'hot');use('G3');flg(K,[c+1.1,y,0],[1,0,0],'good')}})}})}
 plants.check={n:'Check the drawing'};
 const LC=[
- ['Wrong length','','Wrong length',cLen,'The same isometric twice. The first draft has one wrong number.',['Read the number on the long pipe.','Subtract the two E numbers.','If the answers differ, one of them is wrong.'],'Piping checkers, pipe shops and pipefitters'],
- ['Missing support','','Missing support',cSup,'A straight pipe on its supports, seen from the side.',['Read the distance between supports.','Look for valves and other heavy items.','Ask what holds each one.'],'Piping checkers and stress engineers'],
- ['Valve the wrong way','','Valve direction',cVal,'A pipe beside a wall, seen from above, with a small P&amp;ID at the top.'.replace('&amp;','&'),['Follow the flow arrow on both drawings.','Compare the arrow on the valve.','Then find the handle, and look for a wall.'],'Piping checkers and valve installers'],
- ['Pipe hits a beam','','Pipe and beam',cHit,'A pipe and a steel beam from two different drawings, put together.',['Read the EL number of the pipe.','Read the EL numbers of the beam.','See if they use the same space.'],'Piping checkers and structural designers'],
- ['List does not match','','Drawing and list',cList,'A small isometric with its material list.',['Count the corners in the line.','Find elbows in the list.','Compare the two numbers.'],'Piping checkers and material buyers'],
- ['Nozzle on the wrong side','','Nozzle direction',cNoz,'A tank and its pipe, seen from above.',['Find north.','Go clockwise to the angle in the table.','See if the pipe goes there.'],'Piping checkers and vessel makers']];
+ ['Wrong length','','Wrong length',cLen,'A pipe goes from a pump to a tank. Is the pipe long enough?',['Read the pipe length: 3200 mm.','Find the distance from the pump to the tank: 103.500 − 100.000 = 3.500 m, or 3500 mm.','Compare. 3200 is not 3500, so the pipe is too short.'],'Piping checkers, pipe shops and pipefitters'],
+ ['Missing support','','Missing support',cSup,'A long pipe full of water is heavy. What holds the middle?',['Read the distance between supports.','Look for valves and other heavy items.','Ask what holds each one.'],'Piping checkers and stress engineers'],
+ ['Valve the wrong way','','Valve direction',cVal,'Can the water pass, and can a person turn the handle?'.replace('&amp;','&'),['Follow the flow arrow on both drawings.','Compare the arrow on the valve.','Then find the handle, and look for a wall.'],'Piping checkers and valve installers'],
+ ['Pipe hits a beam','','Pipe and beam',cHit,'Two teams drew two things. Are they in the same place?',['Read the pipe height: EL 103.0.','Read the beam height: EL 102.8 to 103.1.','Is 103.0 between those two numbers? Then they hit.'],'Piping checkers and structural designers'],
+ ['List does not match','','Drawing and list',cList,'Will the store send enough parts?',['Count the corners in the line.','Find elbows in the list.','Compare the two numbers.'],'Piping checkers and material buyers'],
+ ['Nozzle on the wrong side','','Nozzle direction',cNoz,'Does the pipe arrive on the side of the tank that has the opening?',['Find north.','Go clockwise to the angle in the table.','See if the pipe goes there.'],'Piping checkers and vessel makers']];
 // ---------- count the materials: one pipe line, counted, cut and ordered. Sizes: 4 inch, class 150 ----------
 const Q=[[0,1.75,0],[0,3.35,0],[3,3.35,0],[3,3.35,1.6],[3,1.95,1.6]],Qe=.26,Qv=1.5;
 const pieces=[['P1',[0,1.83,0],[0,3.09,0]],['P2',[.26,3.35,0],[1.03,3.35,0]],['P3',[1.97,3.35,0],[2.74,3.35,0]],['P4',[3,3.35,.26],[3,3.35,1.34]],['P5',[3,3.09,1.6],[3,2.03,1.6]]];
@@ -990,26 +992,26 @@ const cM=isoM(196,498,121);
 const cLine=(k='PIPE')=>`<path class="hit" d="M${Q.map(q=>cM(q).join(' ')).join('L')}"/>`+ln(Q.map(cM),'mm');
 const cDims=()=>dI(cM,Q[0],Q[1],[-.75,0,0],'1600')+dI(cM,Q[1],[1.3825,3.35,0],[0,.42,0],'1400')+dI(cM,[1.6175,3.35,0],Q[2],[0,.42,0],'1365')+dI(cM,Q[2],Q[3],[.5,0,0],'1600')+dI(cM,Q[4],Q[3],[0,0,.75],'1400');
 const wd=(k)=>it(k,[[Q[1],Q[0]],[Q[1],Q[2]],[Q[2],Q[1]],[Q[2],Q[3]],[Q[3],Q[2]],[Q[3],Q[4]]].map(([p,q])=>{const u=q.map((v,j)=>v-p[j]),l=Math.hypot(...u);return cM(p.map((v,j)=>v+u[j]/l*.18))}).concat([[0,1.95,0],[1.12,3.35,0],[1.88,3.35,0],[3,2.15,1.6]].map(cM)).map(q=>`<circle class="f w" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5.5"/>`).join(''));
-const cEnds=tx(196,346,'From P-1','middle',17)+tx(345,570,'To V-1','middle',17)+`<g transform="translate(610 86)"><path class="s" ${ar} d="M-22 13L38 -21"/></g>`+tx(658,62,'N','middle',20);
+const cEnds=tx(196,346,'From P-1','middle',17)+tx(345,570,'To T-1','middle',17)+`<g transform="translate(610 86)"><path class="s" ${ar} d="M-22 13L38 -21"/></g>`+tx(658,62,'N','middle',20);
 const jnt=()=>it('FL',[[0,1.8,0],[1.23,3.35,0],[1.77,3.35,0],[3,2,1.6]].map((q,i)=>valveAt('flange',...cM(q),i===0||i===3?90:30,1.15)).join(''));
 const gv=()=>it('GV',valveAt('gate',...cM([Qv,3.35,0]),30,1.1)),su=()=>it('SU',(()=>{const m=cM([2.4,3.35,0]);return kp(`M${m[0]} ${m[1]+5}l-13 21h26z`)+tx(m[0]-14,m[1]+44,'PS-01','middle',15)})());
 function mCount(){const I={
  PIPE:['Pipe: 6.2 m','The thick lines between the corners.','The lengths on the drawing add up to 7.6 m, but the elbows, flanges and valve take some of it. The next lesson shows how.'],
- EL:['Elbows: 3 pcs','Every corner in the line.','Count the corners. This line has three.'],
- FL:['Flanges: 4 pcs','Two short lines across the pipe.','One at each end and one on each side of the valve. The pump, the valve and the tank already have their own.'],
- GK:['Gaskets: 4 pcs','Not drawn. You must know that it is there.','One soft ring between each pair of flanges. Four joints need four gaskets.'],
- BO:['Stud bolts: 32 pcs','Not drawn. The size and class of the flange tell you the number.','A 4 inch, class 150 flange has 8 bolts. Four joints need 32, with two nuts on each.'],
- GV:['Gate valve: 1 pc','Two triangles, point to point, with a T on top.','Valves are expensive and slow to arrive, so they are counted first.'],
- SU:['Support: 1 pc','A small triangle with the number PS-01.','Supports have their own drawings and often their own list.'],
+ EL:['Elbows: 3','Every corner in the line.','Count the corners. This line has three.'],
+ FL:['Flanges: 4','Two short lines across the pipe. A flange is a ring with bolts.','One at each end and one on each side of the valve. The pump, the valve and the tank already have their own.'],
+ GK:['Gaskets: 4','Not drawn. You must know that it is there.','One soft ring between each pair of flanges. Four joints need four gaskets.'],
+ BO:['Stud bolts: 32','Not drawn. A stud bolt is a steel bar with a nut on each end.','A 4 inch, class 150 flange has 8 bolts. Four joints need 32, with two nuts on each.'],
+ GV:['Gate valve: 1','Two triangles, point to point, with a T on top.','Valves are expensive and slow to arrive, so they are counted first.'],
+ SU:['Support: 1','A small triangle with the number PS-01.','Supports have their own drawings and often their own list.'],
  WD:['Welds: 10','The black dots on the line.','Two for each elbow and one for each flange. 3 x 2 + 4 = 10. The shop plans its time from this number.']};
  const s=tx(24,36,'4"-CW-1201-A1','start',22)+it('PIPE',cLine())+cDims()+wd('WD')+jnt()+gv()+su()+cEnds+it('EL',[1,2,3].map(i=>`<circle class="hit0" cx="${cM(Q[i])[0]}" cy="${cM(Q[i])[1]}" r="13"/>`).join(''))+sideList('Material list',I,74,46)+tx(740,474,'CW means cooling water.','start',16);
  return{svg:sheet(s,'The numbers use one 4 inch line with class 150 flanges.'),items:asItems(I,'Item '),h:['On the drawing','How to count it'],dir:[-.55,.35,1],scene:K=>countScene(K,1)}}
 function mCut(){const I={
- P1:['Piece 1: 1369 mm','The first vertical pipe, 1600 on the drawing.','1600 - 3 gasket - 76 flange - 152 elbow = 1369.'],
- P2:['Piece 2: 1172 mm','From the first corner to the valve joint, 1400 on the drawing.','1400 - 152 elbow - 76 flange = 1172.'],
- P3:['Piece 3: 1137 mm','From the valve joint to the second corner, 1365 on the drawing.','1365 - 76 flange - 152 elbow = 1137.'],
- P4:['Piece 4: 1296 mm','Between two corners, 1600 on the drawing.','1600 - 152 - 152 = 1296. An elbow at both ends.'],
- P5:['Piece 5: 1169 mm','The last vertical pipe, 1400 on the drawing.','1400 - 152 elbow - 76 flange - 3 gasket = 1169.'],
+ P1:['Piece 1: 1369 mm','The first vertical pipe, 1600 on the drawing.','1600 − 3 (gasket) − 76 (flange) − 152 (elbow) = 1369 mm.'],
+ P2:['Piece 2: 1172 mm','From the first corner to the valve joint, 1400 on the drawing.','1400 − 152 (elbow) − 76 (flange) = 1172 mm.'],
+ P3:['Piece 3: 1137 mm','From the valve joint to the second corner, 1365 on the drawing.','1365 − 76 (flange) − 152 (elbow) = 1137 mm.'],
+ P4:['Piece 4: 1296 mm','Between two corners, 1600 on the drawing.','1600 − 152 (elbow) − 152 (elbow) = 1296 mm.'],
+ P5:['Piece 5: 1169 mm','The last vertical pipe, 1400 on the drawing.','1400 − 152 (elbow) − 76 (flange) − 3 (gasket) = 1169 mm.'],
  EL:['Elbow: takes 152 mm','A corner. The size on the drawing goes to the middle of the corner.','A 4 inch long radius elbow is 152 mm from its middle to its end. Take this off each side.'],
  FL:['Flange: takes 76 mm','Two short lines across the pipe.','A 4 inch, class 150 weld neck flange is 76 mm long.'],
  GV:['Valve space: 235 mm','The gap between the 1400 and the 1365.','The valve is 229 mm long. Add two gaskets of 3 mm. 1400 + 235 + 1365 = 3000.']};
@@ -1028,9 +1030,9 @@ function mJoint(){const I={
 function mBuy(){const I={
  A1:['Bar 1: four pieces','Pieces 1, 4, 2 and 5 on the first bar.','1369 + 1296 + 1172 + 1169 = 5006 mm. The bar is 6000, so they fit.'],
  KF:['Saw cuts: 3 mm each','The thin gaps between the pieces.','The saw turns 3 mm of pipe into dust at each cut. Four cuts take 12 mm.'],
- LO:['Left over: 982 mm','The white end of bar 1.','6000 - 5006 - 12 = 982. Piece 3 is 1137 mm, so it does not fit here.'],
+ LO:['Left over: 982 mm','The white end of bar 1.','6000 − 5006 − 12 = 982. Piece 3 is 1137 mm, so it does not fit here.'],
  A2:['Bar 2: piece 3','Only one piece on the second bar.','You need 6143 mm of pipe, but you must buy two bars, which is 12 000 mm.'],
- SV:['Keep the rest','The long white end of bar 2.','6000 - 1137 - 3 = 4860 mm. Write the material on it and keep it for the next line.']};
+ SV:['Keep the rest','The long white end of bar 2.','6000 − 1137 − 3 = 4860 mm. Write the material on it and keep it for the next line.']};
  const x0=46,w=640,sc=w/6000,c={1:'#d2321e',2:'#e0b400',3:'#3d9a57',4:'#1583c4',5:'#8a4fb0'},bar=(y,list,k,rk)=>{let x=x0,s=kr(x0,y,w,62),ps='';const cuts=[];list.forEach(([n,l])=>{const W=l*sc;ps+=`<rect x="${x.toFixed(1)}" y="${y}" width="${W.toFixed(1)}" height="62" fill="${c[n]}" stroke="#0c1c20" stroke-width="2"/><rect x="${(x+W/2-34).toFixed(1)}" y="${y+7}" width="68" height="48" rx="4" fill="#fff"/>`+tx(x+W/2,y+28,'No. '+n,'middle',16)+tx(x+W/2,y+48,l,'middle',16);x+=W+3;cuts.push(x-1.5)});return it(rk,`<rect class="k" x="${x.toFixed(1)}" y="${y}" width="${(x0+w-x).toFixed(1)}" height="62"/>`+tx((x+x0+w)/2,y+38,rk==='LO'?'982':'4860','middle',18))+it(k,ps)+it('KF',cuts.map(q=>`<rect class="hit0" x="${q-6}" y="${y-14}" width="12" height="90"/>`+ln([[q,y-13],[q,y+75]],'m')).join(''))};
  const s=tx(24,40,'How many pipes to buy','start',22)+tx(x0,112,'Bar 1','start',19)+bar(136,[[1,1369],[4,1296],[2,1172],[5,1169]],'A1','LO')+dimH(x0,x0+w,232,'6000',200)+tx(x0,306,'Bar 2','start',19)+bar(330,[[3,1137]],'A2','SV')+dimH(x0,x0+w,426,'6000',394)+sideList('Cutting plan',I,90,50)+tx(x0,500,'Needed: 6143 mm','start',19)+tx(x0,530,'To buy: 2 bars of 6000 mm','start',19);
  return{svg:sheet(s,'In this example the store sells pipe in 6 m lengths. Other lengths exist.'),items:asItems(I,'Item '),h:['On the drawing','The sum'],dir:[-.25,.55,1],scene(K){const {use,box,cyl}=K,S=.001,m={1:'hot',2:'diesel',3:'relief',4:'water',5:'vap'},r=.16;use('base');box('conc',7.4,.1,3.4,0,-.05,0);use('rack');[-.75,.65].forEach(z=>[-2.6,-.9,.9,2.6].forEach(x=>{box('frame',.12,.6,.12,x,.3,z);box('frame',.12,.08,.6,x,.62,z);[-.24,.24].forEach(d=>box('frame',.12,.16,.06,x,.72,z+d))}));
@@ -1038,7 +1040,7 @@ function mBuy(){const I={
 plants.count={n:'Count the materials'};
 const LM=[
  ['Find and count each item','','Count the items',mCount,'One isometric and its material list. Some items are in the list but not on the drawing.',['Follow the line from start to end.','Mark each item when you count it.','Add the hidden items: gaskets and bolts.'],'Estimators, material buyers and pipe shops'],
- ['Cut lengths','','Cut lengths',mCut,'The number on the drawing is not the length of the pipe. Elbows, flanges and valves take some of it.',['Read the size on the drawing.','Take off the elbow and the flange.','What is left is the piece to cut.'],'Pipe shops and pipefitters'],
+ ['Cut lengths','','Cut lengths',mCut,'The drawing says 1600, but you must cut 1369. Why? Because the elbow and the flange fill part of the 1600.',['Read the size on the drawing.','Take off the elbow and the flange.','What is left is the piece to cut.'],'Pipe shops and pipefitters'],
  ['One flanged joint','','Bolts and gaskets',mJoint,'Everything you need for one joint. The isometric does not draw these parts.',['Count the bolt holes in the face view.','Two nuts for each bolt.','Multiply by the number of joints.'],'Material buyers and pipefitters'],
  ['How many pipes to buy','','Cutting plan',mBuy,'Pipe is sold in fixed lengths. This plan puts the five pieces on two bars.',['Start with the longest piece.','Add 3 mm for each saw cut.','Write down what is left over.'],'Material buyers and pipe shops']];
 
@@ -1097,6 +1099,105 @@ const LT=[
  ['Stage 1: drawn','','Drawn',zDraw,'A hot water pipe on a design drawing. Nothing is built yet.',['Read the line number.','Follow the flow arrow.','Find the valve, the supports and the drain.'],'Designers, and later the demolition crew'],
  ['Stage 2: built','','Built',zBuilt,'The same pipe many years later. The building is not exactly like the drawing.',['Compare each place with stage 1.','Red clouds mark the differences.','Ask what is hidden under the insulation.'],'Surveyors, maintenance and abatement crews'],
  ['Stage 3: taken down','','Taken down',zDown,'The same pipe on a take-down plan, after testing and after trained workers removed the insulation. The added branch is already gone.',['Find where the live side stops.','See what holds each piece.','Only then look at the cuts.'],'Demolition crews and supervisors']];
+// ---------- start here: five short lessons on the marks used in every other lesson ----------
+const cLn=(pts,c,w=8)=>{const d='M'+pts.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L');return`<path class="hit" d="${d}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`},cDot=(x,y,c,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${c}" stroke-width="6"/><circle cx="${x}" cy="${y}" r="2.5" fill="${c}"/>`,cRed='#d2321e',cBlu='#1277ad',cGrn='#1f7d43';
+// 1 one pipe, three pictures
+function sView(){const I={
+ V:['Vertical pipe (red)','From the front it is a line. From above it is only a circle, because you look into the end of it.','When you see a small circle on a drawing, ask: is this a pipe that points at me?'],
+ L:['Long pipe (blue)','It is a line in all three pictures.','Follow one colour from picture to picture. That is how people read drawings.'],
+ T:['Pipe toward you (green)','From above it is a line. From the front it is a circle.','One picture is never enough. Each picture hides something.'],
+ G:['Valve','Two triangles, point to point. A valve opens and closes the pipe.','It has the same place on the blue pipe in every picture.'],
+ PL:['Picture 1: from above','You look straight down, like a bird.','It is called a plan. It shows left, right, front and back, but no height.'],
+ FR:['Picture 2: from the front','You stand in front and look straight ahead.','It is called an elevation or a section. It shows the height.'],
+ IS:['Picture 3: from a corner','You see the front, the side and the top together.','It is called an isometric. It is the easiest to understand, but it is not to scale, so read the numbers.']};
+ const M=isoM(500,430,72),bx=(k,x,y,w,h,t)=>it(k,`<rect class="k" x="${x}" y="${y}" width="${w}" height="${h}" style="stroke-width:1.5"/>`+tx(x+12,y+24,t,'start',16)),gv=(x,y,a=0)=>it('G',valveAt('gate',x,y,a,1.25));
+ const g=tx(24,40,'One pipe, three pictures. Follow one colour.','start',21)+bx('PL',24,60,400,250,'1. From above')+bx('FR',24,320,400,270,'2. From the front')+bx('IS',434,60,286,530,'3. From a corner')
+ +it('L',cLn([[90,140],[350,140]],cBlu))+it('T',cLn([[350,140],[350,260]],cGrn))+it('V',cDot(90,140,cRed))+gv(220,140)
+ +ln([[60,560],[390,560]],'m')+it('V',cLn([[90,560],[90,410]],cRed))+it('L',cLn([[90,410],[350,410]],cBlu))+it('T',cDot(350,410,cGrn))+gv(220,410)
+ +it('V',cLn([M([0,0,0]),M([0,2,0])],cRed))+it('L',cLn([M([0,2,0]),M([3,2,0])],cBlu))+it('T',cLn([M([3,2,0]),M([3,2,1.5])],cGrn))+gv(...M([1.5,2,0]),30);
+ return{svg:sheet(g+sideList('Click each one',I,74,50),'The three pictures show the same pipe. Only your place changes.'),items:asItems(I,'Item '),h:['What you see','Why it matters'],dir:[.75,.62,1],scene(K){const {use,box,pipe,place,off,gate,cyl}=K,r=.12;use('base');box('conc',7,.1,5,0,-.05,.3);const X=-1.5,Z=-.6;
+  use('V');pipe(r,[[X,0,Z],[X,2,Z]],'hot');use('L');pipe(r,[[X,2,Z],[X+3,2,Z]],'water');use('T');pipe(r,[[X+3,2,Z],[X+3,2,Z+1.5]],'good');[[X,'hot'],[X+3,'water']].forEach(([x,m])=>{use(m==='hot'?'V':'L');K.ball(m,r*1.02,x,2,Z)});use('G');place(0,2,Z);gate(r);off();
+  use('PL');arrow3(K,'ylw2',[-2.6,3.6,-.6],[-2.6,2.5,-.6]);box('ylw2',.9,.03,.7,-2.6,3.65,-.6);use('FR');arrow3(K,'ylw2',[-.4,.9,3],[-.4,.9,1.9]);box('ylw2',.9,.7,.03,-.4,.9,3.05);use('IS');arrow3(K,'ylw2',[3.3,2.5,2.5],[2.6,2,1.8]);K.ball('ylw2',.24,3.35,2.55,2.55)}}}
+// 2 names
+function sName(){const I={
+ P:['P-1 is a pump','P means pump. 1 is its number.','A plant can have fifty pumps. A name tells you exactly which one.'],
+ T:['T-1 is a tank','T means tank. 1 is its number.','The same name is painted on the real tank, so you can compare.'],
+ V:['V-12 is a valve','V means valve. 12 is its number.','When someone says "close V-12", everyone goes to the same valve. Be careful: in some plants V means vessel, which is a closed tank.'],
+ S:['PS-01 is a support','PS means pipe support. 01 is its number.','The number leads you to another drawing that shows how to build it.'],
+ Z:['4" is the pipe size','The two small marks mean inch. 4 inch is about 10 cm.','The outside of this steel pipe is really 114 mm. The size is a name, not an exact number.'],
+ C:['CW is what flows inside','CW means cooling water.','Two or three letters tell you what is in the pipe. This is the first thing to know before you open it.'],
+ N:['101 is the pipe number','Every pipe has its own number.','You can find the same number in the material list and on other drawings.']};
+ const nb=(k,x,w,t)=>it(k,kr(x,508,w,54)+tx(x+w/2,546,t,'middle',30));
+ const g=tx(24,40,'Letters say what it is. The number says which one.','start',21)+ln([[24,400],[700,400]],'m')
+ +it('N',`<path class="hit" d="M110 300V150H610V250"/>`+ln([[110,318],[110,150],[610,150],[610,262]],'mm'))
+ +it('P',kc(110,356,36)+kp('M92 338L146 356L92 374z','s')+kr(66,392,88,8)+tx(110,440,'P-1','middle',24))+it('T',kr(560,262,100,130)+ln([[560,300],[660,300]],'s')+tx(610,440,'T-1','middle',24))
+ +it('V',valveAt('gate',250,150,0,1.7)+tx(250,206,'V-12','middle',24))+it('S',kp('M420 156l-22 34h44z')+kr(412,190,16,210)+tx(436,300,'PS-01','start',24))
+ +tx(24,496,'The name of the pipe has three parts:','start',17)+nb('Z',60,90,'4"')+tx(166,546,'-','middle',30)+nb('C',182,110,'CW')+tx(308,546,'-','middle',30)+nb('N',324,110,'101')+tx(500,134,'4"-CW-101','middle',20);
+ return{svg:sheet(g+sideList('Names',I,74,50),'Every company has its own letters. A list called a legend explains them.'),items:asItems(I,'Item '),h:['What it means','Why it matters'],dir:[-.25,.4,1],scene(K){const {use,box,cyl,pipe,place,off,gate,ring}=K,r=.13;use('base');box('conc',8,.1,3.4,0,-.05,.2);use('P');smallPump(K,-2.6);use('T');cyl('white',.65,1.5,2.6,.85,0);K.ball('white',.65,2.6,1.6,0,1,.35,1);cyl('steel',.14,.25,2.6,1.9,0);
+  use('N');pipe(r,[[-2.6,1,0],[-2.6,2.7,0],[2.6,2.7,0],[2.6,2,0]],'pipe');box('white',.95,.34,.03,.2,2.7,.18);box('dark',.7,.07,.035,.2,2.7,.18);use('V');place(-1.3,2.7,0);gate(r);off();use('S');box('good',.14,2.45,.14,1.2,1.23,0);box('good',.5,.06,.5,1.2,.04,0);box('good',.4,.08,.4,1.2,2.5,0);
+  use('Z');ring('redb',.17,.045,-2.6,1.8,0,Math.PI/2,0);use('C');arrow3(K,'wat',[-.6,3.15,0],[1.4,3.15,0])}}}
+// 3 where it is
+function sPlace(){const I={
+ N:['North arrow','A circle with an arrow and the letter N.','Find it first. It tells you how to turn the drawing, so that it matches the real place.'],
+ E1:['E 100.000: the pump','E means east. The pump is on the line E 100, like a house on a street.','The number is in metres. The three digits after the point are millimetres.'],
+ E2:['E 103.500: the tank','The tank is farther east than the pump.','A bigger E number is always farther east.'],
+ D:['The distance is 3.500 m','Take the small number away from the big one: 103.500 − 100.000 = 3.500.','3.500 m is the same as 3500 mm. Now you can check the pipe length.'],
+ NO:['N 101.000: one row','N means north. Both stand on the same N line.','The same N number means that they are in one row, from west to east.'],
+ FL:['EL 100.000: the floor','EL means elevation, which is height. Here the floor is 100.','Many plants call the floor 100, not 0. Then a pit below the floor is not a minus number.'],
+ EL:['EL 102.500: the pipe','The height of the pipe.','102.500 − 100.000 = 2.500. The pipe is 2.5 m above the floor.']};
+ const s=105,X=e=>70+(e-99.6)*s,Y=n=>112+(102.3-n)*s,F=e=>566-(e-100)*56;
+ const g=tx(24,40,'E, N and EL are like an address','start',21)+tx(24,82,'From above','start',17)+[100,101,102,103,104].map(e=>ln([[X(e),Y(102.3)],[X(e),Y(99.75)]],'cl')+tx(X(e),Y(99.75)+18,'E '+e,'middle',14)).join('')+[100,101,102].map(n=>ln([[X(99.7),Y(n)],[X(104.4),Y(n)]],'cl')+(n===101?'':tx(X(104.45),Y(n)+5,'N '+n,'start',14))).join('')
+ +it('NO',`<path class="hit" d="M${X(103.95)} ${Y(101)}H${X(104.4)}"/>`+ln([[X(99.7),Y(101)],[X(104.4),Y(101)]],'m')+tx(X(104.45),Y(101)+5,'N 101.000','start',15))
+ +it('E1',kc(X(100),Y(101),22)+kp(`M${X(100)-10} ${Y(101)-12}l24 12l-24 12z`,'s')+tx(X(100)+30,Y(101)-22,'E 100.000','start',17))+it('E2',kc(X(103.5),Y(101),38)+tx(X(103.5),Y(101)-48,'E 103.500','middle',17))
+ +it('D',`<rect class="hit0" x="${X(100)}" y="${Y(100.45)-26}" width="${3.5*s}" height="34"/>`+dimH(X(100),X(103.5),Y(100.45),'3.500 m',Y(100.75)))
+ +it('N',`<g transform="translate(676 90)"><circle class="k" r="22"/><path class="f" d="M0 -20L8 9L0 4L-8 9z"/></g>`+tx(676,62,'N','middle',17))
+ +tx(200,480,'From the front','start',17)+it('FL',`<path class="hit" d="M70 ${F(100)}H500"/>`+ln([[70,F(100)],[600,F(100)]],'mm')+tx(606,F(100)+5,'EL 100.000','start',16))
+ +it('EL',cLn([[X(100),F(102.5)],[X(103.5),F(102.5)]],'#0c1c20',7)+ln([[X(103.5)+8,F(102.5)],[600,F(102.5)]],'d')+tx(606,F(102.5)+5,'EL 102.500','start',16))+ln([[X(100),F(102.5)],[X(100),F(100.6)]],'mm')+ln([[X(103.5),F(102.5)],[X(103.5),F(101.2)]],'mm')+kc(X(100),F(100.35),16)+kr(X(103.5)-24,F(101.2),48,1.2*56)
+ +sideList('Read the address',I,74,46)+tx(752,452,'The sum','start',18)+['   103.500','− 100.000','=   3.500 m','=   3500 mm'].map((t,i)=>`<text class="hl" x="752" y="${482+i*25}" xml:space="preserve" style="font-size:19px;font-family:monospace">${t}</text>`).join('');
+ return{svg:sheet(g,'All these numbers are in metres. Lengths of pipes are usually in millimetres.'),items:asItems(I,'Item '),h:['What it means','Why it matters'],dir:[-.12,.85,1],scene(K){const {use,box,cyl,pipe,off}=K,x=e=>e-101.9,z=n=>101-n,r=.09;use('base');box('conc',6,.1,3.6,.1,-.06,.05);use('gridl');[100,101,102,103,104].forEach(e=>box('dark',.02,.02,2.9,x(e),.01,0));[100,102].forEach(n=>box('dark',4.8,.02,.02,x(102),.01,z(n)));
+  use('E1');cyl('body',.26,.26,x(100),.42,0,'x');cyl('body',.1,.4,x(100),.7,0);cyl('motor',.2,.45,x(100)-.45,.42,0,'x');box('conc',1,.12,.6,x(100)-.25,.06,0);box('redb',.06,.03,1.3,x(100),.025,.9);use('E2');cyl('white',.42,1.2,x(103.5),.62,0);K.ball('white',.42,x(103.5),1.22,0,1,.35,1);box('blueP',.06,.03,1.3,x(103.5),.025,.9);
+  use('EL');pipe(r,[[x(100),.9,0],[x(100),2.5,0],[x(103.5),2.5,0],[x(103.5),1.35,0]],'hot');use('D');box('good',3.5,.04,.08,x(101.75),.05,1.35);[100,103.5].forEach(e=>box('good',.06,.05,.4,x(e),.05,1.35));
+  use('NO');box('ylw2',4.8,.03,.06,x(102),.03,0);use('FL');box('path',1.2,.03,1,x(101.8),.02,-.9);use('N');arrow3(K,'redb',[x(104.5),.08,1],[x(104.5),.08,-.6]);cyl('white',.25,.04,x(104.5),.03,.2)}}}
+// 4 lengths
+function sLen(){const I={
+ NU:['3500 means 3500 mm','The number has no unit. On piping drawings it is almost always millimetres.','Move the point three places to get metres: 3500 mm = 3.5 m.'],
+ AR:['Line with two arrows','The number belongs to the space between the two arrows.','It is called a dimension. Always look where both arrows end.'],
+ EX:['Thin side lines','They go down from the arrows to the pipe.','They show the exact points that were measured.'],
+ MI:['Measured to the middle','The line ends at the middle of the corner, not at its outside.','This is a common surprise. Pipes are measured from middle to middle.'],
+ CH:['Small lengths add up','1500 + 2000 = 3500.','Add the small ones. If the total is different, something is wrong.'],
+ NS:['Not to scale','Two pipes look the same, but one is 1200 and the other is 2400.','Never measure an isometric with a ruler. Trust the number, not the picture.'],
+ MM:['How long is 1000 mm?','A stick of 1000 mm, which is 1 metre, beside a person.','1000 mm is about one big step. A door is about 2000 mm high.']};
+ const a=70,b=630,m=310,y=230,g=tx(24,40,'How to read a length','start',21)+ln([[a,y+96],[a,y],[b,y],[b,y+96]],'mm')+valveAt('gate',m,y,0,1.35)
+ +it('EX',[a,b].map(x=>`<rect class="hit0" x="${x-9}" y="92" width="18" height="128"/>`+ln([[x,96],[x,y-10]],'t')).join('')+ln([[m,158],[m,y-20]],'t'))+it('AR',`<rect class="hit0" x="${a+20}" y="98" width="200" height="24"/><path class="t" style="stroke-width:2.5" marker-start="url(#as)" marker-end="url(#ar2)" d="M${a} 110H${b}"/>`)+it('NU',kr(m+2,88,76,30,'hit0')+`<rect x="${m+4}" y="94" width="72" height="30" fill="#fff"/>`+tx(m+40,118,'3500','middle',23))
+ +it('CH',`<rect class="hit0" x="${a+10}" y="142" width="${b-a-20}" height="32"/>`+dimH(a,m,170,'1500',y-10)+dimH(m,b,170,'2000',y-10))+it('MI',[a,b].map(x=>`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${cRed}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4" fill="${cRed}"/>`).join(''))
+ +ln([[24,356],[712,356]],'t')+it('NS',tx(290,388,'NOT TO SCALE','start',18)+[['1200',430],['2400',520]].map(([t,q])=>ln([[300,q+30],[300,q],[560,q],[560,q+30]],'mm')+dimH(300,560,q-16,t,q-8)).join('')+`<rect class="hit0" x="290" y="370" width="290" height="190"/>`)
+ +it('MM',sfig(110,580,100,1)+kr(180,480,12,100)+[0,1,2,3,4,5,6,7,8,9].map(i=>ln([[180,480+i*10],[i%5?186:192,480+i*10]],'s')).join('')+tx(202,520,'1000','start',19))+ln([[40,580],[260,580]],'m');
+ return{svg:sheet(g+sideList('Look for',I,74,50),'1000 mm = 100 cm = 1 m'),items:asItems(I,'Item '),h:['What it means','Why it matters'],dir:[-.05,.25,1],scene(K){const {use,box,pipe,place,off,gate,ball}=K,r=.1;use('base');box('conc',7,.1,3.2,.2,-.05,.3);const x0=-1.4,x1=2.1,y=1.6;use('pp');pipe(r,[[x0,0,0],[x0,y,0],[x1,y,0],[x1,0,0]],'pipe');place(x0+1.5,y,0);gate(r);off();
+  use('NU');box('hot',3.5,.05,.05,.35,2.75,0);box('white',.7,.3,.03,.35,2.95,0);box('dark',.5,.06,.035,.35,2.95,0);use('AR');[[x0+.5,x0+.1],[x1-.5,x1-.1]].forEach(([p,q])=>arrow3(K,'hot',[p,2.75,.02],[q,2.75,.02]));use('EX');[x0,x1].forEach(x=>box('dark',.025,1.1,.025,x,2.25,0));use('MI');[x0,x1].forEach(x=>ball('redb',.17,x,y,0));
+  use('CH');box('good',1.46,.05,.05,x0+.75,2.35,0);box('blueP',1.96,.05,.05,x0+2.5,2.35,0);use('NS');pipe(.06,[[x0+.9,0,1.3],[x0+.9,.6,1.3],[x0+2.1,.6,1.3],[x0+2.1,0,1.3]],'relief');pipe(.06,[[x0+.9,0,.8],[x0+.9,.6,.8],[x0+3.3,.6,.8],[x0+3.3,0,.8]],'diesel');
+  use('MM');fig(K,-2.7,0,.5,{hat:'white'});for(let i=0;i<10;i++)box(i%2?'white':'redb',.07,.1,.07,-2.15,.05+i*.1,.5)}}}
+// 5 symbols
+function sSym(){const I={
+ PI:['Pipe','One thick line.','On many drawings a pipe is only a line. The line is the middle of the pipe.'],
+ EB:['Elbow','A corner in the line.','An elbow is a bent piece that turns the pipe. Count corners, and you have counted elbows.'],
+ FL:['Flange','Two short lines across the pipe.','Two rings with bolts. The pipe can be opened here without cutting.'],
+ WD:['Weld','A black dot on the line.','Two pieces melted together. It cannot be opened again without cutting.'],
+ GV:['Gate valve','Two triangles with a T on top.','Opens and closes the pipe. The T is the handle.'],
+ CK:['Check valve','A valve symbol with one side filled in, and no handle.','Water can pass one way only. It closes by itself when water tries to come back.'],
+ AR:['Flow arrow','An arrow on the line.','Shows which way the water or gas moves.'],
+ SU:['Support','A small triangle under the line.','Something here holds the weight of the pipe.']},ks=Object.keys(I),P=ln([[-84,0],[84,0]],'mm'),A={PI:P,EB:ln([[-70,-34],[34,-34],[34,56]],'mm'),FL:P+ln([[-6,-26],[-6,26]],'mm')+ln([[6,-26],[6,26]],'mm'),WD:P+'<circle class="f" r="9"/>',GV:P+valveAt('gate',0,0,0,2),CK:P+valveAt('check',0,0,0,2),AR:P+'<path class="f" d="M-16 -17L22 0L-16 17z"/>',SU:P+kp('M0 5l-24 40h48z')};
+ let g=tx(24,40,'Eight symbols. Click one to see the real part.','start',21);ks.forEach((k,i)=>{const x=22+(i%4)*241,y=58+Math.floor(i/4)*272;g+=it(k,kr(x,y,233,262)+`<g transform="translate(${x+116} ${y+114})">${A[k]}</g>`+tx(x+116,y+236,I[k][0],'middle',21))});
+ return{svg:sheet(g,'Symbols can differ a little between companies. Check the legend.'),items:asItems(I,'Symbol '),h:['The symbol','The real part'],near:.14,dir:[-.3,.4,1],scene(K){const {use,box,cyl,pipe,place,off,gate,check,ring}=K,r=.17;use('base');box('petrolb',12.6,6,.1,0,0,-1);ks.forEach((k,i)=>{const x=((i%4)-1.5)*3,y=i<4?1.45:-1.45;use(k);if(k==='EB'){pipe(r,[[x-1,y+.35,0],[x+.4,y+.35,0],[x+.4,y-.9,0]],'pipe');return}pipe(r,[[x-1.1,y,0],[x+1.1,y,0]],'pipe');place(x,y,0);if(k==='FL')K.flange(0,r);if(k==='GV')gate(r);if(k==='CK')check(r);off();if(k==='WD')ring('wheel',r*1.05,.035,x,y,0,0,Math.PI/2);if(k==='AR')arrow3(K,'wat',[x-.6,y+.42,0],[x+.5,y+.42,0]);if(k==='SU'){box('good',.14,.85,.14,x,y-.65,0);box('good',.5,.08,.4,x,y-.22,0);box('good',.6,.06,.5,x,y-1.06,0)}})}}}
+const LSH=[
+ ['One pipe, three pictures','','Three pictures',sView,'Why does a drawing look so different from the real thing? Because it shows one side at a time.',['Choose one colour.','Find it in all three pictures.','Then turn the 3D model until you see the same picture.'],'Everyone who is new to drawings',['plan','elev','iso']],
+ ['Names: P-1, T-1, V-12','','Names',sName,'Every machine, valve and pipe has a short name. Here is how to read it.',['Read the letters: what is it?','Read the number: which one?','Find the same name on the real machine.'],'Everyone who is new to drawings',['tag','line','inch','legend']],
+ ['Addresses: E, N and EL','','E, N and EL',sPlace,'These letters tell you where something stands, and how high it is.',['Find the north arrow.','Read E for left and right, and N for up and down on the page.','Read EL for the height.'],'Everyone who is new to drawings',['e','n','el','plan','m']],
+ ['Lengths: what does 3500 mean?','','Lengths',sLen,'A number between two arrows is a length. This lesson shows where it starts and ends.',['Find the two arrows.','Read the number as millimetres.','Do not trust how long the line looks.'],'Everyone who is new to drawings',['mm','dim','scale','iso']],
+ ['Eight symbols to know','','Symbols',sSym,'With these eight you can read most of the Design skills lessons.',['Say the name before you click.','Look at the 3D part.','Then go to "Check the drawing".'],'Everyone who is new to drawings',['elbow','flange','weld','valve','check','support']]];
+plants.start={n:'Start here'};
+// ---------- words in this lesson ----------
+const W0={plan:['Plan','A picture from above, like a map.'],elev:['Elevation','A picture from the front or side. It shows heights.'],iso:['Isometric','A picture from a corner that shows three sides. It is not to scale.'],tag:['Tag','The short name of a machine or valve, such as P-1.'],line:['Line number','The name of a pipe. It has the size, the contents and a number.'],inch:['4" or 4 inch','A pipe size. " means inch. 4 inch is about 10 cm.'],legend:['Legend','A list that explains the letters and symbols on a drawing.'],e:['E 103.500','East. 103.500 metres east of the starting point of the plant.'],n:['N 101.000','North. 101 metres north of the starting point.'],el:['EL 102.500','Elevation, which means height. Here EL 100 is the floor, so this is 2.5 m above it.'],m:['m','Metre. 1 m = 1000 mm.'],mm:['mm','Millimetre. 1000 mm = 1 m. A length without a unit is usually in mm.'],dim:['Dimension','A length written between two arrows.'],scale:['Not to scale','The picture is not in the right size. Read the numbers.'],elbow:['Elbow','A bent piece that turns the pipe.'],flange:['Flange','A steel ring at the end of a pipe. Two flanges are bolted together.'],weld:['Weld','Two pieces of steel melted together.'],valve:['Gate valve','A valve that you open or close with a handle.'],check:['Check valve','A valve that lets water pass one way only. It has no handle.'],support:['Support','A stand or hanger that holds the weight of a pipe.'],ps:['PS-01','Pipe support number 1.'],p1:['P-1 and T-1','Pump number 1 and tank number 1.'],pid:['P&amp;ID','A drawing of what is connected to what. It shows the flow, not the real distances.'],nozzle:['Nozzle','A short pipe on a tank or pump, where another pipe connects.'],beam:['Beam','A strong steel bar that carries a floor or roof. From its end it looks like the letter I.'],clash:['Clash','Two things drawn in the same place.'],gasket:['Gasket','A soft ring between two flanges. It stops leaks.'],stud:['Stud bolt','A steel bar with a nut on each end.'],cls:['Class 150','How strong a flange is. The number also decides its bolt holes.'],list:['Material list','All the parts to buy, with how many. Also called a BOM.'],deg:['90°','A direction. 0° is north, 90° east, 180° south, 270° west.'],hw:['HW and CW','Hot water and cooling water.'],ih:['IH','Insulation that keeps the heat in.'],asb:['As-built','A drawing that shows what was really built.'],cloud:['Red cloud','A wavy line around something that changed.'],drain:['Drain','A small valve at the lowest point, to empty the pipe.'],vent:['Vent','A small valve at the highest point, to let air in or out.'],lock:['Lock and tag','A lock that keeps a valve closed, and a card that says who closed it.'],sling:['Sling','A strong belt used for lifting.'],live:['Live side','The part of the pipe that can still have pressure.'],pump:['Casing and shaft','The outside body of a pump, and the bar that turns inside it.'],loop:['Expansion loop','A U shape in a pipe that lets it grow when it is hot.'],shoe:['Shoe','A small steel foot under a pipe. It can slide.'],weldneck:['Weld neck flange','A flange with a long neck that is welded to the pipe.'],bar:['Bar','Here: one full length of new pipe from the store.']};
+[[LC,[['mm','e','p1','iso','flange'],['mm','ps','valve','support'],['check','valve','pid','plan'],['el','beam','clash','m'],['elbow','list','iso','inch'],['nozzle','deg','plan','flange']]],[LM,[['iso','elbow','flange','gasket','stud','weld','list','cls'],['mm','elbow','weldneck','gasket'],['flange','gasket','stud','cls'],['bar','mm','list']]],[LT,[['line','hw','valve','ps','ih','drain'],['asb','cloud','tag','drain'],['live','lock','sling','drain','support']]],[LP,[['valve','tag'],['valve','support'],['flange','stud'],['pump','support','valve'],['drain','vent'],['loop','shoe','flange']]]].forEach(([L,w])=>L.forEach((t,i)=>t[7]=w[i]));
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let pk=CFG.first,dn=0,D=null,sel=null,stage=null;
@@ -1110,25 +1211,26 @@ const cnt=p=>CFG.n?.[p]||types.length,tt=()=>CFG.alt?.(pk,dn)||types[dn];
 function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
  $('info').innerHTML=o?`<div><h2>${o.n}</h2><p>${o.g}</p></div><div><h3>${D.h?.[0]||'On the drawing'}</h3><p>${o.r}</p></div><div><h3>${D.h?.[1]||'In real life'}</h3><p>${o.t}</p></div><div class="n"><button data-a="-1">Previous</button><button data-a="1">Next</button></div>`
  :`<div><h2>How to read it</h2></div><div><ol>${t[5].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h3>Who uses it</h3><p>${t[6]}.</p></div><div class="n"><button data-a="1">Start</button></div>`}
+function words(){const w=tt()[7],e=$('words');if(!e)return;e.hidden=!w;e.innerHTML=w?`<h3>Words in this lesson</h3><dl>${w.map(k=>`<div><dt>${W0[k][0]}</dt><dd>${W0[k][1]}</dd></div>`).join('')}</dl>${pk==='start'?'':'<p>New to these marks? <a href="#start-1">Go to Start here</a></p>'}`:''}
 function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
 function open(p,d,keep){pk=p;dn=d=d<cnt(p)?d:0;const P=plants[pk],t=tt();D=t[3](P,pk);
  $('sheet').innerHTML=D.svg;const seen=new Set();document.querySelectorAll('#sheet .i').forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',(D.items[k]?.g||k).replace(/"/g,' inch'))});
  document.querySelectorAll('#plants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));document.querySelectorAll('#types button').forEach(b=>{b.hidden=+b.dataset.d>=cnt(pk);if(b.hidden)return;b.lastChild.textContent=(CFG.alt?.(pk,+b.dataset.d)||types[b.dataset.d])[2].replace('&amp;','&');b.setAttribute('aria-pressed',+b.dataset.d===dn)});$('pick').innerHTML=types.slice(0,cnt(pk)).map((t,i)=>`<option value="${i}">${i+1}. ${(CFG.alt?.(pk,i)||t)[0]}</option>`).join('');$('pick').value=dn;$('types').hidden=$('pick').hidden=cnt(pk)<2;
- $('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
+ words();$('ti').innerHTML=t[0]+(t[1]?` (${t[1]})`:'');$('de').textContent=t[4];document.title=`${t[0]}, ${P.n.toLowerCase()} | ${CFG.title}`;
 
  sel=keep&&D.items[sel]?sel:null;mark();info();stage?.load(D.key||(D.plant?'plant'+pk:'d'+dn+pk),D.scene,D.top?[-.12,1.5,1]:D.dir||(D.plant?[-.85,.72,1]:[-.28,.42,1]),D.plant);stage?.show(sel);
  const h='#'+pk+'-'+(dn+1);if(location.hash!==h)history.replaceState(null,'',h)}
 const fromHash=()=>{const m=(CFG.old?.[location.hash]||location.hash).match(/^#(\w+)-(\d+)$/);return m&&plants[m[1]]&&types[m[2]-1]?[m[1],m[2]-1]:[CFG.first,0]};
 $('sheet').addEventListener('click',e=>{const g=e.target.closest('.i');if(g)pick(g.dataset.k)});
 $('sheet').addEventListener('keydown',e=>{const g=e.target.closest('.i');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
-$('plants').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.p,dn)};
+$('plants').onclick=e=>{const b=e.target.closest('button');if(b){const p=b.dataset.p;open(p,CFG.alt?.(p,0)||CFG.alt?.(pk,0)?0:dn)}};
 $('types').onclick=e=>{const b=e.target.closest('button');if(b)open(pk,+b.dataset.d,1)};
 if($('order'))$('order').onclick=e=>{const b=e.target.closest('button');if(b){open(cnt(pk)<types.length?CFG.first:pk,+b.dataset.d);$('tool').scrollIntoView({behavior:'smooth'})}};
 $('pick').onchange=e=>open(pk,+e.target.value,1);$('all').onclick=()=>pick(null);
 $('solo').onclick=e=>{const v=stage?.solo();e.target.setAttribute('aria-pressed',!!v);e.target.textContent=v?'Show the rest':'Hide the rest'};
 $('big').onclick=e=>{const v=$('work').classList.toggle('big');e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Bigger drawing':'Bigger 3D'};
 $('info').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;const ids=Object.keys(D.items);pick(ids[(ids.indexOf(sel)+ +a+ids.length)%ids.length])};
-addEventListener('hashchange',()=>{const [p,d]=fromHash();if(p!==pk||d!==dn)open(p,d)});
+addEventListener('hashchange',()=>{const [p,d]=fromHash();if(p!==pk||d!==dn){open(p,d);$('tool').scrollIntoView()}});
 
 function makeStage(){
  const view=$('view'),R=new T.WebGLRenderer({antialias:true}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,V3=(x,y,z)=>new T.Vector3(x,y,z);
