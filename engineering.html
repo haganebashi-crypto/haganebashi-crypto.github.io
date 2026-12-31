@@ -60,7 +60,7 @@ svg .hit{fill:none;stroke:transparent;stroke-width:22}svg .hit0{fill:transparent
 </style>
 </head>
 <body>
-<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html" aria-current=page>Industrial engineering</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Read plant drawings in 3D</h1><p>Choose a plant or a design skill, then a drawing. Click any part of the drawing to see the real thing.</p>
+<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html" aria-current=page>Industrial engineering</a><a href="trades.html">Trades</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Read plant drawings in 3D</h1><p>Choose a plant or a design skill, then a drawing. Click any part of the drawing to see the real thing.</p>
 <div id="plants" role="group" aria-label="Plant or skill"></div></div></header>
 <main>
 <section id="tool"><div class="in">
@@ -1266,7 +1266,7 @@ const cnt=p=>CFG.n?.[p]||types.length,tt=()=>CFG.alt?.(pk,dn)||types[dn];
 function info(){const o=D.items[sel],t=tt();$('sel').hidden=!sel;
  $('info').innerHTML=o?`<div><h2>${o.n}</h2><p>${o.g}</p></div><div><h3>${D.h?.[0]||'On the drawing'}</h3><p>${o.r}</p></div><div><h3>${D.h?.[1]||'In real life'}</h3><p>${o.t}</p>${D.find?`<button class="fd" data-go="${D.find.d}">${D.find.t}</button>`:''}</div><div class="n"><button data-a="-1">Previous</button><button data-a="1">Next</button></div>`
  :`<div><h2>How to read it</h2></div><div><ol>${t[5].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h3>Who uses it</h3><p>${t[6]}.</p></div><div class="n"><button data-a="1">Start</button></div>`}
-function words(){const w=tt()[7],e=$('words');if(!e)return;e.hidden=!w;e.innerHTML=w?`<h3>Words in this lesson</h3><dl>${w.map(k=>`<div><dt>${W0[k][0]}</dt><dd>${W0[k][1]}</dd></div>`).join('')}</dl>${pk===(CFG.start||'start')?'':`<p>New to these words? <a href="#${CFG.start||'start'}-1">Go to Start here</a></p>`}`:''}
+function words(){const w=tt()[7],e=$('words');if(!e)return;e.hidden=!w;e.innerHTML=w?`<h3>Words in this lesson</h3><dl>${w.map(k=>`<div><dt>${W0[k][0]}</dt><dd>${W0[k][1]}</dd></div>`).join('')}</dl>${pk===(CFG.start||'start')||CFG.start===''?'':`<p>New to these words? <a href="#${CFG.start||'start'}-1">Go to Start here</a></p>`}`:''}
 // the lesson after this one, and after the last lesson of a group the first lesson of the next group
 function following(){const q=seq.filter(i=>i<cnt(pk)),i=q.indexOf(dn),ks=CFG.groups.flatMap(g=>g[1]),j=ks.indexOf(pk),same=i<q.length-1,p=same?pk:ks[(j+1)%ks.length],d=same?q[i+1]:0,t=CFG.alt?.(p,d)||types[d];$('nx').innerHTML=`<button data-p="${p}" data-d="${d}"><small>${same?'Next lesson':'Next group: '+plants[p].n}</small><b>${t[0]}</b></button>`}
 function pick(k){sel=k;mark();info();stage?.show(k);if(k&&innerWidth<981){const n=nodes(k)[0]?.getBoundingClientRect(),s=$('sheet');if(n)s.scrollTo({left:s.scrollLeft+n.left+n.width/2-innerWidth/2,behavior:'smooth'})}}
