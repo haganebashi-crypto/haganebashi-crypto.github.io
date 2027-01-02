@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Trades in 3D: welder, pipefitter, plumber, carpenter, electrician and more</title>
+<title>Trades in 3D: welder, pipefitter, plumber, carpenter, electrician and parts of a house</title>
 <meta name="description" content="Learn to read welding symbols, pipe spools, plumbing plans, wall frames, electrical plans and duct drawings. Click any part of the drawing to see it in 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
@@ -63,7 +63,7 @@ svg .row{fill:#fff;stroke:#b9c6c8;stroke-width:1}svg .enc{fill:none;stroke:#d43f
 </style>
 </head>
 <body>
-<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="trades.html" aria-current=page>Trades</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Trades in 3D</h1><p>Choose a trade, then a lesson. Click any part to see the real thing.</p>
+<header><div class="in top"><a class="br" href="index.html">Build and take apart</a><nav><a href="engineering.html">Industrial engineering</a><a href="trades.html" aria-current=page>Trades</a><a href="abatement.html">Abatement and demolition</a></nav></div><div class="in"><h1>Trades in 3D</h1><p>New to buildings? Start with the parts of a house. Then choose a trade. Click any part to see the real thing.</p>
 <div id="plants" role="group" aria-label="Trade"></div></div></header>
 <main>
 <section id="tool"><div class="in">
@@ -93,7 +93,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 </style>
 <section id="ref"><div class="in">
 <div><h2>Read any trade drawing in three steps</h2><p>It works for steel, pipe, wood and wire.</p><ol class="or"><li><div><b>What is it?</b><span>Read the title, the number and the units.</span></div></li><li><div><b>Which way do I look?</b><span>From the front, from above, or at an angle?</span></div></li><li><div><b>What do the symbols mean?</b><span>Find the legend before you guess.</span></div></li></ol></div>
-<div><h2>Where the facts come from</h2><p>Checked on 31 December 2026. The examples and numbers are invented. People from these trades have not checked the lessons yet, and rules differ by province. Follow your own drawing, procedure and local code.</p><ul class="or">
+<div><h2>Where the facts come from</h2><p>Checked on 31 December 2026. The names in Parts of a house are general knowledge. The examples and numbers are invented. People from these trades have not checked the lessons yet, and rules differ by province. Follow your own drawing, procedure and local code.</p><ul class="or">
 <li><div><a href="https://www.millerwelds.com/resources/article-library/deciphering-weld-symbols">Miller: common weld symbols</a><span>Arrow, flag and all-around circle</span></div></li>
 <li><div><a href="https://openoregon.pressbooks.pub/weldsymbols/chapter/chapter-3/">Open Oregon: fillet weld symbols</a><span>Arrow side, other side, size, length</span></div></li>
 <li><div><a href="https://www.twi-global.com/technical-knowledge/job-knowledge/a-general-review-of-geometric-shape-imperfections-types-and-causes-part-1-067">TWI: weld shape faults</a><span>Undercut and its causes</span></div></li>
@@ -111,7 +111,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <li><div><a href="https://opentextbc.ca/plumbing3f/chapter/describe-conductor-installation/">BCcampus: electrical boxes</a><span>Joints in a box, clamps, covers in reach</span></div></li>
 <li><div><a href="https://www.hse.gov.uk/safetybulletins/hotwork.htm">HSE (UK): cutting drums</a><span>Why old drums explode</span></div></li>
 <li><div><a href="https://stacks.cdc.gov/view/cdc/135926/cdc_135926_DS1.pdf">CPWR and NIOSH: welding fumes</a><span>Zinc coats and old paint</span></div></li>
-<li><div><a href="https://www.bccdc.ca/health-info/prevention-public-health/asbestos">BC Centre for Disease Control: asbestos</a><span>Pipe covers and duct tape</span></div></li></ul></div>
+<li><div><a href="https://www.bccdc.ca/health-info/prevention-public-health/asbestos">BC Centre for Disease Control: asbestos</a><span>Pipe covers, duct tape, siding, ceilings and floor tiles</span></div></li></ul></div>
 </div></section>
 </main>
 <footer><div class="in"><p>These examples are invented and simplified for learning. They are not to scale. This page does not replace training, a welding procedure or your supervisor.</p></div></footer>
@@ -119,7 +119,7 @@ footer{background:#062a30;color:#cfe4e4;padding:28px max(4vw,16px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const CFG={start:"",first:"weld",title:"Trades in 3D",n:{weld:9,fit:10,plumb:9,duct:9,carp:9,elec:9},groups:[["Metal and pipe",["weld","fit","plumb","duct"]],["Buildings",["carp","elec"]]],alt:(p,d)=>TRD[p]?.[d]};
+const CFG={start:"",first:"parts",title:"Trades in 3D",n:{parts:6,weld:9,fit:10,plumb:9,duct:9,carp:9,elec:9},groups:[["New to buildings?",["parts"]],["Structure",["carp","weld"]],["Pipes, air and power",["fit","plumb","duct","elec"]]],alt:(p,d)=>TRD[p]?.[d]};
 // ---------- 3D kit: builds parts into named groups, so each part can be shown alone ----------
 const T=window.THREE||{BufferGeometry:function(){}};
 T.BufferGeometry.prototype.applyQuaternion=T.BufferGeometry.prototype.applyQuaternion||function(q){return this.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q))};
@@ -1021,6 +1021,78 @@ carp:[mL('Tools of a carpenter','Tools',cTool,'Eight tools, and what each one is
 elec:[mL('Tools of an electrician','Tools',eTool,'Eight tools, and what each one is for.',tolA,'New electricians and helpers',['testr','volt','lockt']),mL('From the street to the socket','Power path',eOne,'Know what is before and after each box.',['Start at the pole.','What stops the power at each place?','Follow the green wire.'],'Electricians and demolition crews',['volt','amp','circ']),mL('Good and bad boxes','Boxes',eBad,'Three mistakes that can start a fire.',badA,'Electricians and inspectors',['splice','circ']),mL('One job: a new outlet','One job',eJob,'Eight steps, from the plan to the label.',jobA,'New electricians',['circ','lockt','perm']),mL('Old wiring','Old wiring',eOld,'Six things to check in an old building.',oldA,'Electricians and demolition crews',['knob','pcb','testd','live'])]};
 Object.keys(MORE).forEach(k=>TRD[k].push(...MORE[k]));
 const types=TRD.fit;
+// ---------- parts of a house: the words every trade uses ----------
+Object.assign(CF,{trim:'#ffd34d',sid:'#cfe0e4',shing:'#77868b',insu:'#f6c6c9',wrap:'#8fc4ea',earth:'#d9c7a8',concc:'#cfccc3'});
+Object.assign(col,{trim:[0xf0b400,.6,0],sid:[0xb7ccd2,.8,0],shing:[0x4b585d,.95,0],insu:[0xeaa0a6,.95,0],wrap:[0x4d98d0,.7,0],earth:[0xa98f68,1,0],concc:[0xc4c1b8,.95,0]});
+const lap=(x0,x1,y0,y1,n,z=.02)=>Array.from({length:n},(_,i)=>['b','dark',(x0+x1)/2,y0+(i+1)*(y1-y0)/(n+1),x1-x0,.02,.02,z]);
+const hOut=oneL('The outside of a house','You look at the end of the house','Find on the house','Real houses differ. The same part can also have another local name.',[['b','brick',4.7,4.35,.5,1.3,.5,-.75],['b','concc',3.5,.28,4.6,.44,1.5,-.77]],{
+ SI:['Siding','Long boards that cover the wall.','It keeps out rain and wind. It can be vinyl, wood or cement board. Old cement siding can contain asbestos.',[['p','sid',[[1.2,.5],[5.8,.5],[5.8,3.02],[3.5,4.67],[1.2,3.02]],1.5,-.77],...lap(1.2,5.8,.5,3,9)],[2,1.2]],
+ SH:['Shingles','Small flat pieces on the roof.','They lie over each other, so water runs down and not in.',[['p','shing',[[3.5,4.67],[3.5,4.85],[.6,2.77],[.6,2.59]],1.9,-.75],['p','shing',[[3.5,4.67],[3.5,4.85],[6.4,2.77],[6.4,2.59]],1.9,-.75]],[2.1,4.45,2.3,3.95]],
+ FL:['Flashing','Thin metal where the roof meets the chimney.','It stops water at a joint. Many leaks start here. Old flashing can be lead.',[['p','steel',[[4.35,4.3],[5.05,3.8],[5.05,3.98],[4.35,4.48]],.62,-.75]],[5.5,4.55,5,3.95]],
+ FA:['Fascia','The board at the end of the roof, standing up.','The gutter is fixed to it.',[['b','trim',.56,2.62,.08,.3,1.9,-.75],['b','trim',6.44,2.62,.08,.3,1.9,-.75]],[6.75,3.2,6.46,2.72]],
+ SO:['Soffit','The flat part under the roof edge.','Look up when you stand at the wall: that is the soffit. Small holes in it let air into the attic.',[['b','lumb2',.9,2.5,.6,.07,1.9,-.75],['b','lumb2',6.1,2.5,.6,.07,1.9,-.75]],[6.35,1.85,6.12,2.46]],
+ GU:['Gutter','A small open channel at the roof edge.','It catches the rain from the roof.',[['p','good',[[.5,2.72],[.26,2.72],[.3,2.5],[.5,2.5]],1.9,-.75],['p','good',[[6.5,2.72],[6.74,2.72],[6.7,2.5],[6.5,2.5]],1.9,-.75]],[.25,3.3,.36,2.74]],
+ DO:['Downspout','A pipe from the gutter to the ground.','It carries the water away from the house.',[['l','good',.4,2.46,1.3,2.05,.06,.12],['l','good',1.3,2.05,1.3,.35,.06,.12],['l','good',1.3,.35,.9,.2,.06,.12]],[.7,1.3,1.24,1.3]],
+ WT:['Window trim','Boards around the window.','Trim covers the gap between the window and the wall. Old paint on it can contain lead.',[['b','glass',3.5,2.1,1.24,1.14,.04,.03],['b','trim',3.5,2.72,1.5,.14,.08,.05],['b','trim',3.5,1.48,1.6,.14,.1,.05],['b','trim',2.82,2.1,.14,1.12,.08,.05],['b','trim',4.18,2.1,.14,1.12,.08,.05]],[4.75,2.4,4.25,2.2]],
+ FO:['Foundation wall','Concrete between the ground and the siding.','It carries the whole house. Most of it is below the ground.',[['b','concc',3.5,.28,4.62,.42,.1,0]],[5.2,-.02,5.2,.2]]},{top:[],pre:'Part '});
+const hRoom=oneL('Inside a room: where is the trim?','You look straight at one wall. Trim is yellow','Find in the room','Trim hides the gaps between two parts.',[],{
+ DR:['Drywall','The smooth boards on the wall.','People also say gypsum board. Very old houses have plaster instead.',[['b','shell2',3.5,2.55,6.6,4.3,.1,-.1]],[3.3,2.9]],
+ CE:['Ceiling','The flat part above you.','Old ceilings with a rough, sprayed surface can contain asbestos.',[['b','porc',3.5,4.82,6.8,.18,1.2,.5]],[1,5.06]],
+ CM:['Crown moulding','Trim at the top of the wall.','It covers the line where the wall meets the ceiling. Many houses do not have it.',[['p','trim',[[.2,4.73],[6.8,4.73],[6.8,4.5],[.2,4.5]],.14,.03]],[3.3,4.15,3.3,4.52]],
+ DC:['Door casing','Trim around the door.','Casing is the trim around a door or a window.',[['b','trim',.84,1.95,.16,3.1,.1,.03],['b','trim',2.56,1.95,.16,3.1,.1,.03],['b','trim',1.7,3.56,1.88,.16,.1,.03]],[2.9,3.95,2.6,3.5]],
+ DO:['Door','A flat board that opens.','Take it off before you remove the casing.',[['b','lumber',1.7,1.95,1.54,3.06,.08,.02],['c','brass',2.3,1.85,.07,.24,.06]],[1.7,2.4]],
+ WC:['Window casing','Trim around the window.','Cut the paint line with a knife first. Then the wall does not break.',[['b','glass',5.1,2.85,1.5,1.5,.04,0],['b','trim',4.28,2.85,.16,1.5,.1,.03],['b','trim',5.92,2.85,.16,1.5,.1,.03],['b','trim',5.1,3.68,1.8,.16,.1,.03]],[6.45,3.3,5.98,3.1]],
+ ST:['Window stool','The small shelf at the bottom of the window.','Many people call it the window sill.',[['b','trim',5.1,2.04,2,.12,.34,.12]],[6.5,2.3,6.05,2.08]],
+ BB:['Baseboard','Trim at the bottom of the wall.','It covers the gap above the floor and protects the wall from shoes.',[['b','trim',4.72,.66,4.16,.4,.08,.02],['b','trim',.48,.66,.56,.4,.08,.02]],[3.9,1.25,3.9,.72]],
+ SM:['Shoe moulding','A very thin strip in front of the baseboard.','It covers the last small gap at the floor.',[['h','trim',2.65,6.8,.5,.055,.12]],[5.2,1.1,5.2,.52]],
+ FL:['Flooring','The top layer that you walk on.','Wood, tile, carpet or vinyl. Old vinyl tiles and their glue can contain asbestos.',[['b','lumb2',3.5,.32,6.8,.22,1.4,.6]],[1.7,.02,1.7,.24]]});
+const hOpen=oneL('A door and a window','The names of the small parts','Find the small parts','The left side is a door. The right side is a window that slides up.',[['b','shell2',3.5,2.5,6.8,4.6,.1,-.16],['b','lumber',1.65,2.3,1.5,3.6,.08,0]],{
+ JA:['Jamb','The frame on both sides and above the door.','The door hangs on it. The casing covers the gap behind it.',[['b','lumb2',.82,2.35,.14,3.8,.3,0],['b','lumb2',2.48,2.35,.14,3.8,.3,0],['b','lumb2',1.65,4.2,1.52,.14,.3,0]],[.35,3.4,.78,3.4]],
+ HI:['Hinge','Two small plates with a pin.','The door turns on it. Hold the door before you take out the last pin.',[3.6,2.3,1].flatMap(y=>[['b','brass',.95,y,.16,.3,.12,.02],['v','brass',.9,y-.17,y+.17,.04,.1]]),[.35,2.3,.87,2.3]],
+ KN:['Knob and lock','A round handle.','Old knobs are often brass.',[['c','brass',2.25,2.1,.1,.26,.1],['c','brass',2.25,2.45,.06,.16,.06]],[2.9,2.6,2.3,2.2]],
+ SP:['Strike plate','A small metal plate in the jamb.','The lock goes into it when the door closes.',[['b','steel',2.45,2.1,.07,.34,.34]],[2.9,1.75,2.5,2.02]],
+ TH:['Threshold','The low strip under the door.','It stops wind and water. People trip on it.',[['b','brass',1.65,.38,1.8,.14,.5,.08]],[2.9,.75,2.5,.42]],
+ WF:['Window frame','The fixed part around the window.','It is fixed to the wall and does not move.',[['b','lumb2',3.78,2.75,.14,2.5,.26,0],['b','lumb2',5.92,2.75,.14,2.5,.26,0],['b','lumb2',4.85,4.07,2.28,.14,.26,0]],[3.45,3.7,3.74,3.5]],
+ SA:['Sash','The part that holds the glass and moves.','This window has two: one above and one below.',[['b','ylw',4.85,3.94,2,.1,.1,-.05],['b','ylw',4.85,2.82,2,.12,.1,-.05],['b','ylw',3.91,3.38,.1,1.2,.1,-.05],['b','ylw',5.79,3.38,.1,1.2,.1,-.05],['b','ylw',4.85,2.7,2,.1,.1,.07],['b','ylw',4.85,1.58,2,.12,.1,.07],['b','ylw',3.91,2.14,.1,1.2,.1,.07],['b','ylw',5.79,2.14,.1,1.2,.1,.07]],[6.4,3,5.82,2.8]],
+ GL:['Pane','One piece of glass.','Put tape over the glass before you take out a window. Wear gloves and glasses.',[['b','glass',4.85,3.38,1.76,1,.03,-.05],['b','glass',4.85,2.14,1.76,1,.03,.07]],[4.85,3.38]],
+ SL:['Sill','The bottom of the frame, outside.','It slopes a little, so that rain runs off. Wood sills often rot first.',[['p','redb',[[3.66,1.34],[6.04,1.34],[6.04,1.5],[3.66,1.5]],.5,.14]],[4.85,1,4.85,1.36]]});
+const sg=Array.from({length:7},(_,i)=>['p','sid',[[4.98,2.02+i*.42],[5.24,2.02+i*.42],[5.08,2.48+i*.42],[4.98,2.48+i*.42]],.9]);
+const hLay=oneL('A wall and a floor, cut open','Inside is on the left. Outside is on the right','From inside to outside','The thin layers are drawn thicker, so that you can see them.',[['b','lumb2',4.27,1.84,.84,.18,.9],['b','lumb2',4.63,1.06,.16,.86,.9],['b','concc',4.36,.14,.74,.5,.9]],{
+ DW:['Drywall','The first layer, seen from the room.','The joint paste in old houses can contain asbestos.',[['b','porc',3.68,3.38,.15,3.18,.9],['b','porc',2,.49,3.7,.13,.9]],[3.25,4.3,3.66,4.3]],
+ VB:['Vapour barrier','A thin plastic sheet.','It keeps wet air from the room out of the wall.',[['b','bad',3.79,3.38,.05,2.9,.9]],[3.25,3.6,3.78,3.6]],
+ IN:['Insulation','Soft material between the studs.','It keeps the heat in. Loose, shiny pebbles in an old wall can be vermiculite, so stop.',[['b','insu',4.27,3.38,.84,2.9,.9],...Array.from({length:6},(_,i)=>['l','dark',3.95,2.25+i*.43,4.6,2.45+i*.43,.01,.45])],[4.27,3.4]],
+ SE:['Sheathing','Wood boards on the outside of the studs.','They make the wall stiff.',[['b','lumber',4.79,3.3,.15,3.1,.9]],[4.55,5.06,4.79,4.7]],
+ HW:['House wrap','A thin sheet on the sheathing.','It stops rain, but lets the wall dry.',[['b','wrap',4.92,3.3,.06,3.1,.9]],[5.45,5.06,4.94,4.75]],
+ SI:['Siding','The last layer, with boards over each other.','This is what people see from the street.',sg,[5.85,3.4,5.16,3.4]],
+ FL:['Flooring','The layer that you walk on.','In old houses there can be three or four layers on top of each other.',[['b','brass',1.88,1.75,3.45,.14,.9]],[1,2.15,1,1.78]],
+ SF:['Subfloor','Plywood or boards under the flooring.','If it feels soft, do not walk there. It can be rotten.',[['b','lumb2',2.44,1.59,4.55,.15,.9]],[2.2,2.15,2.2,1.6]],
+ JO:['Joist','A long board on its edge.','It carries the floor. Never cut it without a plan.',[['b','lumber',2.35,1.06,4.38,.86,.2]],[2.1,1.06]],
+ SP:['Sill plate','A flat board on the concrete.','The first piece of wood of the house. Here the house is bolted to the foundation.',[['b','redb',4.36,.51,.74,.2,.9],['v','bolt',4.36,.2,.64,.04,.3]],[5.3,.75,4.7,.54]]},{dir:[.34,.22,1]});
+const rf=(a,b,m,d,z=-.4)=>[['p',m,[[3.5,4.45+a],[3.5,4.45+b],[.35,2.06+b],[.35,2.06+a]],d,z],['p',m,[[3.5,4.45+a],[3.5,4.45+b],[6.65,2.06+b],[6.65,2.06+a]],d,z]];
+const hAtt=oneL('Roof and attic, cut open','You look at the end, as if the wall is gone','Find in the attic','An attic is hot, dark and low. Step only on the wood, never between it.',[['b','lumb2',.95,1,.18,1.6,1.3,-.4],['b','lumb2',6.05,1,.18,1.6,1.3,-.4]],{
+ TR:['Truss','Many boards joined into one triangle.','Made in a factory. Never cut one piece of it, because the whole triangle gets weak.',[['l','lumber',3.5,4.3,.5,2.02,.075],['l','lumber',3.5,4.3,6.5,2.02,.075],['l','lumber',.6,1.94,6.4,1.94,.075],['l','lumber',3.5,4.25,2.5,1.98,.05],['l','lumber',3.5,4.25,4.5,1.98,.05],['l','lumber',2.5,1.98,1.9,3.02,.05],['l','lumber',4.5,1.98,5.1,3.02,.05]],[3.5,3.2,3.85,3.45]],
+ DK:['Roof deck','Plywood on top of the truss.','It carries the shingles and the workers.',rf(0,.1,'lumb2',1.4),[1.2,3.75,1.65,3.1]],
+ UN:['Underlayment','A dark sheet on the deck.','The second protection if water gets under the shingles.',rf(.1,.15,'black',1.4),[1.85,4.25,2.2,3.58]],
+ SH:['Shingles','The top layer.','Old roofs can have two or three layers.',rf(.15,.28,'shing',1.4),[5.3,3.95,4.9,3.62]],
+ RV:['Ridge vent','A raised cap at the top of the roof.','Warm air goes out here. The top line of a roof is the ridge.',[['p','redb',[[3.05,4.5],[3.5,4.86],[3.95,4.5],[3.95,4.4],[3.5,4.73],[3.05,4.4]],1.45,-.4]],[4.5,4.95,3.75,4.68]],
+ SV:['Soffit vent','Small openings under the roof edge.','Cool air comes in here. Do not fill them with insulation.',[['b','wrap',.58,1.86,.5,.08,1.4,-.4],['b','wrap',6.42,1.86,.5,.08,1.4,-.4],['a','wat',.5,1.2,.5,1.75],['a','wat',6.5,1.2,6.5,1.75]],[6.15,1.3,6.35,1.82]],
+ IN:['Attic insulation','Soft material on the ceiling.','If you see light, shiny pebbles, stop and go out. It can be vermiculite with asbestos.',[['b','insu',2.05,2.15,1.95,.28,1.1,-.45],['b','insu',5.1,2.15,1.5,.28,1.1,-.45]],[1.95,2.55,1.95,2.2]],
+ HA:['Attic hatch','A small door in the ceiling.','Dust from the attic falls down here. Cover the floor before you open it.',[['b','brass',3.68,1.76,.95,.12,.9,-.4],['l','dark',3.68,1.7,3.68,1.45,.015]],[3.68,1.15,3.68,1.68]],
+ CE:['Ceiling drywall','Boards under the truss.','It does not carry a person. People fall through it.',[['b','porc',2.11,1.76,2.14,.12,1.3,-.4],['b','porc',5.06,1.76,1.76,.12,1.3,-.4]],[1.95,1.25,1.95,1.72]]},{dir:[.12,.1,1]});
+const hBase=oneL('Basement and foundation, cut open','The brown area is the ground','Below the ground','A basement can be wet, and the air can be bad. Check before you work there.',[['p','earth',[[0,0],[7,0],[7,3.2],[6.25,3.2],[6.25,.55],[.75,.55],[.75,3.2],[0,3.2]],1.2,-.75],['b','lumb2',3.5,3.99,5.5,.14,1.2]],{
+ GR:['Grade','The level of the ground outside.','Drawings measure from it. Here the grade is higher than the basement floor.',[['l','good',0,3.24,.72,3.24,.035,.1],['l','good',6.28,3.24,7,3.24,.035,.1]],[6.65,3.7,6.65,3.28]],
+ FW:['Foundation wall','A thick concrete wall.','It carries the house and holds back the ground. Do not remove the floor above it without a plan, because the wall can fall in.',[['b','concc',.95,2.085,.38,2.97,1.2],['b','concc',6.05,2.085,.38,2.97,1.2]],[1.5,2.3,1.05,2.3]],
+ FT:['Footing','A wide piece of concrete under the wall.','It spreads the weight on the ground, like a large shoe.',[['b','ash3',.95,.42,.9,.36,1.25],['b','ash3',6.05,.42,.9,.36,1.25],['b','ash3',3.5,.3,.8,.3,.8]],[1.7,.12,1.2,.36]],
+ SL:['Slab','The flat concrete floor.','It is often only about 100 mm thick. Pipes can be below it.',[['b','concc',2.75,.68,3.2,.18,1.2],['b','concc',5.35,.68,1,.18,1.2]],[2.45,1.1,2.45,.72]],
+ PO:['Post','A steel or wood column.','It holds up the beam. Never remove it or hit it with a machine.',[['v','redb',3.5,.77,3.18,.1],['b','redb',3.5,3.2,.4,.06,.4]],[2.95,1.9,3.42,1.9]],
+ BE:['Beam','A thick, strong piece under the joists.','It carries the middle of the house.',[['b','steel',3.5,3.27,.5,.06,1.2],['b','steel',3.5,3.4,.07,.24,1.2],['b','steel',3.5,3.53,.5,.06,1.2]],[4.25,3.1,3.7,3.32]],
+ JO:['Floor joists','Boards from the wall to the beam.','They carry the first floor.',[['b','lumber',3.5,3.74,5.5,.34,.14,.2],['b','lumber',3.5,3.74,5.5,.34,.14,-.35]],[2.2,4.45,2.2,3.8]],
+ WT:['Weeping tile','A pipe with small holes, outside at the bottom.','It collects ground water. Very old ones are made of clay.',[['c','wrap',.34,.42,.14,1.2],['c','wrap',6.66,.42,.14,1.2]],[.34,1,.34,.5]],
+ SU:['Sump pit','A hole in the floor with a pump.','The pump sends water out. Keep a cover on it, so nobody steps in.',[['b','dark',4.6,.56,.46,.42,.6],['b','wat',4.6,.45,.36,.18,.62],['v','good',4.6,.5,2.9,.035,.15],['l','good',4.6,2.9,5.9,2.9,.035,.15]],[5.2,1.2,4.68,.7]]},{dir:[.16,.2,1]});
+plants.parts={n:'Parts of a house'};
+Object.assign(W0,{trimw:['Trim','Thin pieces, often wood, that cover the gaps between two parts.'],mould:['Moulding','Another word for trim with a shape. In the US, people write molding.'],carr:['To carry weight','To hold up the parts above.'],layer:['Layer','One sheet of material on top of another.'],gap:['Gap','A small open space between two parts.'],plyw:['Plywood','A strong board made of thin sheets of wood.'],attic:['Attic','The space under the roof.'],cutv:['Section','A picture of something cut open.'],eave:['Eave','The low edge of the roof.']});
+const hq=['Click a part and say its name.','What does it touch?','Look for it in your own home.'];
+TRD.parts=[mL('The outside of a house','Outside',hOut,'Nine words for what you see from the street.',hq,'Everyone who is new to buildings',['trimw','eave','gap']),mL('Inside a room','Inside a room',hRoom,'What is trim? It is the yellow pieces.',['Find all the yellow pieces.','Which gap does each one cover?','Which trim do you have at home?'],'Everyone who is new to buildings',['trimw','mould','gap']),mL('A door and a window','Door and window',hOpen,'Small parts with names that people use every day.',hq,'Everyone who is new to buildings',['gap','trimw']),mL('A wall and a floor','Wall and floor',hLay,'Every layer, from the room to the street.',['Start in the room.','Name each layer.','Which one do you meet first when you open the wall?'],'Everyone who is new to buildings',['cutv','layer','plyw','carr']),mL('Roof and attic','Roof and attic',hAtt,'What is above the ceiling.',['Start at the top.','Where does the air go in and out?','Where can you step?'],'Everyone who is new to buildings',['attic','cutv','layer']),mL('Basement and foundation','Basement',hBase,'The part of the house that you do not see from the street.',['Find the ground level.','Follow the weight down.','Where does the water go?'],'Everyone who is new to buildings',['cutv','carr'])];
 // ---------- page: choose a plant and a drawing, click parts, take the test ----------
 const $=i=>document.getElementById(i),pks=Object.keys(plants);
 let act=()=>{},ringAgain=()=>{};let pk=CFG.home||CFG.first,dn=0,D=null,sel=null,stage=null;
